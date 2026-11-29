@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "scope": "exact L3 controls and floating falsifiers only",
+  "exact": {
+    "PA": [
+      "1",
+      "37/70",
+      "34/91"
+    ],
+    "AA": [
+      "1",
+      "59/110",
+      "29/77"
+    ]
+  },
+  "t_star": 3.400219714494521,
+  "c": 0.3696863603064504,
+  "three_c": 1.1090590809193512,
+  "rows": [
+    {
+      "L": 3,
+      "index": 15,
+      "error_over_L": 1.6728227572419467,
+      "sectors": {
+        "PA": {
+          "count": 5,
+          "threshold": 3.4056938381095136,
+          "threshold_error_times_L": 0.01642237084497733,
+          "minimum_threshold_margin": 0.02857142857142847
+        },
+        "AA": {
+          "count": 5,
+          "threshold": 3.5052198333272173,
+          "threshold_error_times_L": 0.31500035649808833,
+          "minimum_threshold_margin": 0.036363636363636265
+        }
+      }
+    },
+    {
+      "L": 4,
+      "index": 15,
+      "error_over_L": -0.686236323677405,
+      "sectors": {
+        "PA": {
+          "count": 5,
+          "threshold": 3.4006585401877345,
+          "threshold_error_times_L": 0.0017553027728531845,
+          "minimum_threshold_margin": 0.03657592069085691
+        },
+        "AA": {
+          "count": 5,
+          "threshold": 3.4185507188738455,
+          "threshold_error_times_L": 0.07332401751729734,
+          "minimum_threshold_margin": 0.0357142857142857
+        }
+      }
+    },
+    {
+      "L": 8,
+      "index": 63,
+      "error_over_L": -0.9974726473548099,
+      "sectors": {
+        "PA": {
+          "count": 21,
+          "threshold": 3.4002197325573746,
+          "threshold_error_times_L": 1.4450282748157406e-07,
+          "minimum_threshold_margin": 0.0009237406163463691
+        },
+        "AA": {
+          "count": 21,
+          "threshold": 3.4002372690823535,
+          "threshold_error_times_L": 0.0001404367026580644,
+          "minimum_threshold_margin": 0.0009226030473044045
+        }
+      }
+    },
+    {
+      "L": 16,
+      "index": 291,
+      "error_over_L": 0.4425547052903802,
+      "sectors": {
+        "PA": {
+          "count": 97,
+          "threshold": 3.4002197144945256,
+          "threshold_error_times_L": 7.105427357601002e-14,
+          "minimum_threshold_margin": 0.0009237417710167839
+        },
+        "AA": {
+          "count": 97,
+          "threshold": 3.400219714516922,
+          "threshold_error_times_L": 3.5841196677210974e-10,
+          "minimum_threshold_margin": 0.0009237417695954209
+        }
+      }
+    },
+    {
+      "L": 32,
+      "index": 1131,
+      "error_over_L": -0.14614058941923957,
+      "sectors": {
+        "PA": {
+          "count": 377,
+          "threshold": 3.4002197144945256,
+          "threshold_error_times_L": 1.4210854715202004e-13,
+          "minimum_threshold_margin": 0.0009237417710167284
+        },
+        "AA": {
+          "count": 377,
+          "threshold": 3.4002197144945256,
+          "threshold_error_times_L": 1.4210854715202004e-13,
+          "minimum_threshold_margin": 0.0009237417710167284
+        }
+      }
+    },
+    {
+      "L": 64,
+      "index": 4503,
+      "error_over_L": -0.6204061788384791,
+      "sectors": {
+        "PA": {
+          "count": 1501,
+          "threshold": 3.4002197144945256,
+          "threshold_error_times_L": 2.8421709430404007e-13,
+          "minimum_threshold_margin": 0.00022810829757502482
+        },
+        "AA": {
+          "count": 1501,
+          "threshold": 3.4002197144945256,
+          "threshold_error_times_L": 2.8421709430404007e-13,
+          "minimum_threshold_margin": 0.00022810829757502482
+        }
+      }
+    }
+  ]
+}

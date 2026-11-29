@@ -1,0 +1,73 @@
+{
+  "checker": "replay_hardened.py",
+  "file": "verification/ym1925/irr_D3_L4_A2.npy",
+  "D": 3,
+  "L": 4,
+  "n": 576,
+  "slice_dim": 384,
+  "gauge_rank": 192,
+  "W_float": 4.28881115390786,
+  "H_radius_max": 4.440892098500626e-16,
+  "D0_radius_max": 1.1102230246251565e-16,
+  "grad_norm_ub": 3.8796455719391785e-15,
+  "grad_bound_ok": true,
+  "normQ2_ub": 1.0000000000114786,
+  "normQ_ub": 1.0000000000057394,
+  "normQ_bound_ok": true,
+  "eig_absmin_float": 0.0006675782460766683,
+  "index_float": 5,
+  "delta": 0.0003,
+  "hessian_tests": {
+    "minus_delta": {
+      "shift": -0.0003,
+      "ok": true,
+      "neg": 5,
+      "min_margin_lb": 0.0009675189266632223
+    },
+    "plus_delta": {
+      "shift": 0.0003,
+      "ok": true,
+      "neg": 5,
+      "min_margin_lb": 0.0003675189202026786
+    }
+  },
+  "hessian_min_margin_lb": 0.0003675189202026786,
+  "inertia_ok": true,
+  "matrix_inertia_neg": 5,
+  "certificate_ok": true,
+  "certified_critical_point_index": 5,
+  "certified_index": 5,
+  "beta_ub": 3333.333333333334,
+  "eta_ub": 1.2932151906538153e-11,
+  "existence_radius_ub": 2.5864303813224752e-11,
+  "K_ub": 32.000000003861615,
+  "h_ub": 1.3794295368638663e-06,
+  "kantorovich_ok": true,
+  "fixed_radius_R": 1e-10,
+  "fixed_radius_contract_ub": 1.0666666671116995e-05,
+  "fixed_radius_ok": true,
+  "joint_gram_test": {
+    "lmin_float": 0.09613157066414339,
+    "shift": 0.048065785332071696,
+    "ok": true,
+    "neg": 0,
+    "min_margin_lb": 0.048065784549732385,
+    "certified_lmin_gt": 0.048065785332071696
+  },
+  "transversality_ok": true,
+  "gauge_gram_test": {
+    "lmin_float": 0.5767894239848828,
+    "shift": 0.2883947119924414,
+    "ok": true,
+    "neg": 0,
+    "min_margin_lb": 0.2883947112997495,
+    "certified_lmin_gt": 0.2883947119924414
+  },
+  "irreducible_ok": true,
+  "maxangle_float": 0.2738921208811382,
+  "maxangle_ub_conditional": 0.27389212098459653,
+  "maxangle_ub_certified": 0.27389212098459653,
+  "radius_2pi_over_L2": 0.39269908169872414,
+  "seconds_iv": 5.097651958465576,
+  "seconds": 6.078019618988037
+}

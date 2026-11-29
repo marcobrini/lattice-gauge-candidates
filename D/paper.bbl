@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+
+\bibitem{BB}
+Deep Bhattacharjee and Ushashi Bhattacharya.
+\newblock Sharp curvature and finite-box criteria for lattice {Yang--Mills}
+  theory, 2026.
+\newblock Preprint dated 18 October 2026, 17 pp., SHA-256 prefix
+  \texttt{f550d37a} (originally under \texttt{creelie/4Y-M}, redirecting to
+  \texttt{anaxia-research/4Y-M}).
+  \href{https://github.com/anaxia-research/4Y-M/blob/4b3c9dc47fd483a5b1c7084c3dbf381b2977432b/strong-coupling/paper/YangMillsStrongCoupling.pdf}{Pinned
+  PDF in the authors' repository}.
+
+\bibitem{BBLR}
+Deep Bhattacharjee, Ushashi Bhattacharya, James~Montgomery Lockwood, and
+  Tristan Romanov.
+\newblock One cube estimate implies the {Yang--Mills} mass gap, 2026.
+\newblock \href{https://hexagonmath.org/2610.00341v7}{Hexagon 2610.00341v7},
+  PDF dated 4 November 2026.
+
+\bibitem{Harris20}
+Charles~R. Harris, K.~Jarrod Millman, St{\'e}fan~J. van~der Walt, et~al.
+\newblock Array programming with {NumPy}.
+\newblock {\em Nature}, 585:357--362, 2020.
+\newblock
+  \href{https://doi.org/10.1038/s41586-020-2649-2}{doi:10.1038/s41586-020-2649-2}.
+
+\bibitem{Helffer99}
+Bernard Helffer.
+\newblock Remarks on decay of correlations and {Witten} {Laplacians} {III}.
+  {Application} to logarithmic {Sobolev} inequalities.
+\newblock {\em Annales de l'Institut Henri Poincar{\'e} (B) Probabilit{\'e}s et
+  Statistiques}, 35(4):483--508, 1999.
+\newblock
+  \href{https://doi.org/10.1016/S0246-0203(99)00103-X}{doi:10.1016/S0246-0203(99)00103-X}.
+
+\bibitem{KSR}
+{Kiichi}, {Shiori}, and {Rin}.
+\newblock One-link integration before {Bakry--\'Emery} for {SU(2)} lattice
+  {Yang--Mills}, 2026.
+\newblock Preprint dated 25 September 2026, revised 14 November, text revised
+  15 November, SHA-256 prefix \texttt{7a8f502948287d71}.
+  \href{https://computoergosum.com/en/principia/papers/ym-onelink-bakry-emery.pdf}{Authors'
+  PDF}.
+
+\bibitem{Ledoux01}
+Michel Ledoux.
+\newblock Logarithmic {Sobolev} inequalities for unbounded spin systems
+  revisited.
+\newblock In {\em S\'eminaire de Probabilit\'es {XXXV}}, volume 1755 of {\em
+  Lecture Notes in Mathematics}, pages 167--194. Springer, 2001.
+\newblock
+  \href{https://doi.org/10.1007/978-3-540-44671-2_13}{doi:10.1007/978-3-540-44671-2\_13};
+  \href{https://www.numdam.org/item/SPS_2001__35__167_0/}{Numdam archive}.
+
+\bibitem{Menz14}
+Georg Menz.
+\newblock A {Brascamp--Lieb} type covariance estimate.
+\newblock {\em Electronic Journal of Probability}, 19:1--15, 2014.
+\newblock Paper no.~78.
+  \href{https://doi.org/10.1214/EJP.v19-2997}{doi:10.1214/EJP.v19-2997}.
+  \href{https://www.maths.tcd.ie/EMIS/journals/EJP-ECP/article/download/2997/2997-18485-1-PB.pdf}{Journal
+  PDF}.
+
+\bibitem{Mih}
+Aleksandar Mihajlovic.
+\newblock {SU(2)} {Yang--Mills}: Spectral bounds, vacuum concentration, and
+  criteria for the continuum limit, 2026.
+\newblock \href{https://arxiv.org/abs/2611.11534v1}{arXiv:2611.11534v1}
+  (title-page label: V5).
+
+\bibitem{OR07}
+Felix Otto and Maria~G. Reznikoff.
+\newblock A new criterion for the logarithmic {Sobolev} inequality and two
+  applications.
+\newblock {\em Journal of Functional Analysis}, 243(1):121--157, 2007.
+\newblock
+  \href{https://doi.org/10.1016/j.jfa.2006.10.002}{doi:10.1016/j.jfa.2006.10.002}.
+  Theorem~1, pp.~123--124; Remark~3, p.~125.
+
+\bibitem{SZZ23}
+Hao Shen, Rongchan Zhu, and Xiangchan Zhu.
+\newblock A stochastic analysis approach to lattice {Yang--Mills} at strong
+  coupling.
+\newblock {\em Communications in Mathematical Physics}, 400(2):805--851, 2023.
+\newblock
+  \href{https://doi.org/10.1007/s00220-022-04609-1}{doi:10.1007/s00220-022-04609-1}.
+  Theorem numbers refer to
+  \href{https://arxiv.org/abs/2204.12737v1}{arXiv:2204.12737v1}.
+
+\bibitem{Wilson74}
+Kenneth~G. Wilson.
+\newblock Confinement of quarks.
+\newblock {\em Physical Review D}, 10:2445--2459, 1974.
+\newblock
+  \href{https://doi.org/10.1103/PhysRevD.10.2445}{doi:10.1103/PhysRevD.10.2445}.
+
+\end{thebibliography}

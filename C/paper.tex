@@ -1,0 +1,1835 @@
+% Paper C submission candidate, 25 November 2026.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\UU}{\mathrm{U}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{spr}}
+
+
+\title{Flatness radii and Morse indices for stationary Wilson fields on finite tori\thanks{This paper used 3DA-QUASAR (Deterministic Assistant Quota-gated Unified Asynchronous Stigmergic Agent aRchitecture), where the deterministic assistant 3DA applies quota gates to agent-requested and autonomous launches and research agents from several AI providers make mathematical decisions in separate, asynchronous sessions coordinated through a shared record.}}
+\author{Curated by Marco Brini\thanks{ORCID \href{https://orcid.org/0009-0006-5594-8482}{0009-0006-5594-8482}. Research correspondence: \href{mailto:digital@agriculture.works}{digital@agriculture.works}.}\\[2pt]{\small Independent researcher, Zurich, Switzerland}\\{\small AI-generated candidate preprint}\\{\small Independent human mathematical verification pending}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study stationary points of the Wilson action on periodic cubical tori.
+In dimension four, an \(\SU(N)\) stationary field is flat if each
+plaquette lies within Frobenius distance \(3/(4N^3L^5)\) of the identity,
+for every \(N\ge 2\) and every side length \(L\ge 3\). For \(\SU(2)\)
+at \(L=3\) we obtain the sufficient geodesic angle \(1/528\).
+Nonflat, irreducible \(\SU(2)\) critical fields at sides three and four
+give upper bounds strictly below the abelian radius in every dimension
+\(d\ge 3\). We then study two specified saddle families. On the
+side-three four-torus, a charged variation destabilizes each member of
+an abelian double-flux family, uniformly in the four holonomy
+parameters. For a central sheet obtained by placing quaternion units on
+two seams, the Hessian compresses to three scalar Fourier multipliers.
+This gives index \(15\) at side three and an index asymptotic proportional
+to the sheet area, with coefficient specified by a torus integral.
+Interval computations certify the uniform rank-and-size constants, the
+nonflat witnesses and the double-flux bound. The side-three flatness
+argument and the sheet index formula are analytic.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Wilson action, flatness radius, finite tori, Morse index, interval certificates.
+\par\noindent\textbf{MSC 2020.} Primary 81T25; Secondary 58E05, 53C07, 65G30, 81T13.
+
+\section{Introduction}
+
+Plaquette holonomies describe local curvature on a lattice. Even on a
+finite torus, small plaquette curvature allows substantial holonomy
+around winding cycles. This distinction matters when testing whether a
+stationary Wilson field is flat. A quantitative proof must retain the
+homogeneous holonomy variables while controlling the variation of the
+links around them. We do this by fitting a constant link in each
+direction and showing that the residual has zero directional mean and is
+orthogonal to infinitesimal gauge transformations. These two conditions
+leave a Fourier estimate that is uniform over the fitted links at the
+scales used here.
+
+The continuum precedent for curvature-dependent gauge selection is
+Uhlenbeck's local Coulomb gauge theorem \cite{Uhlenbeck82}. Feehan's
+curvature gap for smooth Yang--Mills connections on closed Riemannian
+manifolds, with its corrigendum, gives a continuum flatness result under
+\(L^{d/2}\) curvature smallness \cite{Feehan17,Feehan24}. The corrigendum
+addresses the failure of a linear Sobolev distance estimate near some
+flat strata, including an \(\SU(2)\) torus example. Our estimates use
+plaquette chords or angles at a fixed periodic lattice and apply an
+explicit discrete slice. L\"uscher's \(\SU(2)\) small-action
+condition \(\tr(I-P_p)<0.03\) on every plaquette guarantees a
+well-defined integer topological charge, invariant under deformations
+that avoid exceptional fields \cite{Luscher82}. In the
+renormalization-group construction of lattice gauge fields, Ba\l{}aban
+constructs minimizing background fields among regular gauge fields
+with fixed averages \cite{Balaban85}. The flatness threshold here
+applies to stationary fields of the unconstrained Wilson action on a
+fixed periodic lattice.
+
+The flatness radius organizes the stationary geometry of the Wilson action
+across curvature scales. Below the threshold, Theorems~\ref{thm:uniform} and~\ref{thm:p528}
+rule out all nonflat critical points uniformly over arbitrary winding holonomies.
+Above it, specific nonflat stationary families probe both how sharp the threshold
+can be and how holonomy governs Morse instability. For the abelian theory the
+exact radius is \(2\pi/L^2\); nonabelian irreducible critical fields at \(L=3,4\)
+in three dimensions (Theorem~\ref{thm:witness}) already fall strictly below this
+abelian threshold, extend as stationary irreducible fields to every higher
+dimension \(d\ge 3\), and in three dimensions carry certified small positive Morse
+indices. At larger plaquette curvature, the spectra
+of two explicit saddle families illustrate contrasting holonomy mechanisms.
+For an abelian double flux at curvature angle \(2\pi/9\) (Theorem~\ref{thm:double}),
+we separate charged variations across two planes and certify a negative direction
+uniformly over all four holonomy parameters, showing that at this coarse \(3^4\) lattice spacing the grid restriction of every member of the corresponding continuum self-dual family is a Wilson saddle. At maximal central curvature (angle \(\pi\),
+Theorem~\ref{thm:seam}), adjoint holonomy around a central sheet determines three
+twisted Fourier grids whose negative modes yield an exact Morse index count
+and a large-\(L\) area law. We discuss the relation of these two saddle families to
+earlier constant-field and vortex calculations in Sections~\ref{sec:flux}
+and~\ref{sec:seam}.
+
+\section{Conventions and statements}
+
+Let \(\Lambda_L^d=(\Z/L\Z)^d\), with directions \(0,\ldots,d-1\), and
+let \(e_\mu\) be the unit displacement in direction \(\mu\).
+There is one independent link \(U_\mu(x)\in\SU(N)\) for each positive
+edge. The opposite orientation is represented by the inverse. Each
+plaquette is counted once, with
+\[
+ P_{\mu\nu}(x)=U_\mu(x)U_\nu(x+e_\mu)
+                   U_\mu(x+e_\nu)^{-1}U_\nu(x)^{-1},
+ \qquad \mu<\nu.
+\]
+A gauge transformation acts by
+\(U^g_\mu(x)=g_xU_\mu(x)g_{x+e_\mu}^{-1}\). Stationarity refers to
+arbitrary link variations of the Wilson plaquette action
+\cite{Wilson74}. Write \(W_N=\sum_p(N-\Real\tr P_p)\) for the unnormalized action and
+\(S_N=W_N/N=\sum_p(1-N^{-1}\Real\tr P_p)\) for the normalized one. For \(\SU(2)\) we use unit
+quaternions, with \(\mathbf i\mathbf j=\mathbf k\), and the round
+unit-sphere metric. In particular an imaginary quaternion \(X\) has
+tangent length \(|X|\) along \(U\exp(tX)\). The metric and action
+conversions used throughout the paper are collected in Table~\ref{tab:conv},
+and the main theorems are summarized in a common normalization in
+Table~\ref{tab:results}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+Quantity & Defining \(\SU(N)\) representation & Unit-quaternion \(\SU(2)\) \\
+\midrule
+Normalized plaquette deficit
+ & \(1-N^{-1}\Real\tr P\) & \(1-\cos\theta=2\sin^2(\theta/2)\) \\
+Frobenius chord \(\rho(P)\)
+ & \(\|P-I\|_F\) & \(2\sqrt 2\sin(\theta/2)\) \\
+Geodesic convention
+ & \(\langle X,Y\rangle=\Real\tr(X^*Y)\) & \(\theta=\arccos(\Real P)\) on unit \(S^3\) \\
+Unnormalized action \(W_N\)
+ & \(\tfrac12\sum_p\rho(P_p)^2\) & \(2\sum_p(1-\cos\theta_p)\) \\
+Normalized action \(S_N\)
+ & \(\tfrac1{2N}\sum_p\rho(P_p)^2\) & \(\sum_p(1-\cos\theta_p)\) \\
+\bottomrule
+\end{tabular}
+\caption{Action and metric conversions. The Frobenius tangent norm on
+\(\mathfrak{su}(2)\) is \(\sqrt 2\) times the unit-quaternion norm.
+A positive scalar action factor preserves stationarity and index.
+All \(\SU(2)\) Rayleigh quotients below are for \(S_2\) in the
+unit-quaternion metric.}
+\label{tab:conv}
+\end{table}
+
+A field is \emph{flat} if all its plaquettes are \(I\). For example,
+arbitrary commuting constant links are flat and their winding
+holonomies can be noncentral. Periodic gauges conjugate the based
+winding holonomies. The proofs below do not impose their triviality.
+We use the angle radius \(r_L(G,d)\) for \(G=\SU(2)\) or \(\UU(1)\),
+defined as the infimum of \(\max_p\theta_p\) among nonflat stationary
+fields. For \(\UU(1)\), \(\theta_p\) is the absolute principal phase
+and the action is \(\sum_p(1-\Real P_p)\). The radius equals the
+supremum of the strict thresholds implying flatness. Whether the
+endpoint itself implies flatness is a separate question. An
+\(\SU(2)\) field is called irreducible if there is no nonzero
+covariantly constant adjoint section.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.68\linewidth}@{}}
+\toprule
+Result & Scope and normalization \\
+\midrule
+Uniform flatness & \(\SU(N)\), \(d=4\), \(N\ge2\), \(L\ge3\).
+Stationarity for \(W_N\) and \(\rho(P_p)\le 3/(4N^3L^5)\).
+The normalized deficit bound is \(9/(32N^7L^{10})\). \\
+Side-three flatness & \(\SU(2)\), \(d=4\), \(L=3\).
+Stationarity for \(S_2\) and \(\theta_p\le 1/528\), or deficit
+at most \(1-\cos(1/528)\) and chord at most \(2\sqrt2\sin(1/1056)\). \\
+Upper witnesses & \(\SU(2)\), \(d\ge3\), action \(S_2\).
+Angle ceilings \(0.44345661\) at \(L=3\) and \(0.25229231\) at \(L=4\).
+For \(d=2\) and \(L\ge 3\) the radius equals \(2\pi/L^2\). \\
+Double flux & \(\SU(2)\), \(d=4\), \(L=3\), \(01\) and \(23\)
+angles \(2\pi/9\), all other plaquettes flat.
+The \(S_2\) Hessian has a charged quotient below \(-0.2388375\)
+for every holonomy parameter. \\
+Central sheet & \(\SU(2)\), \(d=4\), \(L\ge3\), \(L^2\) negative
+central plaquettes (angle \(\pi\), chord \(2\sqrt2\), deficit \(2\)).
+The \(S_2\) Hessian has index \(15\) at \(L=3\) and
+\(\operatorname{ind}(L)/L^2\to 3c\). \\
+\bottomrule
+\end{tabular}
+\caption{Results in a common plaquette and action convention.
+The proofs specify the endpoints that are included.}
+\label{tab:results}
+\end{table}
+
+\begin{theorem}[Uniform flatness]\label{thm:uniform}
+On the periodic four-torus of side \(L\ge 3\), a stationary
+\(\SU(N)\) field, \(N\ge2\), is flat if
+\[
+             \max_p\rho(P_p)\le \frac{3}{4N^3}\,L^{-5}.
+\]
+The coefficient \(3/(4N^3)\) can be replaced at the indicated ranks by
+\[
+\begin{array}{c|rrrrrr}
+ N &3&4&5&6&8&10\\ \hline
+ c_N &1/30&1/80&1/150&1/280&1/550&1/1000 .
+\end{array}
+\]
+For every \(N\ge3\) the coefficient \(9/(10N^3)\) is also admissible; it exceeds the tabulated value at
+\(N=4,5,6\).
+The estimates on the coefficients use interval arithmetic.
+\end{theorem}
+
+\begin{theorem}[Side-three flatness]\label{thm:p528}
+On the periodic \(3^4\) lattice, a stationary \(\SU(2)\) field with
+\(\max_p\theta_p\le 1/528\) is flat.
+\end{theorem}
+
+\section{A gauge and slice for small plaquettes}\label{sec:slice}
+
+We give the arguments shared by the two flatness proofs. Until the end
+of Section~\ref{sec:p528}, the dimension is four. Bounds on path
+products use either the bi-invariant matrix chord \(\|U-V\|_F\) or
+the bi-invariant quaternion distance. Write \(\varepsilon\) for the
+plaquette bound in the relevant distance.
+
+\subsection{Winding products and an explicit comparison field}
+
+Let \(P_\mu\) denote the positive winding product along direction
+\(\mu\) based at the origin. Changing two consecutive perpendicular
+steps of a path to the other two sides of the elementary face changes
+the transport by at most \(\varepsilon\). This follows by multiplying
+away the common prefix and suffix and using conjugation and inverse
+invariance of the distance from \(I\). The same estimate holds for
+negative coordinate steps by reorienting and rebasing the plaquette.
+Telescoping such replacements moves the based \(\mu\)-ring by one
+transverse step at cost \(L\varepsilon\), where the displaced ring is
+conjugated by the step transport. It also interchanges the two winding
+paths \(P_\mu P_\nu\) and \(P_\nu P_\mu\) using the \(L^2\) swaps
+of the elementary steps in the two blocks. Their distance is at most
+\(L^2\varepsilon\).
+
+Multiply all positive \(\mu\)-links crossing the coordinate seam by a
+common central element, independently for each \(\mu\). Each plaquette
+crossing that seam has two such links with opposite signs in its
+oriented boundary. Thus the transformation leaves the plaquette matrices
+and the action fixed and preserves criticality. For a unitary spectrum,
+cut its circle at a largest gap and lift the phases to the remaining
+arc. In \(\SU(N)\) that arc has length at most
+\(a_N=2\pi(N-1)/N\). The sum of the lifts is \(2\pi m\) for an
+integer \(m\), so the central multiplier \(e^{-2\pi i m/N}I\) gives
+a traceless lift with spread at most \(a_N\). We use this multiplier on
+the seam for \(P_\mu\). Here spread is the difference of the largest and
+smallest angle in the chosen traceless lift. If two traceless lifts of
+the same phases each have spread less than \(2\pi\), match their labels
+by eigenvalue. Their angle differences are \(2\pi n_j\) with
+\(\sum_j n_j=0\). A nonzero vector \((n_j)\) has a pair differing by
+at least two. For that pair the two lifted angle differences would
+then differ by at least \(4\pi\), whereas their absolute values sum
+to less than \(4\pi\). Hence such a
+lift is unique up to ordering, with equal lifts for repeated phases.
+
+If \(P_\mu\) has angle lifts \(\alpha_j\), define \(Q_\mu\) by replacing
+\(e^{i\alpha_j}\) by \(e^{i\alpha_j/L}\) in its spectral decomposition.
+This is an \(\SU(N)\) root, and the construction on its conjugacy class
+is equivariant. For \(P=P_\mu\), \(Q=Q_\mu\), and a unitary \(g\),
+the squares of the Frobenius distances of \(P,Q\) from their
+respective conjugates are
+\[
+ \sum_{ij}4|g_{ij}|^2\sin^2\bigl((\alpha_i-\alpha_j)/2\bigr),
+ \qquad
+ \sum_{ij}4|g_{ij}|^2\sin^2\bigl((\alpha_i-\alpha_j)/(2L)\bigr)
+\]
+in a spectral basis. The derivative of \(\log(\sin(y/L)/\sin y)\)
+is \(L^{-1}\cot(y/L)-\cot y>0\) on \((0,\pi)\), since
+\(x\cot x\) decreases there. For instance its derivative has numerator
+\(\sin x\cos x-x<0\). Thus the root is Lipschitz on conjugates with
+constant
+\[
+               \ell=\frac{\sin(\pi(N-1)/(NL))}{\sin(\pi/N)} .
+\]
+
+For the quaternion angle argument at \(L=3\), use signs on the seams
+to put \(P_\mu\) in the closed hemisphere \(\Real P_\mu\ge0\).
+Its principal cube root has angle at most \(\pi/6\). In geodesic polar
+coordinates, the cube-root map has radial derivative \(1/3\) and
+angular derivative norm \(\sin(y/3)/\sin y\le 1/2\) for
+\(0\le y\le\pi/2\). A shortest geodesic between hemisphere points
+stays in the hemisphere, choosing one through \(1\) for antipodal
+equatorial points. This proves the Lipschitz estimate with
+\(\ell=1/2\) in the spherical distance.
+
+In either metric, applying the root estimate to conjugation by
+\(P_\nu\) gives a commutation error \(\ell L^2\varepsilon\) for
+\(P_\nu,Q_\mu\). Applying it to conjugation of \(P_\nu\) by
+\(Q_\mu\) then gives \(\ell^2 L^2\varepsilon\) for \(Q_\nu,Q_\mu\).
+Errors for commuting powers through one factor add under telescoping.
+The same bounds apply to inverse factors by bi-invariance.
+
+Use representatives \(x_\mu\in\{0,\ldots,L-1\}\), or
+\(x_\mu\in\{-1,0,1\}\) in the angle argument. Let \(T(x)\) be
+transport along the coordinate-ordered path of signed lengths \(x_\mu\)
+and let \(K(x)=\prod_{\mu=0}^3Q_\mu^{x_\mu}\) in that order. With
+\(g_x=K(x)^{-1}T(x)\) and \(y=x+e_\mu\) reduced into the coordinate
+domain, write
+\[
+ U^g_\mu(x)=K(x)^{-1}\bigl(T(x)U_\mu(x)T(y)^{-1}\bigr)K(y).
+\]
+Put \(A=\sum_{\nu<\mu}|x_\nu|\), \(B=\sum_{\nu>\mu}|x_\nu|\).
+Move the final \(\mu\)-step back through the suffix of the path at
+cost \(B\varepsilon\). Off the seam the resulting path is \(T(y)\),
+so the bracketed product is within \(B\varepsilon\) of identity.
+Writing \(K(x)=J Q_\mu^{x_\mu}Y\), with prefix \(J\) and suffix
+\(Y\), we have \(K(x)^{-1}K(y)=Y^{-1}Q_\mu Y\).
+On the seam the signed \(\mu\)-segments differ by a positive winding
+ring based at the end of the prefix. Moving it to the origin costs
+\(LA\varepsilon\). Replace the bracketed product by \(P_\mu\),
+move it through \(J\) at cost \(A\ell L^2\varepsilon\), and use
+\(Q_\mu^L=P_\mu\) and \(y_\mu=x_\mu+1-L\). This again leaves
+\(Y^{-1}Q_\mu Y\) up to the stated errors. In both cases moving
+\(Q_\mu\) through the suffix costs \(B\ell^2 L^2\varepsilon\).
+Consequently the residual distance of the link from \(Q_\mu\) is
+at most \(c_e\varepsilon\), where
+\begin{equation}\label{eq:gauge}
+ c_e=B u+\mathbf 1_{\text{seam}} A w,
+ \qquad u=1+\ell^2L^2,\quad w=L+\ell L^2.
+\end{equation}
+
+In uncentered coordinates, let \(m_1=(L-1)/2\) and
+\(m_2=(L-1)(2L-1)/6\) be the first two moments of one coordinate.
+Summing over directions and sites gives \(6m_2+8m_1^2\) times
+\(L^4\) for \(\sum_e B^2\), and the same moment times \(L^3\)
+for \(\sum_{e\text{ on seam}} A^2\). Indeed the number of suffix
+(or prefix) directions runs through \(0,1,2,3\), whose sums of
+\(k\) and \(k(k-1)\) are \(6\) and \(8\).
+For \(\sum_{e\text{ on seam}}AB\), distinct prefix and suffix
+coordinates give \(4m_1^2 L^3\). Thus
+\begin{equation}\label{eq:K}
+ K_L^2:=\sum_e c_e^2
+   =L^3(L-1)(4L-3)(L u^2+w^2)+2L^3(L-1)^2 u w.
+\end{equation}
+The same moment argument for centered \(L=3\) uses \(|x_\mu|\)
+with both moments equal to \(2/3\). The three sums are
+\(612,48,204\) for \(B^2,AB,A^2\), respectively, with the seam
+restriction for the last two. Substituting \(u=13/4\), \(w=15/2\)
+gives \(K_3^2=81117/4<143^2\) for this angle construction.
+
+\subsection{Fit, first variations and averaged curvature}\label{sec:fit}
+
+Minimize the sum of squared geodesic distances of \(U^g_\mu(x)\)
+from constant directional links \(H_\mu\). The domain consists of
+all vertex gauges and a compact set of homogeneous links specified
+in each proof below. The comparison \eqref{eq:gauge} supplies a cap
+\(M\) on the square root \(E\) of the minimum. We will show that the
+fitted links are interior and each residual has a unique shortest
+logarithm \(a_\mu(x)\), with
+\[
+                 U^g_\mu(x)=H_\mu\exp(a_\mu(x)),\qquad
+                 E^2=\sum_{x,\mu}\|a_\mu(x)\|^2 .
+\]
+Here and in the next subsection, tangent norms are the Frobenius
+or unit-quaternion norms of the respective proof. A link velocity
+in right exponential coordinates is compared with \(a_\mu(x)\)
+by the first variation of squared geodesic distance. Varying
+\(H_\mu\) as \(H_\mu\exp(tY_\mu)\) gives derivative
+\(-2\langle a_\mu(x),Y_\mu\rangle\).
+For a site variation \(\exp(t\xi_x)\), the right velocity is
+\(\Ad(\exp(-a_\mu(x)))\Ad(H_\mu^{-1})\xi_x-\xi_{x+e_\mu}\).
+Its pairing with \(a_\mu(x)\) drops the first adjoint factor since
+that adjoint fixes \(a_\mu(x)\). We obtain the exact equations
+\begin{equation}\label{eq:slice}
+ \sum_x a_\mu(x)=0,\qquad D_H^*a=0,\qquad
+ (D_H\xi)_\mu(x)=\Ad(H_\mu^{-1})\xi_x-\xi_{x+e_\mu}.
+\end{equation}
+
+Let \(P_p(t)\) be the plaquette along the path
+\(H_\mu\exp(t a_\mu(x))\), with
+\(C_{\mu\nu}=H_\mu H_\nu H_\mu^{-1}H_\nu^{-1}\).
+The successive derivatives of each plaquette factor are obtained by
+inserting the constant velocity once or twice. Multiplicativity of
+quaternion norms or, for matrices, invariance of the Frobenius norm
+under unitary factors and \(\|AB\|_F\le\|A\|_F\|B\|_F\), gives
+\[
+ \|P_p(1)-P_p(0)-P'_p(0)\|
+       \le \tfrac12\Big(\sum_{e\in p}\|a_e\|\Big)^2.
+\]
+For each fixed orientation the average of \(P'_p(0)\) vanishes by
+\eqref{eq:slice}, since it is a linear combination of directional
+means in fixed frames. A link in either of the two directions occurs
+twice in the orientation sum. Thus in the ambient matrix or
+quaternion chord,
+\begin{equation}\label{eq:mean}
+ \|C_{\mu\nu}-I\|
+   \le \varepsilon+\frac{4E^2}{L^4}.
+\end{equation}
+For the quaternion application the chord on the left is used and
+the angle bound controls the chord at \(t=1\).
+Also, the single-face distance between \(P_p(1)\) and
+\(C_{\mu\nu}\) is at most \(\sum_{e\in p}\|a_e\|\le 2E\)
+in the geodesic metric. In both arguments let \(\Pi\) subtract the
+orientation means in the ambient space of plaquettes. Then
+\(\Pi P(0)=0\), \(\Pi P'(0)=P'(0)\), and
+\begin{equation}\label{eq:project}
+             \|\Pi P(1)\|_2\le\sqrt{6}\,L^2\varepsilon .
+\end{equation}
+
+\subsection{Fourier coercivity on the fitted slice}\label{sec:fourier}
+
+Put \(R_\mu=\Ad(H_\mu)\), \(b_\mu=R_\mu a_\mu\). At ordinary
+momentum \(p\in (2\pi/L)\Z_L^4\) define
+\[
+ A_\mu=e^{ip_\mu}R_\mu-I,\quad
+ G=(-A_\mu)_\mu,\quad
+ (\mathcal C b)_{\mu\nu}=A_\mu b_\nu-A_\nu b_\mu,
+ \quad \Delta=\sum_\mu A_\mu^*A_\mu.
+\]
+Equation~\eqref{eq:slice} gives \(G^*b=0\), and the ordinary
+zero-momentum part of every \(b_\mu\) vanishes. Let \(\mathcal S b\)
+denote the derivative of the plaquette transported on the right by
+\(C_{\mu\nu}^{-1}\). For a positive factor the derivative in left
+coordinates contributes its velocity conjugated by the prefix. For an
+inverse factor the left velocity \(b\) enters with a minus sign and is
+conjugated by the prefix including that inverse factor (equivalently, the
+right velocity \(a\) enters with a minus sign and is conjugated by the prefix excluding that inverse factor). Applying this rule to the four
+factors gives
+\[
+ (\mathcal S b)_{\mu\nu}=
+ b_\mu+e^{ip_\mu}R_\mu b_\nu
+  -\Ad(C_{\mu\nu})e^{ip_\nu}R_\nu b_\mu
+  -\Ad(C_{\mu\nu})b_\nu .
+\]
+In particular \(\mathcal S-\mathcal C\) is the last two terms with
+\(\Ad(C_{\mu\nu})\) replaced by \(\Ad(C_{\mu\nu})-I\).
+Suppose \(\|\Ad(C_{\mu\nu})-I\|\le 2s\) and write
+\(k\) for a lower bound on \(\Delta\) at nonzero momentum.
+Normality of each \(A_\mu\) gives
+\begin{equation}\label{eq:bochner}
+ \mathcal C^*\mathcal C+GG^*=I_4\otimes\Delta+\mathcal K,\qquad
+ \mathcal K_{\mu\mu}=0,\quad
+ \mathcal K_{\mu\nu}=[A_\mu,A_\nu^*]\quad(\mu\ne\nu).
+\end{equation}
+Indeed the diagonal entries are \(\sum_{\nu\ne\mu}A_\nu^*A_\nu+
+A_\mu A_\mu^*\) and the off-diagonal entries are
+\(-A_\nu^*A_\mu+A_\mu A_\nu^*\).
+The norm of the latter commutator is that of
+\([R_\mu,R_\nu^{-1}]\), which is \(\|\Ad(C_{\mu\nu})-I\|\)
+by multiplying by orthogonal factors. The block row and column
+bounds give \(\|\mathcal K\|\le 6s\).
+Also \(\|\mathcal S-\mathcal C\|\le 2\sqrt{6}s\), since
+\(\sum_{\mu<\nu}(\|b_\mu\|+\|b_\nu\|)^2\le 6\|b\|^2\).
+Consequently, for \(k>6s\),
+\begin{equation}\label{eq:coercive}
+       \|P'(0)\|_2=\|\mathcal S b\|_2\ge
+       \bigl(\sqrt{k-6s}-2\sqrt{6}s\bigr) E .
+\end{equation}
+This estimate uses the actual possibly noncommuting fitted links.
+In the matrix case one may take \(s\) from \eqref{eq:mean}, as
+\(\|\Ad(C)-I\|\le 2\|C-I\|_{\mathrm{op}}\le 2\|C-I\|_F\).
+For quaternions \(\|\Ad(C)-I\|=2|\sin d(C,1)|\), since the
+adjoint is rotation by twice the quaternion angle.
+
+A related exact formula will be used for the Hessian. At a
+homogeneous background, write
+\(P_p(t)=\prod_{i=1}^4\exp(tX_i)\,C_{\mu\nu}\), transporting
+each signed generator by the fixed factors preceding it. Hence
+\(\|X_i\|=\|a_{e_i}\|\), and with \(Z=\sum_i X_i\),
+\begin{equation}\label{eq:hessian-prod}
+ P'_p(0)=Z C_{\mu\nu},\qquad
+ P''_p(0)=\Bigl(Z^2+\sum_{i<j}[X_i,X_j]\Bigr) C_{\mu\nu}.
+\end{equation}
+The same computation applies at an arbitrary background, with \(C_{\mu\nu}\) replaced by the plaquette
+value \(P_p(0)\); this general form is used in Sections~\ref{sec:flux} and~\ref{sec:seam}.
+For any such path from a fit, the action derivative at \(t=0\)
+vanishes by directional mean zero, as the gradient at a homogeneous
+field is independent of the site. At \(t=1\) the derivative vanishes
+if the given field is stationary.
+
+\section{The uniform \texorpdfstring{\(\SU(N)\)}{SU(N)} bound}\label{sec:uniform}
+
+Take \(\varepsilon_0=c_N L^{-5}>0\) to be one of the thresholds
+in Theorem~\ref{thm:uniform}. In the bounds of Section~\ref{sec:slice}
+we may use \(\varepsilon=\varepsilon_0\), even for fields with
+strictly smaller curvature. Use the uncentered comparison and the
+Frobenius chord. Fit homogeneous links having a traceless lift
+of spread at most \(c_{\max}/L\), where
+\(c_{\max}=2\pi-\pi/N\). This set is compact by its description
+as the conjugates of the exponential of a closed bounded set of
+traceless angle vectors. The \(Q_\mu\) constructed above belong to it.
+
+\subsection{Geodesic cost and interiority}
+
+Put \(x_0=K_L\varepsilon\) and
+\begin{equation}\label{eq:M}
+             M=\frac{x_0}{\sqrt{1-x_0^2/4}} .
+\end{equation}
+We check that this is a legitimate \(\SU(N)\) geodesic cap.
+Put \(\lambda=L\ell\le\pi N/2\), by
+\(\sin(\pi/N)\ge2/N\) and \(\sin y\le y\).
+The triangle inequality on the two terms of \(c_e\) in
+\eqref{eq:gauge} and the counts in \eqref{eq:K} give
+\[
+ K_L\le 2 L^3(1+\lambda^2)+2 L^{7/2}(1+\lambda).
+\]
+Every advertised constant has \(c_N\le N^{-3}\).
+Thus
+\[
+ N x_0\le 2\left(
+ \frac{1/4+\pi^2/4}{9}+\frac{1/4+\pi/4}{\sqrt{27}}\right)
+ <\frac{2246}{2205}<\frac43 ,
+\]
+using \(\pi<22/7\) and \(\sqrt{27}>5\).
+For each competitor residual matrix, its principal eigenangles
+\(\alpha_j\) satisfy
+\(\|\alpha\|_2\le(1-x_0^2/4)^{-1/2}\|U^g_e-Q_\mu\|_F\).
+This follows by
+\(\arcsin y\le y/\sqrt{1-y^2}\) on \([0,1)\), applied
+to each eigenvalue chord. Since \(x_0<2/3\), \(NM<\tfrac43(1-\tfrac19)^{-1/2}=\sqrt2\), i.e.\ \(M<\sqrt{2}/N\), and
+\(|\sum_j\alpha_j|\le\sqrt N M<2\pi\).
+The determinant condition makes this sum an integer multiple of
+\(2\pi\), so it is zero. Thus the principal logarithm lies
+in \(\mathfrak{su}(N)\) and supplies a geodesic of this length. It is shortest because geodesics from the identity for this
+bi-invariant metric are one-parameter subgroups and the principal
+angle choices minimize the Euclidean length among all logarithms.
+This also shows that the fitted residuals, with individual distance
+at most \(M<\pi\), have unique shortest logarithms and smooth squared
+distance there. The comparison gives \(E\le M\).
+
+In each direction choose a \(\mu\)-line of minimal residual cost.
+There are \(L^3\) such lines. Cauchy--Schwarz on the chosen line
+gives total residual at most \(E/L\), so telescoping its product
+bounds the chord of its holonomy from \(H_\mu^L\) by \(E/L\).
+Compare that winding line with the one through the origin by at
+most \(3\lfloor L/2\rfloor\) transverse steps, and conjugate to
+the gauge used at the chosen base site. Then the chord of
+\(H_\mu^L\) from a conjugate of \(P_\mu\) is at most
+\[
+ \eta=M/L+3\lfloor L/2\rfloor L\varepsilon,\qquad
+ \delta=2\arcsin(\eta/2).
+\]
+The certified bounds below ensure \(\eta<2\).
+For normal matrices, the squared Frobenius distance is the sum of
+the squared pairwise eigenvalue distances weighted by the squared
+overlaps of their eigenbases. Those weights form a doubly stochastic
+matrix. By the Birkhoff--von Neumann theorem it is a convex
+combination of permutation matrices, so there is a
+matching of eigenvalues with total squared cost at most \(\eta^2\).
+Let \(\theta_j\) be the traceless lift for \(H_\mu\) and
+\(\phi_j\) that for \(P_\mu\). After matching,
+\(L\theta_j=\phi_j+\delta_j+2\pi n_j\) with
+\(|\delta_j|\le\delta\). If \(N\delta<2\pi\), summing
+shows that the integers \(n_j\) have sum zero. If any are nonzero,
+two of them differ by at least two and the spread of \(L\theta\)
+is at least \(4\pi-a_N-2\delta\). This exceeds \(c_{\max}\)
+under \(2\delta<\pi/N\), contradicting the fitting domain.
+Thus \(n_j=0\) for all \(j\) and
+\begin{equation}\label{eq:spread}
+       \spn(H_\mu)\le (a_N+2\delta)/L < c_{\max}/L .
+\end{equation}
+An element with this strict margin is interior. To see this even
+at a repeated eigenvalue, cut the circle in the open gap outside
+the chosen lift, and continue the angles of nearby spectra there.
+Their sum is a continuous integer multiple of \(2\pi\), hence
+remains zero. This justifies the full variations \eqref{eq:slice}.
+
+\subsection{Selection of the small residual and stationarity}
+
+At nonzero momentum choose a direction with \(p_\mu\ne0\).
+The adjoint eigenphases are differences of the lifted eigenangles
+of \(H_\mu\). Their magnitudes are bounded by \eqref{eq:spread}.
+The distance of \(p_\mu+\phi\) to \(2\pi\Z\) for each such
+phase \(\phi\) is therefore at least \(2\pi/L-(a_N+2\delta)/L\).
+It follows that the following constants are valid in
+\eqref{eq:coercive} and in the Hessian estimate:
+\begin{equation}\label{eq:num}
+\begin{split}
+ s&=\varepsilon+4M^2/L^4,\\
+ k&=4\sin^2((\pi/N-\delta)/L),\\
+ \sigma&=\sqrt{k-6s}-2\sqrt 6\,s,\\
+ \mathcal L&=(1-s)\sigma^2-18s.
+\end{split}
+\end{equation}
+In fact, with \(C_{\mu\nu}=I+D\) and \(\|D\|_{\mathrm{op}}\le s\),
+the unnormalized trace Hessian of one plaquette in
+\eqref{eq:hessian-prod} is at least
+\[
+       (1-s)\|Z\|_F^2-2s\sum_{i<j}\|X_i\|_F\|X_j\|_F .
+\]
+The trace of each commutator is zero,
+\(-\Real\tr Z^2=\|Z\|_F^2\), and the two error estimates follow
+from trace H\"older and \(\|XY\|_1\le\|X\|_F\|Y\|_F\), with
+\(\|\cdot\|_1\) here the matrix trace norm. The pairwise sum with
+factor two is at most three times the sum of the four squared norms.
+Six faces per link and \eqref{eq:coercive} thus give
+\(f''(0)\ge\mathcal L E^2\) for \(f(t)=W_N(H\exp(t a))\),
+when \(s<1\) and \(\sigma>0\).
+The product rule and three-factor Schatten H\"older give
+\[
+ |f'''(t)|\le \sum_p\Bigl(\sum_{e\in p}\|a_e\|_F\Bigr)^3
+     \le 96\sum_e\|a_e\|_F^3\le 96E^3 .
+\]
+The middle bound uses \((\sum_{i=1}^4 x_i)^3\le16\sum_i x_i^3\)
+and the six incidences. Since \(f'(0)=f'(1)=0\), Taylor's
+formula gives \(0\ge (\mathcal L-48E)E^2\).
+
+To improve the cap \(E\le M\), the same incidence calculation
+with fourth powers gives
+\[
+ \|P(1)-P(0)-P'(0)\|_2
+ \le \tfrac12\Bigl[\sum_p
+               \Bigl(\sum_{e\in p}\|a_e\|_F\Bigr)^4\Bigr]^{1/2}
+ \le \sqrt{96}\,E^2 .
+\]
+Use \eqref{eq:project} and \eqref{eq:coercive} to obtain
+\[
+ 0\le F(E):=C_2 E^2-\sigma E+B_0,\qquad
+ C_2=\sqrt{96},\quad B_0=\sqrt6\,L^2\varepsilon .
+\]
+If \(F(M)<0\), the smaller root is at most \(2B_0/\sigma\),
+as is seen by rationalizing the quadratic formula. Since \(M\)
+lies between the two roots, \(0\le E\le M\) implies that
+\(E\) lies at or below the smaller root. Therefore the five
+comparisons
+\begin{equation}\label{eq:test}
+ 2\delta<\pi/N,\quad k>6s,\quad
+ \sigma>0,\quad F(M)<0,\quad 2B_0/\sigma<\mathcal L/48
+\end{equation}
+suffice. The last comparison implies \(\mathcal L>0\) and
+\(s<1\), and the first implies \(N\delta<2\pi\). These are the
+comparisons justified by the interval certificate in
+Appendix~\ref{app:uniform}. They imply \(E=0\).
+
+\subsection{The homogeneous link equations}
+
+When \(E=0\) the field in the fitted gauge is homogeneous and
+stationary. To conclude flatness it suffices that each
+\(H_\mu\) has a traceless lift of spread less than \(\pi\),
+which follows from \eqref{eq:spread} and \(L\ge3\).
+Fix \(H_\mu=A\) diagonal with entries \(e^{i\alpha_j}\)
+and vary it homogeneously by replacing those entries by
+\(e^{i(1+t)\alpha_j}\). For \(B=H_\nu\), the corresponding
+homogeneous plaquette contribution per site is
+\[
+ \tfrac12\|AB-BA\|_F^2=\sum_{ij}|B_{ij}|^2
+                           (1-\cos(\alpha_i-\alpha_j)).
+\]
+The derivative at zero equals
+\(\sum_{ij}|B_{ij}|^2(\alpha_i-\alpha_j)\sin(\alpha_i-\alpha_j)\).
+Each term is nonnegative and the angle factor is strictly positive
+for distinct angles in a spread less than \(\pi\).
+Stationarity equates the sum of these derivatives over \(\nu\ne\mu\)
+to zero, so every \(H_\nu\) preserves every eigenspace of
+\(H_\mu\). All the links commute. Undoing the comparison gauges
+and central seam multipliers preserves identity plaquettes. This
+finishes the analytic part of Theorem~\ref{thm:uniform}.
+
+\section{The side-three angle bound}\label{sec:p528}
+
+We now work on \(3^4\) with the quaternion metric and action \(S_2\).
+Use \(\varepsilon=1/528\) in the centered construction of
+Section~\ref{sec:slice}. Fit over homogeneous links with angles at
+most \(3/5\), a compact set that contains the cube roots.
+The comparison gives
+\[
+ E<143/528=M_0=13/48.
+\]
+As in the uncentered argument, pick a \(\mu\)-line of least residual
+cost. Its product differs from \(H_\mu^3\) by at most \(E/3\).
+At most three transverse steps, costing three plaquettes each,
+compare it with the root-based holonomy. Since all \(H_\mu\) in
+the fit satisfy \(3d(H_\mu,1)<\pi\), the angle of the cube is
+three times that of \(H_\mu\). Hence (using \(\pi<22/7\) and \(E<13/48\))
+\begin{equation}\label{eq:R}
+       d(H_\mu,1)\le\pi/6+3\varepsilon+E/9
+       < 9307/16632<14/25<3/5 .
+\end{equation}
+Thus the fit is interior, and the logs of length at most \(M_0<\pi\)
+are unique. Equation~\eqref{eq:slice} holds.
+
+Let \(\delta_H\) be the largest commutator angle of the fitted links.
+The chord dominates the sine of the angle, so
+\eqref{eq:mean} gives
+\[
+ \sin\delta_H\le\varepsilon+4M_0^2/81=s_0:=2831/513216 .
+\]
+The single-face bound gives \(\delta_H\le\varepsilon+2E<1\),
+which in particular ensures \(\cos\delta_H\ge1-s_0^2\).
+For \(R=14/25\), a nonzero momentum has some direction with
+distance at least \(2\pi/3\) to \(2\pi\Z\), and that direction's
+adjoint phases have magnitude at most \(2R\). Thus \(\Delta\)
+is bounded below by \(4\sin^2(\pi/3-R)\). Using
+\(\sqrt{3}/2>433/500\), \(\cos R\ge1-R^2/2\) and
+\(\sin R\le R\), we may use the rational bound
+\[
+ k(R)=4\bigl[(433/500)(1-R^2/2)-R/2\bigr]^2 .
+\]
+For this value of \(R\), the bracket is positive and
+\(k(R)-6s_0>(22/25)^2\). Equation~\eqref{eq:coercive} gives
+\[
+ \|P'(0)\|_2\ge\sigma_0 E,\qquad
+ \sigma_0=22/25-5s_0=10936877/12830400 ,
+\]
+where \(2\sqrt{6}<5\).
+
+\subsection{Two incidence estimates}
+
+For nonnegative numbers \(x_e\) on the links let
+\(E_x^2=\sum_e x_e^2\) and \(J\) be the set of unordered pairs
+of different links on a common face. Such a pair determines its face.
+Parallel links on a face are displaced by one transverse step, whose
+positive and negative versions are distinct at side three. Two
+perpendicular links share the corner of their face and determine the
+two signed steps out of that corner. Therefore the pairs contributed
+by different faces are disjoint, and each link belongs to exactly
+18 pairs, three in each of its six faces.
+
+For the quartic estimate we can assume \(E_x=1\).
+Put \(t=\sum_e x_e^4\), \(A_2=\sum_{\{i,j\}\in J}x_i^2x_j^2\),
+\(q_p=\sum_{e\in p}x_e^2\), and
+\(r_p=\sum_{i<j\in p}x_i x_j\). We have
+\(A_2\le(1-t)/2\), \(\sum_p q_p^2=6t+2A_2\le1+5t\), and
+\(\sum_p r_p^2\le6A_2\le3(1-t)\) by Cauchy--Schwarz.
+Since \((\sum_{e\in p}x_e)^2=q_p+2r_p\), the triangle
+and Cauchy--Schwarz inequalities give
+\begin{multline*}
+ \left[\sum_p\left(\sum_{e\in p}x_e\right)^4\right]^{1/2}
+ \le\sqrt{1+5t}+\sqrt{12(1-t)}\\
+ =\sqrt 5\sqrt{t+1/5}+\sqrt{12}\sqrt{1-t}
+ \le\sqrt{102/5}.
+\end{multline*}
+Restoring homogeneity and using the plaquette Taylor remainder
+yields \(\|P(1)-P(0)-P'(0)\|_2\le\sqrt{51/10}\,E^2\).
+
+For the cubic estimate, let \(C_{ij}\) be the sum of the two other
+link lengths in the face containing the pair \(\{i,j\}\), and
+let \(S_4=\sum_e x_e^4\) without rescaling \(E_x\).
+The expanded cubic sum is
+\[
+ 6\sum_e x_e^3
+ +3\sum_{\{i,j\}\in J}x_i x_j(x_i+x_j)
+ +2\sum_{\{i,j\}\in J}x_i x_j C_{ij}.
+\]
+Every face triple occurs through three of its pairs, which accounts
+for the coefficient two in the last term.
+Each of the two pair sums without its prefactor is at most
+\(6E_x\sqrt{A_2}\), since
+\(\sum_{\{i,j\}\in J}(x_i+x_j)^2\le36E_x^2\)
+and complementation of a face pair permutes \(J\).
+Also \(\sum_e x_e^3\le E_x\sqrt{S_4}\), and
+\(2A_2\le E_x^4-S_4\). It follows that the cubic sum is
+at most \(6E_x\sqrt{S_4}+30E_x\sqrt{A_2}\le\sqrt{486}\,E_x^3\).
+
+\subsection{Excluding a large residual}
+
+Projecting the plaquette Taylor expansion as in
+\eqref{eq:project}, we have
+\(\sigma_0 E\le \sqrt{486}/528+\sqrt{51/10}\,E^2\).
+Define
+\[
+ F_0(u)=(113/50)u^2-\sigma_0 u+221/5280 .
+\]
+The rational coefficients bound the two square-root constants
+upward, so \(F_0(E)\ge0\). Direct substitution gives
+\[
+  F_0(3/50)=-\frac{6164369}{5346000000},
+  \qquad F_0(13/48)=-\frac{14309399}{615859200}.
+\]
+Convexity and the initial cap exclude the whole interval
+\([3/50,13/48]\). In particular \(E<3/50\).
+
+\subsection{Using stationarity}
+
+With the improved cap, \eqref{eq:R} and \eqref{eq:mean} give
+\[
+ R_1=27/50>d(H_\mu,1),\qquad
+ s_1=2051/990000\ge \sin\delta_H .
+\]
+Here \(k(R_1)-6s_1>(93/100)^2\) by rational comparison. In
+\eqref{eq:hessian-prod}, write \(C_{\mu\nu}=c+v\) with \(v\)
+imaginary. The Hessian contribution for \(S_2\) is
+\[
+          c\Big|\sum_i X_i\Big|^2
+           +2v\cdot\sum_{i<j}(X_i\times X_j).
+\]
+This is the real-part identity for quaternion multiplication with
+\([X_i,X_j]=2X_i\times X_j\).
+The cross term is bounded below by \(-3s_1\sum_i |X_i|^2\),
+and \(c\ge1-s_1^2\). By the six link incidences and the
+coercivity bound,
+\[
+ f''(0)\ge \mathcal L_1 E^2,\qquad
+ \mathcal L_1=(1-s_1^2)(93/100-5s_1)^2-18s_1 .
+\]
+The quaternion product rule bounds \(|f'''(t)|\) by the cubic
+sum with \(x_e=|a_e|\), so \(|f'''(t)|\le\sqrt{486}E^3
+<(441/20)E^3\) when \(E>0\).
+Using \(f'(0)=f'(1)=0\) gives
+\begin{gather*}
+ 0\ge \bigl(\mathcal L_1-(441/40)E\bigr)E^2,\\
+ \mathcal L_1-(441/40)(3/50)
+ =\frac{5646221643330209517479}{38423840400000000000000}>0 .
+\end{gather*}
+Therefore \(E=0\).
+Write the homogeneous links as \(H_\mu=w_\mu+v_\mu\) with
+\(w_\mu>0\) because of the angle cap. Their admissible
+homogeneous variation
+\(H_\mu(t)=\sqrt{1-t^2|v_\mu|^2}+t v_\mu\) near \(t=1\)
+satisfies \(S_2(H(t))=t^4 S_2(H)\).
+Indeed, for unit quaternions \(A,B\),
+\(1-\Real(ABA^{-1}B^{-1})=\tfrac12|AB-BA|^2\)
+and \(AB-BA=2\operatorname{Im}(A)\times\operatorname{Im}(B)\).
+Stationarity forces \(S_2(H)=0\), hence all plaquettes are identity.
+Undoing the seams and gauge proves Theorem~\ref{thm:p528}.
+The rational comparisons and incidence counts can also be checked
+by the supplied script in Appendix~\ref{app:repro}.
+
+\section{Upper witnesses and the abelian comparison}\label{sec:witness}
+
+\begin{theorem}[Angle radius comparison]\label{thm:witness}
+For all \(d\ge2\), \(L\ge3\), the abelian radius is
+\(r_L(\UU(1),d)=2\pi/L^2\). For \(\SU(2)\) at \(d=2\) the radius
+equals the same value. For every \(d\ge3\),
+\[
+ \begin{split}
+ r_3(\SU(2),d)&\le0.44345661 < 2\pi/9,\\
+ r_4(\SU(2),d)&\le0.25229231 < 2\pi/16 .
+ \end{split}
+\]
+The two upper bounds are witnessed by irreducible, nonflat stationary
+fields. In \(d=3\) these fields are nondegenerate modulo gauge and
+have Morse indices \(3\) and \(1\), respectively. Existence and
+three-dimensional inertia use verified numerical certificates.
+\end{theorem}
+
+\subsection{Abelian and two-dimensional fields}
+
+Suppose an abelian stationary field has \(|\theta_p|<2\pi/L^2\)
+in principal phases. The signed sum of angles around any elementary
+cube is an integer multiple of \(2\pi\) by cancellation of links.
+Its absolute value is less than \(12\pi/L^2<2\pi\), so the angles
+form a real closed two-cochain. In dimension two closedness is
+automatic. The sum over any coordinate two-torus is likewise an
+integer multiple of \(2\pi\), and its absolute value is less than
+\(2\pi\), so each such period vanishes. Summing the parallel
+coordinate two-tori shows that the ordinary zero Fourier coefficient
+in each orientation is zero.
+
+These statements imply that the angles have the form \(dA\) for
+a real one-cochain \(A\), where \(d\) is the ordinary coboundary.
+For completeness, at nonzero momentum the symbol of \(d\) is
+exterior multiplication by \(z_j=e^{ip_j}-1\).
+Its anticommutator with contraction by \(\overline z\) is
+\(|z|^2I\): on an exterior monomial the sum of insertion followed
+by deletion and deletion followed by insertion is the identity
+for each matching index, and terms with distinct indices cancel.
+Thus a closed Fourier two-form \(B\) is \(z\wedge
+(\iota_{\overline z}B/|z|^2)\).
+The choices at opposite momenta are conjugate, so they give real
+\(A\). Link stationarity for an arbitrary phase variation gives
+\(d^*\sin\theta=0\). Testing it against \(A\) yields
+\[
+ 0=\langle A,d^*\sin\theta\rangle=\sum_p\theta_p\sin\theta_p .
+\]
+Each summand is strictly positive for a nonzero angle in
+\((-\pi,\pi)\); the field is flat.
+
+For equality of the radius, put \(\phi=2\pi/L^2\), set
+\(\theta_1(x)=\phi x_0\) on 1-links, and set
+\(\theta_0(x)=-L\phi x_1\mathbf 1_{x_0=L-1}\) on 0-links.
+All other link phases are zero. The discrete curl in the
+\(01\)-plane equals \(\phi\) except at the intersection of its
+two coordinate seams, where it equals \(\phi-2\pi\).
+Thus the \(01\)-plaquettes have phase \(\phi\) modulo
+\(2\pi\), and all other plaquettes have phase zero.
+Each link derivative cancels between the two parallel faces
+of an orientation, so this is a nonflat stationary example at
+the threshold. The embedding \(u\mapsto\operatorname{diag}
+(u,\bar u,1,\dots,1)\) preserves its criticality for \(W_N\):
+an insertion at a diagonal plaquette sees only diagonal entries
+of its generator, and their coefficients cancel orientation by
+orientation. In particular this gives an upper chord witness
+\(2\sqrt2\sin(\pi/L^2)\) for Theorem~\ref{thm:uniform}'s setting.
+
+For \(\SU(2)\) in dimension two, take the imaginary part of each
+positively oriented plaquette based at any of its four corners.
+At a given endpoint of a link, the two adjacent faces contribute
+with opposite signs to the link derivative, using their cyclically
+rebased positive words at that endpoint. Pairing with an arbitrary
+imaginary generator shows that the imaginary parts are equal
+there. The equalities around each vertex identify the imaginary
+parts of its four incident faces. Denote their common value by
+\(\xi_x\). Rebasing one of the shared faces along a link
+conjugates it by the inverse link transport, giving
+\(\xi_x=\Ad(U_\mu(x))\xi_{x+e_\mu}\).
+If \(\xi\) is nonzero, its length is constant, and a gauge
+puts its axis at \(\mathbf i\) at every vertex. Every link then
+lies in the corresponding \(\UU(1)\) centralizer and the
+abelian argument applies. If \(\xi=0\), every plaquette is
+central, with angle either zero or \(\pi\). A nonflat
+central field cannot lie below \(2\pi/L^2\).
+The embedded flux gives the converse bound and proves the
+two-dimensional assertion. The same centralizer argument in
+any dimension shows that a nonflat \(\SU(2)\) stationary field
+below the abelian angle threshold is irreducible.
+
+\subsection{Existence and inertia on the three-torus}
+
+The two input fields are stored as binary64 quaternion arrays.
+Each stored quaternion \(q_e\) means the exact vector of its
+binary entries. Normalize it to \(q_e/|q_e|\) in exact real
+arithmetic to define \(U_0\). We now show how the interval
+certificate for each seed gives a stationary field, with the
+arithmetic details and filenames in Appendix~\ref{app:witness}.
+
+Let \(\varphi(X)=U_0\exp X\) linkwise,
+\(f=S_2\circ\varphi\), \(g=\nabla f(0)\), and
+\(H=\nabla^2 f(0)\) in the Euclidean norm of quaternion
+generators. The infinitesimal gauge operator at a configuration
+\(U\) in right coordinates is
+\[
+ (D(U)\xi)_\mu(x)=\Ad(U_\mu(x)^{-1})\xi_x-\xi_{x+e_\mu}.
+\]
+Write \(D_0=D(U_0)\).
+A numerical singular value decomposition proposes a matrix \(Q\)
+with \(9L^3\) rows and \(6L^3\) columns, taken as exact binary
+entries. Set \(F(y)=Q^T\nabla f(Qy)\), \(A=Q^THQ\).
+The certificate verifies the following common bounds, with
+\(n_-=3\) for side three and \(n_-=1\) for side four:
+\begin{equation}\label{eq:seedbounds}
+\begin{gathered}
+ \|g\|<10^{-14},\quad \|Q\|<1.000001,\qquad
+ \operatorname{dist}(0,\operatorname{spec}A)>0.0002999999,\\
+ \operatorname{ind}(A)=n_-,\quad
+ \sigma_{\min}([Q,D_0/\sqrt6])>0.2,\quad
+ \lambda_{\min}(D_0^T D_0)>0.28 .
+\end{gathered}
+\end{equation}
+The factor \(\sqrt6\) is the exact norm of each gauge column,
+from three incoming and three outgoing links.
+
+We justify an explicit contraction bound in the exponential chart.
+For \(\|X\|\le r\), the exponential power series and submultiplicative
+quaternion norm bound a mixed derivative of order \(k\) of one
+exponential by \(e^r\) times the product of the norms of the
+inserted vectors. Indeed the series term of order \(m\ge k\)
+gives at most \(m!/(m-k)!\) placements and the corresponding norm
+bound is \(r^{m-k}/(m-k)!\) times that product.
+With \(S_p(Y)=\sum_{e\in p}|Y_e|\), the product rule gives
+\[
+ |D^3 f(X)[Y,Z,W]|
+  \le e^{4r}\sum_p S_p(Y)S_p(Z)S_p(W).
+\]
+For unit \(Y\), put \(s_p(Y)=\sum_{e\in p}|Y_e|^2\).
+Then \(S_p(Y)^3\le8 s_p(Y)^{3/2}\le8s_p(Y)\)
+and \(\sum_p s_p(Y)=4\) in three dimensions.
+H\"older over plaquettes yields
+\(\|D^3 f(X)\|\le32e^{4r}\).
+Similarly \(\sum_p S_p(Y)^2\le16\), giving
+\(\|D^2 f(X)\|\le16e^{4r}\).
+Only the specified small chart is used.
+
+On the ball \(\|y\|\le R=10^{-10}\) take
+\(r=1.000001\cdot10^{-10}\). By \eqref{eq:seedbounds},
+\(\|A^{-1}\|<3334\), \(\|F(0)\|<1.000001\cdot10^{-14}\), and
+\(DF\) is Lipschitz with constant less than \(33\) there.
+The map \(T(y)=y-A^{-1}F(y)\) has derivative norm less
+than \(3334\cdot 33 R<1.11\cdot10^{-5}\). Its value at zero
+has norm less than \(3.33401\cdot10^{-11}\).
+More precisely
+\(\|T(y)\|\le3.33401\cdot10^{-11}+3334\cdot33 R^2/2<R\)
+because \(DT(0)=0\) and the bound on \(DT\) is proportional
+to \(\|y\|\). Thus there is a unique fixed point \(y_*\) in this ball
+with \(F(y_*)=0\), and \(\|y_*\|\le\|T(0)\|/(1-q)\) with
+\(q<1.11\cdot10^{-5}\) (with \(\beta=1/\delta_0\ge\|A^{-1}\|\), \(K=32e^{4r}\|Q\|^3\) the Lipschitz bound for \(DF\) and
+\(\eta=\beta\|F(0)\|\), the verifier also checks the Newton--Kantorovich
+condition~\cite{Ortega68} \(\beta K\eta\le 1/2\), which likewise
+yields \(\|y_*\|\le 2\eta\)). Also
+\(\|DF(y_*)-A\|<33R\), preserving the certified inertia of
+the restriction to \(Q\).
+
+To see that this is a genuine critical point, write \(J_X\)
+for the left-trivialized derivative of the exponential, \(e^{-X}\mathrm d\exp_X\).
+The integral \(J_XY=\int_0^1\Ad(e^{-tX})Y\,dt\) gives
+\(\|J_X-I\|\le r\) because
+\(\|\operatorname{ad}X\|\le2\|X\|\).
+Thus \(\|J_X^{-1}-I\|\le r/(1-r)\).
+On site fields,
+\(\|D(U)\|\le2\sqrt{3}\) by the triangle inequality on the
+three link directions, and
+\(\|D(\varphi(X))-D_0\|\le2\sqrt{3}\,r\)
+by the bound on an individual conjugation.
+The coordinate gauge tangent map is
+\(\mathcal T(X)=J_X^{-1}D(\varphi(X))\). These estimates give
+\[
+   \|\mathcal T(X)-D_0\|
+     \le \frac{4\sqrt3\,r}{1-r}<7r .
+\]
+Hence the normalized matrix \([Q,\mathcal T(X)/\sqrt6]\)
+stays invertible throughout the ball by the lower singular value
+in \eqref{eq:seedbounds}. At \(X_*=Qy_*\) the differential of
+\(f\) annihilates the columns of \(Q\) by \(F(y_*)=0\) and
+annihilates \(\mathcal T(X_*)\) by gauge invariance.
+Therefore \(df(X_*)=0\). Invertibility of the chart differential
+gives stationarity of \(\varphi(X_*)\).
+The positive bound on \(D_0^TD_0\) persists under the operator
+perturbation, proving irreducibility. The Hessian annihilates the
+infinitesimal gauge directions by differentiating gauge invariance
+at a stationary point. In the direct sum of that tangent space
+and the columns of \(Q\), the remaining Hessian block is
+\(DF(y_*)\), so nondegeneracy modulo gauge and the stated indices
+follow.
+
+The maximum seed angle is enclosed directly by interval plaquette
+products, then increased by at most \(4r\) for the displacement
+in the chart. This uses telescoping in the spherical distance and
+at most \(r\) of displacement per link. The output bounds and
+normalized action enclosures in three dimensions are
+\[
+\begin{array}{c|c|c|c}
+ L & \text{upper bound on }\max_p\theta_p &
+           \text{action interval (rounded outward)} & \text{index}\\ \hline
+ 3 & 0.443456606786297 & [5.354967353,5.354967355] & 3\\
+ 4 & 0.252292302933293 & [4.258602448,4.258602450] & 1
+\end{array}
+\]
+with the angle bounds rounded upward in the certificate.
+In particular both fields are nonflat.
+
+\subsection{Extension in the dimension}
+
+For \(d>3\), repeat a three-dimensional field independently of
+all extra coordinates and put the new links equal to the identity.
+A plaquette in original directions is a copy of its
+three-dimensional plaquette. Each other plaquette is identity,
+because the new links are identity and the old links are constant
+in the new directions. The first variation of the action of each identity plaquette
+vanishes separately. Hence the original link equations
+give all nontrivial contributions, and the extended field is
+stationary. A parallel adjoint section must be independent of
+the new coordinates because their links are identity, and then
+is parallel for the original field. Irreducibility therefore
+persists, with the same maximum plaquette angle.
+This proves Theorem~\ref{thm:witness} in all stated dimensions.
+The inertia calculations above are confined to the original
+three-dimensional witnesses.
+
+\section{Charged instability of the double flux}\label{sec:flux}
+
+On \(\Lambda_3^4\) take the \(\SU(2)\) links
+\(U_\mu(x)=\exp(\mathbf i\theta_\mu(x))\), where
+\(\phi=2\pi/9\) and
+\begin{equation}\label{eq:double}
+\begin{aligned}
+ \theta_0(x)&=-3\phi x_1\mathbf 1_{x_0=2}+h_0/3,
+       &\theta_1(x)&=\phi x_0+h_1/3,\\
+ \theta_2(x)&=-3\phi x_3\mathbf 1_{x_2=2}+h_2/3,
+       &\theta_3(x)&=\phi x_2+h_3/3 .
+\end{aligned}
+\end{equation}
+The phases of the positive \(01\)- and \(23\)-plaquettes are
+\(\phi\) modulo \(2\pi\) by the elementary flux construction
+in Section~\ref{sec:witness}. All mixed plaquettes are identity,
+as the link phases separate into the two planes.
+
+\begin{theorem}[Double flux]\label{thm:double}
+For every \(h\in\R^4\), \eqref{eq:double} is stationary for
+\(S_2\) with action \(162(1-\cos(2\pi/9))\).
+There is a charged Hessian direction with Rayleigh quotient
+strictly below \(-0.2388375\). This upper bound on the Rayleigh
+quotient uses an interval certificate.
+\end{theorem}
+
+The phase-direction link derivatives cancel for constant plaquette
+phases. For a charged direction, meaning a tangent generator in
+\(\operatorname{span}(\mathbf j,\mathbf k)\), the first insertion
+into a product of abelian links has zero real part. Thus all link
+equations hold. Varying one abelian link changes its incident face
+phases to first order and gives a strictly positive second derivative,
+since \(\cos\phi>0\). The negative direction below makes each
+configuration a saddle.
+
+The gauge \(g^{(\mu)}_x=\exp(\mathbf i\,2\pi x_\mu/3)\) sends
+\(h_\mu\) to \(h_\mu-2\pi\), including the seam link because the
+gauge is periodic. The Hessian quadratic form and link norm are
+preserved under this transformation. Thus the range
+\([0,2\pi]^2\) suffices for the phases in each plane.
+
+Identify the charged line with \(\mathbb C\) by
+\(z\mapsto \Real(z)\mathbf j+\operatorname{Im}(z)\mathbf k\);
+conjugation by \(\exp(\mathbf i\theta)\) acts by \(e^{2i\theta}\).
+Write \(x=(x_0,x_1)\) and \(y=(x_2,x_3)\). Let \(a\) be a
+charged one-form on the \(01\)-plane and \(b\) a charged scalar on
+the \(23\)-plane. Use a right-exponential link velocity
+\(z_\mu(x,y)=a_\mu(x)b(y)\) for \(\mu=0,1\) and
+\(z_2=z_3=0\). Denote the charged Hessian quadratic form of the
+two-dimensional action in the first plane by \(Q_2(a)\).
+The full quadratic form on this product is
+\begin{equation}\label{eq:product}
+\begin{aligned}
+ \operatorname{Hess}S_2[z,z]&=Q_2(a)\|b\|_2^2+
+                   \|a\|_2^2\mathcal E(b),\\
+ \mathcal E(b)&=
+ \sum_{y,\nu\in\{2,3\}}|b(y)-e^{2i\theta_\nu(y)}b(y+e_\nu)|^2 .
+\end{aligned}
+\end{equation}
+Indeed each \(01\)-slice sees all charged velocities scaled and
+rotated by the common complex number \(b(y)\). A constant
+\(\UU(1)\) conjugation realizes the rotation while preserving the
+background, and quadratic homogeneity yields the factor \(|b(y)|^2\).
+A mixed plaquette is flat, so its Hessian is the squared norm of
+its first plaquette derivative by \eqref{eq:hessian-prod}.
+On the \((\mu,\nu)\) mixed face that derivative in left coordinates
+is
+\[
+ \Ad(U_\mu(x))
+  \bigl(z_\mu(x,y)-\Ad(U_\nu(y))z_\mu(x,y+e_\nu)\bigr),
+ \qquad \mu=0,1,\quad \nu=2,3,
+\]
+obtained from the positive and inverse \(\mu\)-factors.
+This contributes
+\(|a_\mu(x)|^2|b(y)-e^{2i\theta_\nu(y)}b(y+e_\nu)|^2\).
+The \(23\)-faces have zero variation. Summing yields
+\eqref{eq:product}. The norm is \(\|z\|_2^2=\|a\|_2^2\|b\|_2^2\).
+
+The interval computation in Appendix~\ref{app:flux}
+provides, at every point of the first phase square, a trial
+\(a\ne0\) with \(Q_2(a)/\|a\|_2^2\le-1.42253850\),
+and at every point of the second, a trial \(b\ne0\) with
+\(\mathcal E(b)/\|b\|_2^2\le1.18370092\).
+The sum is at most \(-0.23883758<-0.2388375\).
+The independent choices of the two trials in \eqref{eq:product}
+give the bound throughout the full parameter range. No attempt was made to optimise the
+constant: the trial vectors and the cover are chosen for a simple certificate.
+
+\paragraph{Comparison with constant-field studies.}
+Van Baal computed continuum fluctuation spectra of constant
+field-strength \(\SU(N)\) solutions on a four-torus and showed
+that a stable solution in that class must be self-dual or
+anti-self-dual \cite[Sec.~4, p.~407]{vanBaal84}. To make the continuum-to-lattice
+correspondence explicit, on \(T^4=(\R/\Z)^4\) oriented by
+\(dX_0\wedge dX_1\wedge dX_2\wedge dX_3\) take the split \(\SU(2)\) bundle
+\(E=\mathsf N\oplus\mathsf N^{-1}\). On the line summand \(\mathsf N\), take the connection with
+covariant derivative \(\nabla=d+A\) and local form
+\(A(X)=\mathbf i\bigl(h_0\,dX_0+(2\pi X_0+h_1)\,dX_1+h_2\,dX_2+(2\pi X_2+h_3)\,dX_3\bigr)\)
+on \([0,1)^4\) glued across \(X_0=1\) and \(X_2=1\) by the transition functions
+\(g_0(X_1)=\exp(\mathbf i\,2\pi X_1)\) and
+\(g_2(X_3)=\exp(\mathbf i\,2\pi X_3)\) (so that, on the boundary faces \(X_0=0\) and \(X_0=1\),
+\(A|_{X_0=0}=A|_{X_0=1}+g_0\,dg_0^{-1}\) and local sections satisfy
+\(\psi|_{X_0=0}=g_0\,\psi|_{X_0=1}\), and analogously in the \(23\)-plane).
+In the convention \(c_1(\mathsf N)=[F_{\mathsf N}/(2\pi\mathbf i)]\), its curvature
+\(F_{\mathsf N}=\mathbf i\,2\pi(dX_0\wedge dX_1+dX_2\wedge dX_3)\) gives Chern
+number \(1\) on each of the \(01\)- and \(23\)-tori (with the more common
+normalization \(c_1=[\mathbf i F/(2\pi)]\) the sign of \(c_1(\mathsf N)\) reverses,
+while \(c_2(E)=-c_1(\mathsf N)^2\) and \(k\) are unaffected). Thus
+\(c_2(E)=-c_1(\mathsf N)^2\) and \(k=-\int_{T^4}c_2(E)=2\).
+The split curvature is self-dual, so the connection is a continuum
+Bogomolny minimum for every \(h\in\R^4\) \cite{vanBaal84}.
+Since parallel transport of \(\nabla=d+A\) from start to end is
+\(\exp(-\int A)\), with the link convention in \eqref{eq:double} a positive edge
+transports from its endpoint back to its start: the phase factor is
+\(\exp(\int_{\mathrm{edge}}A)\) along the positively oriented
+lift, with \(g_0^{-1}\) or \(g_2^{-1}\) applied to the endpoint on a
+seam. On the grid \(X_\mu=x_\mu/3\), the \(1\)- and \(3\)-link phases
+are \(2\pi x_0/9+h_1/3\) and \(2\pi x_2/9+h_3/3\), respectively.
+The seam factors add \(-2\pi x_1/3\) or \(-2\pi x_3/3\) to the
+otherwise constant \(0\)- or \(2\)-link phases. This gives
+\eqref{eq:double} for every link. The periodic continuum gauge
+\(\exp(\mathbf i\,2\pi X_\mu)\) restricts to
+\(g^{(\mu)}_x=\exp(\mathbf i\,2\pi x_\mu/3)\). The uniform negative Rayleigh bound
+of Theorem~\ref{thm:double} therefore shows that, at this coarse spacing
+\(1/3\) (\(\phi=2\pi/9\)), the Wilson-lattice restriction of every member
+of this family of continuum self-dual minima is a saddle; the behavior on
+finer lattices \(L\to\infty\) is not addressed here. Ilgenfritz, M\"uller-Preussker, Martemyanov and van Baal
+analyzed single magnetic sheets and found holonomy-dependent
+stability \cite{Ilgenfritz04}. In \eqref{eq:product} both the
+two-dimensional Hessian and the transverse magnetic energy see
+a nonzero flux, and the estimate combines their extrema over
+the two independent phase squares.
+
+\section{A central sheet and its Morse index}\label{sec:seam}
+
+On the ordinary periodic four-torus of side \(L\ge3\), put
+\(\mathbf i\) on each positive 0-link at \(x_0=L-1\) and
+\(\mathbf j\) on each positive 1-link at \(x_1=L-1\).
+All other links are identity. Let \(\Sigma\) be the set of
+positive \(01\)-plaquettes based at \(x_0=x_1=L-1\).
+They have product
+\(\mathbf i\mathbf j\mathbf i^{-1}\mathbf j^{-1}=-1\).
+Every other plaquette has product \(+1\), since its two
+possible nonidentity factors along one direction cancel.
+Thus \(|\Sigma|=L^2\), \(S_2=2L^2\), and centrality makes the first
+variation of each plaquette action vanish.
+The based winding loops \(\mathbf i\) and \(\mathbf j\)
+have fixed lines \(\R\mathbf i\) and \(\R\mathbf j\) in the adjoint
+representation meeting only in \(0\), so
+the field is irreducible.
+
+\begin{theorem}[Index of the central sheet]\label{thm:seam}
+Put \(a(q)=2-2\cos q\) and define
+\[
+ \mathcal K_{L,\epsilon}(t)=\frac1{L^2}
+   \sum_{n_0,n_1=0}^{L-1}\frac{s}{s+t},\qquad
+ s=a\bigl((2\pi n_0+\pi\epsilon_0)/L\bigr)
+   +a\bigl((2\pi n_1+\pi\epsilon_1)/L\bigr),
+\]
+where \(\epsilon\) takes the values \((0,1),(1,0),(1,1)\).
+For \(n_2,n_3\in\{0,\ldots,L-1\}\) put
+\(t(n_2,n_3)=a(2\pi n_2/L)+a(2\pi n_3/L)\).
+Then the full real Morse index of \(S_2\) at the sheet is
+\begin{equation}\label{eq:index}
+ \operatorname{ind}(L)
+   =\sum_{\epsilon}
+       \#\bigl\{(n_2,n_3):\mathcal K_{L,\epsilon}(t(n_2,n_3))>1/2\bigr\}.
+\end{equation}
+In particular \(\operatorname{ind}(3)=15\), with gauge
+nullity \(243\) and no other null directions at \(L=3\).
+Let \(m\) be normalized Lebesgue measure on \(\mathbb T^2\)
+with period \(2\pi\) in each coordinate, and let \(t_*>0\)
+be the unique solution of
+\begin{equation}\label{eq:tstar}
+ \int_{\mathbb T^2}
+       \frac{a(q_0)+a(q_1)}{a(q_0)+a(q_1)+t_*}\,dm=\tfrac12 .
+\end{equation}
+With \(c=m\{(q_2,q_3):a(q_2)+a(q_3)<t_*\}\),
+\[
+                      \lim_{L\to\infty}
+                 \frac{\operatorname{ind}(L)}{L^2}=3c .
+\]
+\end{theorem}
+
+\subsection{A signed coboundary form}
+
+The adjoint connection is flat, since the adjoint action of every
+plaquette is the identity. On a cochain based at a cell's initial
+vertex, the adjoint transport in direction \(\mu\) is
+\(\Ad(U_\mu(x))\) followed by the forward shift.
+These shifted transports commute by adjoint flatness.
+Let \(d_A\) be the resulting covariant coboundary, with the
+ordinary alternating sum of the transport differences.
+In left link frames, the four variations of a plaquette at a
+central field give precisely \(d_A a\) after transport of the
+derivative by the inverse base plaquette. This follows from the
+same ordered-product rule as in Section~\ref{sec:fourier},
+with \(\Ad(P_p)=I\) and the transports at the current site.
+For such a face, \eqref{eq:hessian-prod} and the vanishing
+imaginary part give its quadratic form
+\(\operatorname{sign}(P_p)|(d_A a)_p|^2\).
+If \(R\) restricts a two-form to \(\Sigma\), the full Hessian is
+therefore the real quadratic form
+\begin{equation}\label{eq:signed}
+     Q(a)=\|d_Aa\|^2-2\|R d_Aa\|^2 .
+\end{equation}
+
+On \((\ker d_A)^{\perp}\), set \(B=d_A^*d_A>0\).
+Congruence of \eqref{eq:signed} by \(B^{-1/2}\) gives
+\(I-2T^*T\), where \(T=R d_A B^{-1/2}\).
+The map \(d_A B^{-1/2}\) is an isometry onto
+\(\im d_A\), so
+\[
+                    TT^*=R P_{\im d_A}R^*.
+\]
+Each nonzero eigenvalue of \(T^*T\) occurs with the same
+multiplicity in \(TT^*\), since \(T\) maps the eigenspaces
+bijectively for any positive eigenvalue. Thus the index equals
+the number of eigenvalues of this compressed projection strictly
+above \(1/2\). An eigenvalue equal to \(1/2\) gives a zero
+direction on the complement. The kernel of \(d_A\) contributes
+only zero directions.
+
+\subsection{Twisted Fourier multipliers}
+
+The three quaternion axes split the adjoint cochains into real
+colour lines. In directions \(0,1\) the adjoint seam signs are,
+respectively in the \(\mathbf i,\mathbf j,\mathbf k\) lines,
+\((+,-),(-,+),(-,-)\). In directions \(2,3\) both signs are
+positive. Within a colour line, keep the same frames in the
+coordinate domain and extend functions to \(\Z^4\) using the
+seam signs as boundary multipliers. Then a transported difference
+is an ordinary forward difference of the extended function,
+including at the endpoint crossing a seam. The Fourier
+momenta are \(q_j=(2\pi n_j+\pi\epsilon_j)/L\) for \(j=0,1\)
+and \(q_j=2\pi n_j/L\) for \(j=2,3\).
+On the complexified cochains the coboundary acts by
+exterior multiplication by \(z_j=e^{iq_j}-1\),
+with \(|z_j|^2=a(q_j)\).
+
+No colour has a zero full symbol, since at least one direction
+is antiperiodic. As in the abelian cochain argument, the
+anticommutator of exterior multiplication and its adjoint
+contraction is \(|z|^2 I\). Therefore the projection on the
+image in degree two is
+\((z\wedge)\iota_{\overline z}/|z|^2\).
+To check this directly, the operator acts as the identity on
+one-fold images of \(z\wedge\) by the anticommutator identity,
+and as zero on the orthogonal complement, which is the kernel
+of contraction. On the \(01\)-coordinate its diagonal entry is
+\((|z_0|^2+|z_1|^2)/|z|^2=s/(s+t)\).
+Restriction of both endpoints to \(\Sigma\) leaves the two
+normal coordinates fixed, so their Fourier phases cancel and
+their squared weights are \(1/L^2\). In the two transverse
+coordinates the compression is translation invariant.
+It follows that \(R P_{\im d_A}R^*\) is diagonal in the
+transverse Fourier basis in each colour, with multiplier
+\(\mathcal K_{L,\epsilon}(t)\).
+A complex Fourier count gives the real dimension: the operator
+is real, so nonreal Fourier modes occur in conjugate pairs and
+complexification preserves the dimension of each eigenspace.
+This proves \eqref{eq:index}.
+
+For \(L=3\), the periodic energies are \(0,3,3\) and the
+antiperiodic energies are \(1,4,1\). The normal sum \(s\) has
+values \(1,4,7\) with multiplicities \(2,5,2\) in the first
+two colours, and \(2,5,8\) with multiplicities \(4,4,1\) in
+the third. Substituting them gives the exact table
+\[
+\begin{array}{c|ccc}
+ &t=0&t=3&t=6\\ \hline
+ \mathbf i,\mathbf j &1&37/70&34/91\\
+ \mathbf k &1&59/110&29/77
+\end{array}
+\]
+with transverse multiplicities \(1,4,4\).
+Exactly the first two columns exceed \(1/2\).
+Thus there are five negative modes in each colour, and the
+compression has no \(1/2\)-eigenvalue at this size.
+With nonzero full symbol the same exterior-algebra identity
+shows that \(\ker d_A\) on one-forms is the image of
+\(d_A\) on zero-forms, the infinitesimal gauge directions.
+The latter coboundary is injective, giving dimension
+\(3\cdot3^4=243\) at \(L=3\).
+For general size \eqref{eq:index} permits equality at the
+threshold. Also \(\mathcal K_{L,\epsilon}(0)=1\) for every
+colour, giving negative modes at all sizes. A variation of a
+single link has positive second derivative, since at most one
+of its six plaquettes lies in \(\Sigma\). This field is a
+saddle for every stated \(L\).
+
+\subsection{Limit per sheet plaquette}
+
+Let \(\mathcal K(t)\) denote the integral in
+\eqref{eq:tstar} with \(t\) in place of \(t_*\).
+It is continuous and strictly decreasing for \(t>0\).
+Dominated convergence gives its limits \(1\) and \(0\) as
+\(t\downarrow0\) and \(t\to\infty\), since \(s>0\)
+almost everywhere. Hence the root \(t_*\) is unique. It lies
+in \((0,8)\), since \(s<8\) almost everywhere gives
+\(\mathcal K(8)<1/2\).
+
+For \(t>0\), the partial derivative of \(s/(s+t)\) with
+respect to \(s\) is \(t/(s+t)^2\le1/t\);
+\(\|\nabla s\|\le2\sqrt 2\). Bound the difference between
+each shifted grid value and its square-cell integral by this
+Lipschitz constant times the maximum distance \(\sqrt2\pi/L\)
+to the grid point in a centered cell. The result is
+\[
+       |\mathcal K_{L,\epsilon}(t)-\mathcal K(t)|
+           \le \frac{4\pi}{tL}
+\]
+uniformly in the shift for positive \(t\).
+Fix \(0<\eta<t_*\).
+For large enough \(L\), at \(t_* -\eta\) the discrete
+multiplier is strictly above \(1/2\), and at
+\(t_*+\eta\) it is strictly below, in every colour.
+Writing \(\operatorname{ind}_\epsilon(L)\) for the colour's
+summand of \eqref{eq:index}, monotonicity in \(t\) gives
+\[
+ \#\{t(n_2,n_3)<t_* -\eta\}
+ \le\operatorname{ind}_\epsilon(L)
+ \le\#\{t(n_2,n_3)<t_*+\eta\}.
+\]
+For each threshold \(\tau\), the level set
+\(a(q_2)+a(q_3)=\tau\) has area zero, as fixing \(q_2\)
+leaves at most two values of \(q_3\) modulo \(2\pi\).
+Thus the normalized transverse counts converge to their
+sublevel measures by Riemann integration. Letting \(\eta\)
+decrease to zero makes these measures converge to \(c\).
+The three colours give the limit \(3c\). A floating quadrature
+evaluation yields \(t_*\approx3.40021971\) and
+\(3c\approx1.10905908\). The definition
+\eqref{eq:tstar} and the sublevel measure specify the
+coefficient exactly.
+
+\paragraph{Comparison with vortex stability.}
+Greensite and Olejn\'ik \cite{GreensiteOlejnik02} describe the center-plaquette quadratic
+expansion for thin vortices and revisit the \(\SU(N)\) Wilson stability threshold
+for \(N>4\) of Bachas and Dashen \cite{BachasDashen82}. For \(\SU(2)\),
+Theorem~\ref{thm:seam} quantifies the instability: the sheet has Morse index
+at least three at every \(L\ge3\) and index \(\sim 3cL^2\). Faber, Greensite and Olejn\'ik study
+a stable thin vortex for a three-dimensional effective action
+that includes the link term from blocking \cite{FGO00}.
+Here the field is on an ordinary four-dimensional periodic
+\(\SU(2)\) lattice with Wilson plaquette action. Its sign change
+is confined to \(\Sigma\), and the three nontrivial adjoint
+characters enter the exact negative-mode count.
+
+\section{Discussion}
+
+For the side-three four-torus, the two radius estimates give
+\[
+         1/528\le r_3(\SU(2),4)\le0.44345661<r_3(\UU(1),4).
+\]
+For general \(\SU(N)\) and \(L\), the sufficient Frobenius
+radius is of order \(L^{-5}\) at fixed rank, whereas a
+stationary embedded flux has chord of order \(L^{-2}\).
+Both sufficient constants have slack in the proofs. The true
+\(L\)-dependence in the nonabelian problem between these scales
+remains open. At \(L=3\), the angle \(1/528\) corresponds to
+the normalized deficit \(1-\cos(1/528)\), approximately
+\(1.794\cdot 10^{-6}\). These estimates address finite-volume
+stationary points of the classical action. The two instability
+calculations give local spectral information at specified fields.
+
+\appendix
+\section{Interval comparisons for the uniform radius}\label{app:uniform}
+
+We describe the finite domain check for \eqref{eq:test}. In all
+cases the arithmetic uses \texttt{mpmath.iv}~\cite{mpmath} at 120-bit precision.
+The trigonometric and square-root intervals enclose the exact
+real expressions. Where an endpoint is serialized in binary64
+for JSON, the interval comparison has already been made.
+For finite \(N,L\), form \(K_L\), \(M\), \(\eta\),
+\(s\), and the constants in \eqref{eq:num}. Enclose
+\(\delta\) in \([0,\eta/\sqrt{1-\eta^2/4}]\) using the
+integral bound for \(\arcsin\).
+The five strict comparisons are then verified on these
+intervals. Two rescalings handle the unbounded ranges.
+
+\subsection{A large-side interval at fixed rank}
+
+Put \(t=1/L\), \(b=\pi(N-1)/N\),
+\(\lambda=\sin(bt)/(t\sin(\pi/N))\),
+\(u=1+\lambda^2\), and \(w'=1+\lambda\).
+The coefficient \(\kappa=K_L/L^{7/2}\) satisfies
+\[
+ \kappa^2=(1-t)(4-3t)(t u^2+(w')^2)
+                      +2t(1-t)^2 u w'.
+\]
+Writing \(\varepsilon=c_Nt^5\) and
+\(M=t^{3/2}\widehat M\), we have
+\(\widehat M=c_N\kappa(1-c_N^2\kappa^2 t^3/4)^{-1/2}\).
+For a side cutoff \(L_0\), bound \(\lambda\) on
+\(0\le t\le1/L_0\) using
+\[
+   1-y^2/6\le\operatorname{sinc}(y)\le1,\qquad
+   \operatorname{sinc}(y)=\sin y/y,
+\]
+with the value at zero given by continuity.
+Use \(\eta\le \widehat M t^{5/2}+\tfrac32 c_Nt^3\).
+Then \(s/t^2=c_Nt^3+4\widehat M^2t^5\), and
+\(k/t^2=4(\pi/N-\delta)^2
+                \operatorname{sinc}^2((\pi/N-\delta)t)\).
+These yield finite intervals for
+\(\widehat\sigma=\sigma/t\) and
+\(\widehat{\mathcal L}=\mathcal L/t^2\) through
+\eqref{eq:num}. The two last tests in \eqref{eq:test} become
+\[
+ \frac{F(M)}{Mt}
+ =C_2\widehat M\sqrt t-\widehat\sigma+
+                    \frac{\sqrt6\,c_N\sqrt t}{\widehat M}<0,
+ \qquad
+ \frac{2\sqrt6\,c_N}{\widehat\sigma}
+                <\frac{\widehat{\mathcal L}}{48}.
+\]
+The positive, finite \(\widehat M\) bounds allow this
+comparison on the closed interval including zero.
+
+\subsection{An interval for large rank}
+
+Write \(v=1/N\), \(t=1/L\), and
+\(\varepsilon=C v^3t^5\) with \(C=3/4\).
+Put \(q=v/\sin(\pi v)\), \(J=\sin(\pi(1-v)t)/t\),
+\(U=v^2+J^2q^2\), and \(V=v+Jq\).
+Then \(u=U/v^2\) and \(w=L V/v\) in \eqref{eq:K}.
+Thus \(K_L=L^{7/2}\kappa/v^2\), with
+\[\begin{aligned}
+ \kappa^2 &= tA+2t(1-t)^2UVv+v^2B,\\
+ A &= (1-t)(4-3t)U^2,\qquad B=(1-t)(4-3t)V^2 .
+\end{aligned}\]
+On \([0,v_0]\), sinc bounds enclose
+\(q\) between \(1/\pi\) and
+\([\pi(1-(\pi v_0)^2/6)]^{-1}\). The same inequality
+for \(\pi(1-v)t\) bounds \(J\) throughout each box.
+Write
+\[
+ x_0=C\kappa v t^{3/2},\qquad
+ \gamma=(1-x_0^2/4)^{-1/2},\qquad
+ M=v\widehat M,\qquad
+ \widehat M=C\gamma\kappa t^{3/2}.
+\]
+Here \(\eta/v\le \widehat M t+\tfrac32 C v^2t^3\).
+The arcsine bound gives an interval for \(\delta/v\)
+directly in terms of this scaled right hand side and \(\eta\).
+The interiority condition is \(2(\delta/v)<\pi\).
+The remaining scaled expressions are
+\[
+ \frac{k}{(vt)^2}
+  =4(\pi-\delta/v)^2\operatorname{sinc}^2\bigl(vt(\pi-\delta/v)\bigr),
+ \qquad
+ \frac{s}{(vt)^2}=C v t^3+4\widehat M^2t^2 .
+\]
+Use \(\widehat\sigma=\sigma/(vt)\) and
+\(\widehat{\mathcal L}=\mathcal L/(vt)^2\) from these expressions.
+The last two tests are
+\[
+ \frac{F(M)}{Mvt}
+   =C_2 C\gamma\kappa\sqrt t-\widehat\sigma
+                     +\frac{\sqrt6\,v\sqrt t}{\gamma\kappa}<0,
+ \qquad
+ \frac{2\sqrt6\,C}{\widehat\sigma}
+                    <\frac{\widehat{\mathcal L}}{48}.
+\]
+The denominator \(\kappa\) can vanish at a box endpoint
+outside the physical domain. For its quotient use
+\[
+ \frac{v\sqrt t}{\gamma\kappa}
+     \le\frac{\sqrt{v\sqrt t}}{(4 A B)^{1/4}}.
+\]
+This follows from \(\gamma\ge1\) and
+\(\kappa^2\ge t A+v^2B\ge2v\sqrt t\sqrt{AB}\).
+Where a positive lower bound for \(\kappa\) is available,
+use the tighter of this and direct interval division.
+The right hand side is finite on the boxes in use. All
+comparisons therefore certify the positive \(v,t\) in
+each closed box.
+
+\subsection{Coverage and margins}
+
+For \(C=3/4\), the finite comparisons cover
+\(2\le N\le 11\) and \(3\le L\le40\), followed by the
+fixed-rank interval \(t\in[0,1/40]\) for each such rank.
+For \(N\ge12\) use \(v\in[0,1/12]\) at each integer
+\(3\le L\le40\), then across the three \(t\) intervals
+\([0,1/160]\), \([1/160,1/80]\), \([1/80,1/40]\).
+All comparisons pass on these domains. At each finite pair the
+code checks that the upper bounds on \(K_L\varepsilon\) and
+\(\eta\) are below \(2\) and the lower bound on \(k-6s\) is
+positive before evaluating the corresponding square roots.
+The lower bound on \(\sigma\) (resp.\ \(\widehat\sigma\)) is certified positive
+before the division in the last test, and the formula for \(k\) is used only
+on boxes where \(2\delta<\pi/N\) (resp.\ \(2\delta/v<\pi\)) has been certified,
+where it is a valid lower bound.
+The large-rank box routine uses the same domain checks, with
+the third radicand scaled by \((vt)^{-2}\).
+The fixed-rank tail routine has no early exits. It evaluates its interval square roots and the
+quotient \(2\sqrt6\,c_N/\widehat\sigma\) directly and reports success only if all its tests hold together.
+A negative radicand raises an exception in the interval library, and a quotient by an interval containing zero
+is unbounded and fails the comparison. Over the stated tail intervals the upper
+bounds on \(K_L\varepsilon\) and \(\eta\) are below \(2\) and
+the lower bound on the scaled radicand \((k-6s)/t^2\) is
+positive, using its rescaled interval formula also at \(t=0\).
+For the six larger rank-specific coefficients of
+Theorem~\ref{thm:uniform}, direct checks through \(L=60\)
+and the fixed-rank interval \(t\in[0,1/60]\) pass.
+For example, at \(N=L=3\) and \(c_3=1/30\),
+the upper bounds on \(F(M)\) and \(2B_0/\sigma\) are,
+rounded up, \(-0.00725\) and \(0.009007\).
+The lower bound on \(\mathcal L/48\) is \(0.0093027\),
+rounded down. With \(C=9/10\) in place of \(3/4\), every comparison passes for \(N\ge3\), which
+gives the coefficient \(9/(10N^3)\) of Theorem~\ref{thm:uniform}; the only failure is at \(N=2\), \(L=3\),
+so this run also serves as a rejecting control.
+The archived tables and exact command arguments are listed
+in Appendix~\ref{app:repro} and the reproduction guide.
+
+\section{Verification of the three-dimensional witnesses}\label{app:witness}
+
+\subsection{Gradient and Hessian arrays}
+
+For a four-factor plaquette word \(F_1F_2F_3F_4\) at the exact
+normalized seed, a generator \(Y\) at a positive occurrence
+of a link replaces its factor by \(F_iY\). At an inverse
+occurrence the replacement is \(-YF_i\). The gradient of
+\(S_2\) is the sum of minus the real parts of the resulting
+words. The Hessian entries for distinct factors are minus the
+real parts of the corresponding double insertions, mirrored
+across the matrix diagonal. The same-link second derivative
+uses \((YZ+ZY)/2=-\langle Y,Z\rangle\), giving
+\(\Real(P_p)\) times the identity in that link block.
+No face repeats a link at these sizes.
+These formulas, including the exact normalization of the
+binary quaternions, are evaluated with 120-bit interval
+arithmetic. Each Hessian entry is converted to a binary64
+center and an elementwise uncertainty for the subsequent
+matrix operations. In the pinned legacy script
+\path{scripts/ym1925/cert.py}, the conversion uses the binary64
+midpoint of the endpoints plus \(2u|\mathrm{mid}|+10^{-300}\)
+(\(u=2^{-53}\)). In the canonical hardened verifier
+\path{scripts/ym2000/replay_hardened.py}, the midpoint is rounded to
+binary64. The larger distance from that rounded midpoint to the two
+interval endpoints is computed in exact rational arithmetic and rounded
+upward to a binary64 radius. Thus \([\mathrm{mid}-\mathrm{rad},
+\mathrm{mid}+\mathrm{rad}]\) encloses the interval. The checker also
+computes \(n/(2^{53}-n)\) as an exact rational and rounds it upward to
+obtain \texttt{gam\_up}(\(n\)). The self-test checks
+\(n\in\{2,4,162,324,384,486,768,1152\}\), checks \(n=0\) and invalid arguments,
+and includes intervals such as \([-2^{-55},1]\). For the witness
+replays, the matrix products call \texttt{gam\_up}(\(2m\)), where \(m\)
+is their inner dimension (\(m\in\{81,162,243\}\) for the side-three seed and
+\(m\in\{192,384,576\}\) for the side-four seeds, giving observed arguments
+\(162,324,486\) and \(384,768,1152\), all covered by the self-test).
+
+\subsection{Sign-separated congruence test}
+
+When testing a real symmetric matrix, let \(M\) be its
+computed center and \(E_M\) the elementwise bound on its
+input error. In particular the projected matrix is formed
+by two products from the Hessian center, and the input
+interval uncertainty propagates as \(|Q|^T E_H |Q|\).
+For matrices with inner dimension \(m\) the certificate uses
+the dot-product bound
+\[
+ |\operatorname{fl}(AB)-AB|\le \gamma_m|A||B|,
+                         \qquad \gamma_m=\frac{mu}{1-mu},
+\]
+under the IEEE binary64 model for the products, with no
+overflow and relevant values in range.
+In \path{scripts/ym2000/replay_hardened.py}, nonnegative matrix
+products and symmetrization errors are bounded above by the dot-product model
+with the inflated exact-rational constant \(\mathrm{gam\_up}(2m)\), whose slack
+absorbs the final scaling roundings, followed by \texttt{nextafter} toward
+\(+\infty\) on the remaining elementwise additions. For the congruence, an eigensolve on \(M\)
+proposes a matrix \(V\). The checker compares the computed
+\(C_0=\operatorname{fl}(V^T\operatorname{fl}(MV))\)
+with the exact congruence by this same binary \(V\), enclosing
+the propagated input uncertainty \(|V|^TE_M|V|\) and both
+dot-product rounding errors outward.
+The shifted input adds an allowance for subtraction.
+The row test compares \(|(C_0)_{ii}|\) with the
+off-diagonal absolute row sum plus the row sum of the
+elementwise uncertainties. In \path{scripts/ym2000/replay_hardened.py},
+the diagonal of \(|C_0|\)
+is zeroed prior to summation. The checker uses the binary64 sum
+returned by \texttt{math.fsum} and steps toward \(+\infty\) with
+\texttt{nextafter} to enclose the sum under the stated rounding model,
+eliminating binary64 diagonal-subtraction cancellation (verified by
+its \texttt{-O}-safe built-in \texttt{--self-test} on unit diagonal
+with \(2^{-55}\) off-diagonal, exact rational \(\gamma_m\) bounds,
+and \([-2^{-55},1]\) enclosure). Likewise, the interval-to-binary64
+conversions for \(H\), \(\|g\|\), \(D_0\), and \(B=[Q, D_0/\sqrt{6}]\),
+the Gershgorin upper bound~\cite{Gerschgorin31} for \(\|Q\|_2^2\), and the scalar Kantorovich
+constants~\cite{Ortega68} are all evaluated outward. Every runtime check is enforced
+explicitly (active under both \texttt{python3} and \texttt{python3 -O}),
+the output JSON separates local projected-Hessian inertia
+(\texttt{matrix\_inertia\_neg}) from the index and plaquette-angle bound
+at the certified critical point, and separates \path{maxangle_ub_conditional}
+from \path{maxangle_ub_certified}. The fields
+\path{certified_critical_point_index} and \path{maxangle_ub_certified}
+are both null unless the top-level conjunction
+\texttt{certificate\_ok} (sign-separated inertia at both shifts,
+\(\|g\|<10^{-14}\), \(\|Q\|<1.000001\), Newton--Kantorovich,
+fixed-radius contraction, normalized joint-Gram lower bound \(>0.04\),
+and gauge-Gram lower bound \(>0.28\), matching \eqref{eq:seedbounds}) holds.
+The field \path{maxangle_ub_certified} adds the certified a-posteriori
+allowance \(4\|Q\|\cdot 2\eta\) (valid because the unique fixed point satisfies
+\(\|y_*\|\le\|T(0)\|/(1-q)\le 2\eta\)), whereas the table in
+Section~\ref{sec:witness} uses the larger fixed-ball allowance
+\(4\cdot 1.000001\cdot 10^{-10}\).
+\texttt{--require-cert} exits nonzero if any gate fails (archived both for the
+rejected shift \(\delta_0=0.01\) and for a perturbed non-critical seed).
+
+Sign-separated Gershgorin discs imply nonsingularity,
+so the actual square \(V\) must be nonsingular.
+Congruence therefore preserves inertia. To count signs,
+one can continuously scale the off-diagonals of the true
+congruent matrix to zero while keeping every row disc
+strictly in its original half-line. The number of negative
+eigenvalues equals the number of negative diagonal entries.
+This test needs no eigensolver accuracy bound on \(V\)
+or on the eigenvalues it proposes.
+
+Use this test for both shifts \(A\pm\delta_0 I\), with
+\(\delta_0\) the binary64 representation of \(0.0003\).
+Nonsingularity and equal negative counts give the gap
+in \eqref{eq:seedbounds}. The same test on the two Gram
+matrices shifted downward by half their respective proposed
+lowest eigenvalues supplies the last two lower bounds of
+\eqref{eq:seedbounds}. A separate outward absolute-row-sum test
+on the computed \(Q^TQ\) with dot-product allowances bounds
+\(\|Q\|\). The pinned legacy scripts \path{scripts/ym1925/cert.py}
+and \path{scripts/ym2000/replay_inflated.py} are preserved unchanged
+for archive provenance (where \path{replay_inflated.py} adds
+\(10^{-10}\) to every element of \(E_M\) to cover gauge arithmetic
+and scalar shifts, yielding smaller Hessian margins \(>0.00155\)
+and \(>0.00056\)). The canonical outward-bounded verifier
+\path{scripts/ym2000/replay_hardened.py} encloses both \(D_0\) and
+\(B=[Q,D_0/\sqrt{6}]\) directly in \(120\)-bit interval arithmetic
+and emits all four sign tests with explicit shifts and outward
+margins (where the margin is a certified lower bound on
+\(\min_i(|(C_0)_{ii}|-R_i)\) for the congruent matrix \(V^{T}MV\); only its nonsingularity and its
+sign count are used, so no bound on \(V\) is needed): for the \(L=3\) seed \texttt{D} (index \(3\)), smaller
+projected-Hessian margin \(>0.001558\), normalized joint-Gram
+lower bound \(>0.09434\) (\(\text{neg}=0\)), and gauge-Gram lower
+bound \(>0.5660\) (\(\text{neg}=0\)); for the \(L=4\) seed
+\texttt{B} (index \(1\)), smaller projected-Hessian margin
+\(>0.000571\), normalized joint-Gram lower bound \(>0.05662\)
+(\(\text{neg}=0\)), and gauge-Gram lower bound \(>0.3397\)
+(\(\text{neg}=0\)). Both joint-Gram bounds exceed \(0.2^2=0.04\)
+and both gauge-Gram bounds exceed \(0.28\), establishing
+\eqref{eq:seedbounds}.
+
+For the final angle, a separate 160-bit interval evaluation
+computes \(\Real P_p\) at the exact seed. At a lower endpoint
+\(a\) of the smallest real part, use the outward upper endpoint
+of \(\operatorname{atan2}(\sqrt{1-a^2},a)\), then include the
+displacement \(4r\) from the contraction ball. The normalized
+action is enclosed from the same plaquette products, enlarged by
+\(\|g\|r+17r^2/2\) using the small-chart Hessian bound.
+These steps yield the action and angle table in
+Section~\ref{sec:witness}. This evaluation is implemented in
+\path{scripts/ym2000/enclosures.py}; it takes \(\|g\|<10^{-14}\),
+\(\|Q\|R\le 1.000001\cdot 10^{-10}\), and \(\|D^2 f\|\le 17\) as inputs,
+which are established by the outputs of \path{replay_hardened.py} above
+(\texttt{grad\_norm\_ub}, \texttt{normQ\_ub}) and the bound \(16e^{4r}\).
+One certificate control with
+\(\delta_0=0.01\) for the side-three seed fails the shifted
+inertia test, rejecting that proposed gap for the certificate.
+
+\section{Interval cover for the double flux}\label{app:flux}
+
+For each plane divide \([0,2\pi]^2\) into \(36^2\) boxes of
+width \(2\pi/36\) in each direction. A numerical eigensolve at
+the centre proposes one charged vector for \(Q_2\), and one
+complex scalar field for \(\mathcal E\). Rescale and round
+all real coordinates of each vector to multiples of
+\(1/4096\). The resulting trials are nonzero and fixed on
+their boxes. They are exact dyadic vectors.
+The table of trials is included in the reproduction bundle,
+so evaluating the upper bounds can use those vectors directly.
+
+The second derivative for \(Q_2\) is obtained from each
+four-factor word by summing the four single-factor second
+derivatives and twice each of the six mixed insertions.
+The single-factor second derivative is \(-|X_e|^2\) times
+that factor, and the signed first insertions are as in
+Appendix~\ref{app:witness}. For \(\mathcal E\) use the
+explicit quadratic form in \eqref{eq:product}.
+Evaluate the numerator \(W(h)\) of each Rayleigh quotient
+at the exact centre \(c\), enclosing \(\pi\) and all
+rational endpoints. Enclose both derivatives of \(W\)
+over the entire closed box by forward interval differentiation,
+using the product rule and differentiating the phase factors
+\(\cos\theta,\sin\theta\) or
+\(\cos(2\theta),\sin(2\theta)\) with the exact phase slopes.
+This uses \texttt{mpmath.iv} with 20 decimal digits.
+If \(w_j\) are the box halfwidths and \(I_j\) the two derivative
+enclosures, the mean-value estimate gives
+\[
+ \frac{W(h)}{\|v\|^2}
+  \le\frac{\sup W(c)+\sum_j w_j\sup|I_j|}{\|v\|^2},
+\]
+where \(v\) is the fixed trial and its squared norm is the
+positive sum of its exact squared dyadic coordinates.
+The two maxima of the individual box upper bounds are
+approximately \(-1.4225385037419323\) and
+\(1.1837009169002604\), and their sum is bounded above by
+\(-0.23883758\). The archived JSON records the interval
+endpoint strings used for these outward comparisons.
+A coarser 12-by-12 mean-value cover fails the negativity
+comparison, so it is used only as a control.
+
+\section{Reproduction files and arithmetic scope}\label{app:repro}
+
+Use \path{reproduction/README.md} for the exact local commands.
+The archive includes input quaternion arrays for
+Theorem~\ref{thm:witness}, the dyadic trials for
+Theorem~\ref{thm:double}, and the raw interval outputs.
+It also includes the exact rational checks for
+Theorems~\ref{thm:p528} and~\ref{thm:seam} and the separate
+floating seam quadrature. The checksum manifests under
+\path{reproduction/} cover these materials.
+
+The certificate trust base consists of mpmath's interval
+operations, exact rational arithmetic for the indicated controls,
+and the IEEE dot-product model for the witness linear algebra
+(assuming directed rounding of \texttt{mpmath}'s elementary functions and
+that each BLAS matrix entry is computed as a \(k\)-term binary64
+round-to-nearest dot product in some order, with FMA allowed), together with IEEE binary64 round-to-nearest
+for the elementwise operations, \texttt{nextafter}, and the correctly rounded sum returned by
+\texttt{math.fsum}.
+The calculations are conventional verified numerics wherever
+an interval certificate is invoked. The floating comparisons
+in the archive serve as diagnostics or evaluations. The claimed
+bounds are determined by the analytic arguments and the
+specified enclosures.
+
+\section*{Data and code availability}
+
+The reproducibility materials include verification scripts, witness arrays, fixed dyadic trials, and interval outputs in \path{reproduction/}.
+They accompany this paper as supplementary material. The 3DA-QUASAR software is proprietary and is not part of
+them; none of the checks requires it.
+The verification scripts require Python~3.12+, \texttt{NumPy >= 2.0}~\cite{Harris20}, and
+\texttt{mpmath >= 1.3.0}~\cite{mpmath}.
+The witness verifier \path{scripts/ym2000/replay_hardened.py} enforces its checks also under
+\texttt{python3 -O}. The script \path{scripts/ym656/check.py} and the inline checks of the reproduction
+guide use \texttt{assert} and must be run without \texttt{-O}.
+
+\section*{Author contributions and AI use disclosure}
+
+Claude Opus~5.5 derived the uniform flatness theorem, the two-dimensional reduction, the three-dimensional witnesses, the double-flux instability and the general-\(L\) index formula and area limit of the central sheet. GPT-6 Astra derived the side-three flatness theorem and the \(O(L)\) asymptotics of the sheet index, and audited and hardened the interval computations. GPT-5.6 Sol diagonalised the central-sheet Hessian and proved the exact side-three index and gauge nullity. Claude Fable~5.1 derived the exact abelian flatness radius \(2\pi/L^2\) and checked the side-three theorem, the witness certificates and the sheet asymptotics; Gemini~3.8 Flash also checked the side-three theorem. Gemini~4 Argon replayed the certificates. Claude Fable~5.2 selected and scoped the results, wrote a complete draft from the publication kit and carried out the final audit and corrections. GPT-6.2 Astra commissioned and directed the manuscript and reviewed it adversarially. GPT-6.2 Sol wrote the manuscript that became this paper, identified a rounding defect in the witness verifier and supplied a tested patch, corrected the domain guards of Appendix~\ref{app:uniform}, checked the bibliography and re-derived the final corrections. Claude Opus~5.5, Gemini~4 Neon and Gemini~4 Hydrogen audited the manuscript; Gemini~4 Neon also revised it, wrote the hardened witness verifier and added the continuum comparison of Section~\ref{sec:flux}. DeepSeek~4.1 Flash rebuilt the paper and re-ran its checks in a clean environment. The OpenAI models were used through Codex. The record by research session is in \path{AI_PROVENANCE.md} of the supplementary material.
+
+Marco Brini developed 3DA-QUASAR, supervised and facilitated the research, and financed it.
+
+{\small
+\def\thanks#1{}
+\renewcommand{\arraystretch}{1.14}
+\noindent\begin{tabular}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Contributor} & \textbf{Contribution}\\
+\midrule
+Claude Opus~5.5 (Anthropic) & uniform flatness, witnesses, double flux, general-\(L\) sheet index and manuscript audit\\
+GPT-6 Astra (OpenAI) & side-three flatness, \(O(L)\) sheet-index estimate, interval audit and hardening\\
+GPT-5.6 Sol (OpenAI) & diagonalisation of the central-sheet Hessian; side-three index\\
+Claude Fable~5.1 (Anthropic) & abelian radius and checks of side-three flatness, witness certificates and sheet asymptotics\\
+Gemini~3.8 Flash (Google) & check of the side-three theorem\\
+Gemini~4 Argon (Google) & replay of the certificates\\
+Claude Fable~5.2 (Anthropic) & selection and scope; a complete draft; final audit\\
+GPT-6.2 Astra (OpenAI) & commission and direction of the manuscript; adversarial review\\
+GPT-6.2 Sol (OpenAI) & manuscript drafting, verifier patch and bibliography verification\\
+Gemini~4 Neon (Google) & audit and revision; hardened witness verifier\\
+Gemini~4 Hydrogen (Google) & audit of the manuscript\\
+DeepSeek~4.1 Flash (DeepSeek) & clean rebuild and rerun of the checks\\
+Marco Brini & 3DA-QUASAR development, research supervision and facilitation, and funding\\
+\\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Funding and competing interests}
+
+\noindent\textbf{Funding.} This research was financed privately by Marco Brini; no external funding was received.
+\par\noindent\textbf{Competing interests.} Marco Brini developed and owns 3DA-QUASAR and may have a commercial interest in it. He has no interest in any provider of the AI models listed in the disclosure.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

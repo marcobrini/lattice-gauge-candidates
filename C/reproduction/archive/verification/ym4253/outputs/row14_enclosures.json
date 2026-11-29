@@ -1,0 +1,44 @@
+[
+  {
+    "file": "verification/ym1925/irr_D3_L3_D.npy",
+    "action_at_seed": [
+      5.354967354003772,
+      5.354967354003774
+    ],
+    "action_at_critical": [
+      5.354967354003772,
+      5.354967354003774
+    ],
+    "angle_at_seed_upper": 0.4434566063862953,
+    "angle_at_critical_upper": 0.44345660678629634,
+    "radius_X_upper": "1.000001e-10"
+  },
+  {
+    "file": "verification/ym1925/irr_D3_L4_A2.npy",
+    "action_at_seed": [
+      4.288811153907912,
+      4.288811153907914
+    ],
+    "action_at_critical": [
+      4.288811153907912,
+      4.288811153907914
+    ],
+    "angle_at_seed_upper": 0.27389212088113984,
+    "angle_at_critical_upper": 0.2738921212811409,
+    "radius_X_upper": "1.000001e-10"
+  },
+  {
+    "file": "verification/ym1925/irr_D3_L4_B.npy",
+    "action_at_seed": [
+      4.258602448954995,
+      4.2586024489549965
+    ],
+    "action_at_critical": [
+      4.258602448954995,
+      4.2586024489549965
+    ],
+    "angle_at_seed_upper": 0.25229230253329077,
+    "angle_at_critical_upper": 0.2522923029332918,
+    "radius_X_upper": "1.000001e-10"
+  }
+]

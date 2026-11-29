@@ -1,0 +1,89 @@
+[
+  {
+    "file": "verification/ym1925/irr_D3_L3_D.npy",
+    "sha256": "39ddfd6f5999e5e936e71360cf95918e136aa577480fe3f3195f6d83476ff77e",
+    "L": 3,
+    "W": 5.354967354003755,
+    "gradient_norm": 3.002160013026289e-15,
+    "maxangle": 0.4434566063862945,
+    "abelian_radius": 0.6981317007977318,
+    "angle_ratio": 0.6352047985782217,
+    "gauge_sigma_min": 1.0640310587026056,
+    "slice_dim": 162,
+    "index": 3,
+    "slice_absmin": 0.001858376540886209,
+    "hessian_gauge_residual": 2.799135619260695e-11,
+    "newton_step": 1.6790907991226696e-13,
+    "newton_gradient": 2.240400433052149e-15,
+    "perturbed_newton_residuals": [
+      6.15148813785816e-05,
+      3.6208548363216596e-11,
+      2.2659857522468304e-15,
+      2.2241321807238983e-15
+    ],
+    "embedding4": {
+      "W": 16.06490206201124,
+      "gradient_norm": 5.184072094047262e-15,
+      "maxangle": 0.4434566063862945
+    },
+    "unitarity_error": 4.443221386844991e-16
+  },
+  {
+    "file": "verification/ym1925/irr_D3_L4_A2.npy",
+    "sha256": "681e90accb732e3cb4c2ac93d9777bdb26484bf0f7758f4fefc1876f1288920d",
+    "L": 4,
+    "W": 4.28881115390786,
+    "gradient_norm": 4.206382937859415e-15,
+    "maxangle": 0.2738921208811378,
+    "abelian_radius": 0.39269908169872414,
+    "angle_ratio": 0.6974605585944961,
+    "gauge_sigma_min": 0.7594665390817914,
+    "slice_dim": 384,
+    "index": 5,
+    "slice_absmin": 0.0006675782454083344,
+    "hessian_gauge_residual": 2.3658387724138137e-11,
+    "newton_step": 3.046014611311184e-13,
+    "newton_gradient": 2.4720518449275554e-15,
+    "perturbed_newton_residuals": [
+      6.433727430140364e-05,
+      2.4086408669462064e-11,
+      2.8725888032874917e-15,
+      2.9826689707255653e-15
+    ],
+    "embedding4": {
+      "W": 17.155244615631347,
+      "gradient_norm": 8.462570896872869e-15,
+      "maxangle": 0.2738921208811378
+    },
+    "unitarity_error": 4.443554954498247e-16
+  },
+  {
+    "file": "verification/ym1925/irr_D3_L4_B.npy",
+    "sha256": "17fe3ead2f084d6d5e7878646b459a7b631f011a7eaf6ecd7cdc9c8e96814981",
+    "L": 4,
+    "W": 4.258602448954951,
+    "gradient_norm": 5.335289196729818e-15,
+    "maxangle": 0.2522923025332894,
+    "abelian_radius": 0.39269908169872414,
+    "angle_ratio": 0.6424570728353426,
+    "gauge_sigma_min": 0.8243419381983906,
+    "slice_dim": 384,
+    "index": 1,
+    "slice_absmin": 0.0008714002493933558,
+    "hessian_gauge_residual": 2.7295819188867276e-11,
+    "newton_step": 4.0124585037741666e-13,
+    "newton_gradient": 3.794428317680445e-15,
+    "perturbed_newton_residuals": [
+      6.203080521525285e-05,
+      2.5814969792742655e-11,
+      3.4297730460053377e-15,
+      3.5509642736311327e-15
+    ],
+    "embedding4": {
+      "W": 17.03440979581972,
+      "gradient_norm": 1.0754122076943648e-14,
+      "maxangle": 0.2522923025332894
+    },
+    "unitarity_error": 4.451789001612293e-16
+  }
+]

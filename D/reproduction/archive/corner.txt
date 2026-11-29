@@ -1,0 +1,1 @@
+2000 random plaquettes: min eig of 3I - C/2 - q = 1.474e-04; of 3I - C/2 + q = 4.421e-04; q(-P) = -q(P), C(-P) = C(P) exactly

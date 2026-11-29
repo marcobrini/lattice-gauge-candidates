@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+Applies to the original materials listed in LICENCE_MAP.md.
+
+The licence permits copying, redistribution and adaptation in
+any medium or format, including commercially, with appropriate credit,
+a link to the licence and an indication of changes. It forbids applying
+additional legal or technological restrictions on permitted uses.
+The legal code governs the permissions and conditions.
+
+Canonical legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Deed: https://creativecommons.org/licenses/by/4.0/
+
+This is a proposal pending rights confirmation. This summary grants no
+permission. Third-party material keeps its existing rights and terms.

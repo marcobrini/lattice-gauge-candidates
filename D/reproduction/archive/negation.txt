@@ -1,0 +1,10 @@
+L=2: all plaquettes of tau = -1; max |H_off(tau U)x + H_off(U)x| = 0.00e+00
+  L=2 ym134 (i,j,i,j)    lambda_max=+10.0000000000 (res 1e-14)  lambda_min=-14.0000000000 (res 6e-15)
+  L=2 tau*(i,j,i,j)      lambda_max=+14.0000000000 (res 6e-15)  lambda_min=-10.0000000000 (res 1e-14)
+  L=2 ym1915 flux        lambda_max=+14.0000000000 (res 9e-15)  lambda_min=-10.0000000000 (res 4e-15)
+  L=2 tau*flux           lambda_max=+10.0000000000 (res 4e-15)  lambda_min=-14.0000000000 (res 9e-15)
+L=4: all plaquettes of tau = -1; max |H_off(tau U)x + H_off(U)x| = 0.00e+00
+  L=4 ym134 (i,j,i,j)    lambda_max=+10.0000000000 (res 2e-14)  lambda_min=-14.0000000000 (res 8e-15)
+  L=4 tau*(i,j,i,j)      lambda_max=+14.0000000000 (res 8e-15)  lambda_min=-10.0000000000 (res 2e-14)
+  L=4 ym1915 flux        lambda_max=+14.0000000000 (res 1e-14)  lambda_min=-10.0000000000 (res 9e-15)
+  L=4 tau*flux           lambda_max=+10.0000000000 (res 9e-15)  lambda_min=-14.0000000000 (res 1e-14)

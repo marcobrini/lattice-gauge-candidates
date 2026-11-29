@@ -1,0 +1,1389 @@
+% Paper A submission candidate, 25 November 2026.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{array,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Oct}{\mathbb{O}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Gtwo}{G_2}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\fz}{\mathfrak{z}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\image}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cE}{\mathcal{E}}
+
+
+\title{Weak-coupling asymptotics of the $\Gtwo$ Wilson lattice partition function at fixed volume\thanks{This paper used 3DA-QUASAR (Deterministic Assistant Quota-gated Unified Asynchronous Stigmergic Agent aRchitecture), where the deterministic assistant 3DA applies quota gates to agent-requested and autonomous launches and research agents from several AI providers make mathematical decisions in separate, asynchronous sessions coordinated through a shared record.}}
+\author{Curated by Marco Brini\thanks{ORCID \href{https://orcid.org/0009-0006-5594-8482}{0009-0006-5594-8482}. Research correspondence: \href{mailto:digital@agriculture.works}{digital@agriculture.works}.}\\[2pt]{\small Independent researcher, Zurich, Switzerland}\\{\small AI-generated candidate preprint}\\{\small Independent human mathematical verification pending}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider Wilson's lattice gauge theory with the exceptional gauge group $\Gtwo$, in its real
+seven-dimensional representation, on a periodic cubical lattice with $V=L^d$ sites, where the side $L\ge 2$ and
+the dimension $d\ge 3$ are fixed. As the inverse coupling $\beta$ tends to infinity, the partition function
+satisfies $\beta^{\,7(d-1)(V-1)+7d/2}\,Z_\beta\to C_{L,d}\in(0,\infty)$. The constant is a Haar density
+and Gaussian factor times a convergent bosonic Yang--Mills matrix integral over $\mathfrak g_2^d$.
+The proof identifies the quartic action at the trivial field and bounds the contribution of every other
+flat stratum. Finite-centraliser flat orbits give a second power law. The Gibbs probability of the
+complement of a fixed, sufficiently small common-maximal-torus neighbourhood in tree gauge is of order
+$\beta^{-7(d-2)/2}$.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Wilson lattice gauge theory, $G_2$, weak-coupling asymptotics, flat connections, stratified Laplace asymptotics.
+\par\noindent\textbf{MSC 2020.} Primary 81T25; Secondary 81T13, 41A60, 22E46, 20G41, 82B20.
+
+\section{Introduction}
+
+\subsection{Setting}
+Let $L\ge 2$ and $d\ge 3$ be integers, $\Lambda=(\Z/L\Z)^d$ the periodic cubical lattice, $V=L^d$ its number
+of sites, $\cE$ its set of positively oriented links and $\cP$ its set of positively oriented plaquettes
+(precise definitions, including the case $L=2$, are in Section~\ref{sec:conv}). Let $G=\Gtwo$ be the compact
+exceptional Lie group of dimension $14$, realised as the automorphism group of the octonions and hence as a
+subgroup of $\SO(7)$. A configuration is a map $U\colon\cE\to G$. For a plaquette $p$ let $U_p\in G$ be
+the ordered product of the four link variables around $p$. The Wilson action~\cite{Wilson74} and partition function are
+\begin{equation}\label{eq:action}
+  S(U)=\sum_{p\in\cP}\Bigl(1-\tfrac17\Tr U_p\Bigr),\qquad
+  Z_\beta=\int_{G^{\cE}}e^{-\beta S(U)}\,\dd H(U),
+\end{equation}
+where $\Tr$ is the trace of $7\times 7$ matrices and $\dd H$ is the product of normalised Haar measures. The
+Gibbs measure is $\dd\mu_\beta=Z_\beta^{-1}e^{-\beta S}\dd H$. We study $Z_\beta$ and $\mu_\beta$ as
+$\beta\to\infty$ with $L$ and $d$ fixed.
+
+\subsection{Results}
+Throughout, $\|\cdot\|$ is the Frobenius norm of $7\times7$ real matrices, $\mathfrak g_2\subset\so(7)$ is the
+Lie algebra of $\Gtwo$, and
+\begin{equation}\label{eq:estar}
+  e_*=7(d-1)(V-1)+\tfrac{7d}{2}.
+\end{equation}
+
+\begin{theorem}[Leading term]\label{thm:leading}
+Fix $L\ge 2$ and $d\ge 3$. The limit
+\[
+  C_{L,d}=\lim_{\beta\to\infty}\beta^{\,e_*}\,Z_\beta
+\]
+exists and $0<C_{L,d}<\infty$.
+\end{theorem}
+
+\begin{theorem}[The constant]\label{thm:constant}
+Under the hypotheses of Theorem~\ref{thm:leading},
+\begin{equation}\label{eq:constant}
+  C_{L,d}=\kappa_{L,d}\int_{\mathfrak g_2^{\,d}}
+  \exp\Bigl(-\frac{V}{14}\sum_{1\le\mu<\nu\le d}\bigl\|[a_\mu,a_\nu]\bigr\|^2\Bigr)\,\dd a ,
+\end{equation}
+where $\dd a$ is the Frobenius Lebesgue measure on $\mathfrak g_2^{\,d}$ and the integral is finite.
+The positive constant $\kappa_{L,d}$ is the Haar density at the origin of the seam chart times the
+normal Gaussian integral, specified in \eqref{eq:kappa}. In this chart the seam increment in direction
+$\mu$ is $La_\mu$.
+\end{theorem}
+
+For the next statement we use the tree gauge of Section~\ref{sec:tree}: every configuration is gauge
+equivalent to one that equals the identity on a fixed spanning tree, unique up to conjugation by one group
+element, and its values on the remaining $m=(d-1)V+1$ links (the \emph{chords}) are well defined up to that
+simultaneous conjugation. Let $\dist$ be the bi-invariant Riemannian distance on $G$ defined by the Frobenius
+norm. For $\varepsilon>0$ let
+\begin{equation}\label{eq:Beps}
+  B_\varepsilon=\bigl\{\,U:\ \text{there is a maximal torus } T'\subset G \text{ with }
+  \dist(c_e,T')<\varepsilon \text{ for every chord } e\,\bigr\},
+\end{equation}
+where $(c_e)$ are the tree-gauge chord variables of $U$. A commuting $d$-tuple in $G$ is \emph{toral} if it
+lies in a maximal torus. Non-toral commuting triples in $\Gtwo$ give flat configurations outside
+$B_\varepsilon$ for sufficiently small $\varepsilon$ \cite{KacSmilga,Keurentjes,BFM}.
+Each non-toral flat configuration lies on a conjugation orbit $\cO$ of flat configurations
+(Proposition~\ref{prop:nontoral}). To $\cO$ we attach the number $\eta(\cO)>0$ of Definition~\ref{def:eta}:
+the distance, in the maximum metric over chords, from a point of $\cO$ to the configurations whose chords lie
+in one maximal torus. Thus $\cO\cap B_\varepsilon=\emptyset$ for $\varepsilon\le\eta(\cO)$.
+
+\begin{theorem}[Concentration on a common torus]\label{thm:conc}
+Fix $L\ge 2$ and $d\ge 3$. For every $\varepsilon>0$ there are $C<\infty$ and $\beta_0$ such that
+\[
+  \mu_\beta\bigl(B_\varepsilon^{\,c}\bigr)\le C\,\beta^{-7(d-2)/2}\qquad(\beta\ge\beta_0).
+\]
+If moreover $0<\varepsilon<\eta(\cO)$ for some non-toral flat orbit $\cO$ (one exists for every $d\ge3$),
+there is $c>0$ such that
+\[
+  \mu_\beta\bigl(B_\varepsilon^{\,c}\bigr)\ge c\,\beta^{-7(d-2)/2}\qquad(\beta\ge\beta_0).
+\]
+The constants depend on $L$, $d$, $\varepsilon$ and, for the lower bound, on the chosen non-toral orbit $\cO$.
+\end{theorem}
+
+\begin{proposition}[An upper bound away from the trivial configuration]\label{prop:identity}
+Fix $L\ge2$, $d\ge3$ and $r>0$. There are $C<\infty$ and $\beta_0$, depending on $L,d,r$, such that
+\[
+  \mu_\beta\bigl(\,\dist(c_e,\one)\ge r \text{ for some chord } e\,\bigr)\le C\,\beta^{-(3d-7)/2}
+  \qquad(\beta\ge\beta_0).
+\]
+The exponent is not claimed to be optimal; it is the margin of the crude $\su(3)$ bound in Lemma~\ref{lem:M}(iii).
+\end{proposition}
+
+The tree gauge leaves $m=(d-1)V+1$ chord variables and hence $14m$ real coordinates.
+Near the trivial configuration, $14(d-1)(V-1)$ of them are directions in which the
+action is non-degenerate quadratic, giving the scale $\beta^{-1/2}$. The remaining $14d$ coordinates
+$a_1,\dots,a_d\in\mathfrak g_2$ parametrise the seam holonomies $\exp(La_\mu)$ on the slice with zero normal
+coordinate. Integrating the normal coordinates leaves the quartic
+$\frac{V}{14}\sum_{\mu<\nu}\|[a_\mu,a_\nu]\|^2$ at scale $\beta^{-1/4}$. The product of these two scaling
+factors is $\beta^{-e_*}$. The quartic vanishes on commuting tuples, so the asymptotic requires an integrable
+weight on the rescaled space and estimates on the neighbourhoods of the other flat fields.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+Coste, Gonz\'alez-Arroyo, Jurkiewicz and Korthals Altes analysed the power counting of flat
+configurations (torons) in periodic $\SU(N)$ boxes. They used a quartic commutator integral for the
+zero-momentum contribution to Wilson loops about a singular toron
+\cite[Secs.~3--5, especially (4.6) and (5.1)]{Coste85}. Asano and Nishimura studied the zero-mode effective
+theory and compared it with Monte Carlo measurements in the four-dimensional $\SU(2)$ and $\SU(3)$
+theories. Their analysis treats four-dimensional $\SU(2)$ as the marginal case of the earlier power counting
+\cite[Sec.~1]{AsanoNishimura}.
+
+The integral in \eqref{eq:constant} belongs to the class of bosonic Yang--Mills matrix integrals studied by
+Austing and Wheater. They proved convergence for $\Gtwo$ with $D\ge3$ matrices
+\cite[Sec.~2, $\Gtwo$ entry]{AW2}. Krauth and Staudacher had studied Yang--Mills integrals for the orthogonal,
+symplectic and exceptional groups numerically and analytically, mainly in the supersymmetric case~\cite{KS00}. Lemma~\ref{lem:M} gives a direct bound that also controls the
+finite-cutoff integrals of the smaller algebras needed for the nonidentity toral charts.
+
+The non-toral $\Gtwo$ flat vacua on the three-torus occur in the work of Kac and Smilga and in Keurentjes's
+construction~\cite[Table~4]{KacSmilga}, \cite[Sec.~3.3.1]{Keurentjes}.
+We use Borel, Friedman and Morgan's results on torus centralisers
+and rank-zero tuples to handle the non-toral flat locus for any tuple length in our setting \cite{BFM}.
+Twisted cochains and Gaussian integration normal to smooth flat strata also appear in the
+heat-kernel-regularised flat-connection integrals of Bonzom and Smerlak \cite[Secs.~II.D and III.C of the preprint]{BonzomSmerlak}.
+
+Here we study the normalised Wilson integral on a fixed periodic $\Gtwo$ lattice. The lattice calculation
+identifies the full projected quartic at the identity and gives a strict exponent margin for every other
+flat chart. Together with the normal Gaussian scale at non-toral flats, these bounds determine the
+power of $\beta$ in the common-torus probability.
+
+\section{Conventions, tree gauge and seam fields}\label{sec:conv}
+
+\subsection{Lattice}
+Sites are $y=(y_1,\dots,y_d)$ with $y_\mu\in\{0,1,\dots,L-1\}$, added modulo $L$. Write $e_\mu$ for
+the $\mu$-th unit vector. Each link $(y,\mu)\in\cE=\Lambda\times\{1,\dots,d\}$ runs from $y$ to $y+e_\mu$.
+The set of plaquettes is $\cP=\{(y,\mu,\nu):y\in\Lambda,\ 1\le\mu<\nu\le d\}$. Thus $|\cE|=dV$ and
+$|\cP|=\binom d2V$ for every $L\ge 2$. At $L=2$ the two links $(y,\mu)$ and $(y+e_\mu,\mu)$ are distinct
+cells joining the same pair of sites, with the corresponding plaquettes also distinct. The plaquette variable is
+\begin{equation}\label{eq:plaq}
+  U_{(y,\mu,\nu)}=U_{y,\mu}\,U_{y+e_\mu,\nu}\,U_{y+e_\nu,\mu}^{-1}\,U_{y,\nu}^{-1}.
+\end{equation}
+The $L^{d-1}$ links $(y,\mu)$ with $y_\mu=L-1$ are the \emph{seam links of direction $\mu$}.
+For each pair $\mu<\nu$, the $L^{d-2}$ plaquettes $(y,\mu,\nu)$ with $y_\mu=y_\nu=L-1$ are the \emph{corners}.
+
+\subsection{Group, norms and measures}\label{sec:norms}
+$G=\Gtwo\subset\SO(7)$ acts on the imaginary octonions, with Lie algebra $\fg=\mathfrak g_2\subset\so(7)$.
+The octonion realisation gives $\mathrm{Spin}(7)/G\cong S^7$ \cite[Sec.~4.1]{Baez}, hence a fibration
+$G\to\mathrm{Spin}(7)\to S^7$ and $\dim G=21-7=14$. The homotopy sequence gives connectedness and simple connectivity of $G$, since
+$\mathrm{Spin}(7)$ is connected and simply connected and $\pi_1(S^7)=\pi_2(S^7)=0$.
+The root system has rank two, with six short roots and six long roots \cite[Fig.~1]{Keurentjes}.
+The centre of $\Gtwo$ is trivial: $\Gtwo$ acts transitively on the unit sphere $S^6\subset\operatorname{Im}\Oct$
+\cite[Sec.~4.1]{Baez} and hence irreducibly on $\operatorname{Im}\Oct\cong\R^7$. Because $7$ is odd, every
+$z\in\SO(7)$ has a real eigenvalue $\lambda\in\{\pm1\}$; if $z$ commutes with $\Gtwo$, its $\lambda$-eigenspace
+is $\Gtwo$-invariant and therefore equals $\R^7$, giving $z=\lambda\one$, and $\det z=\lambda^7=1$ forces
+$z=\one$ (likewise $-\one$ does not preserve octonion multiplication).
+
+On $\fg$ we use the inner product
+\begin{equation}\label{eq:ip}
+  \langle X,Y\rangle=-\Tr(XY)=\Tr(X^{\mathsf T}Y),\qquad \|X\|^2=\langle X,X\rangle .
+\end{equation}
+It is $\Ad$-invariant. On cochains we sum it over sites, links or plaquettes, and use the associated
+Lebesgue measures on subspaces. The inner product defines a bi-invariant Riemannian metric on $G$.
+Its volume is Haar by invariance, so normalised Haar measure is Riemannian volume divided by
+$\omega=\operatorname{vol}(G)$ in this metric. Choose $\rho_0>0$ such that $\exp$ is a diffeomorphism
+on $\{X:\|X\|<\rho_0\}$. In these coordinates,
+\begin{equation}\label{eq:haar}
+  \int_G f(g)\,\dd g=\omega^{-1}\int_{\|X\|<\rho_0}f(e^X)\,j(X)\,\dd X\qquad(\supp f\subset\exp\{\|X\|<\rho_0\}),
+\end{equation}
+where $j(X)$ is the positive smooth Riemannian volume density of the exponential map.
+Since $\dd\exp_0$ is the identity, $j(0)=1$. The same density holds for $X\mapsto e^Xg_0$
+by right invariance.
+
+For $U\in\SO(7)$ we have $\|\one-U\|^2=\Tr(2\one-U-U^{\mathsf T})=14-2\Tr U$, so that
+\begin{equation}\label{eq:sU}
+  1-\tfrac17\Tr U=\tfrac1{14}\|\one-U\|^2 ,\qquad S(U)=\tfrac1{14}\sum_{p\in\cP}\|\one-U_p\|^2 .
+\end{equation}
+In particular $S\ge0$, and $S(U)=0$ if and only if $U_p=\one$ for all $p$. Such $U$ are called \emph{flat}.
+If $F\in\so(7)$ has eigenvalues $\pm i\theta_1,\pm i\theta_2,\pm i\theta_3,0$ then $\|F\|^2=2\sum_j\theta_j^2$
+and $1-\frac17\Tr e^F=\frac27\sum_j(1-\cos\theta_j)$. From
+$\frac{\theta^2}2-\frac{\theta^4}{24}\le 1-\cos\theta\le\frac{\theta^2}2$ and
+$\frac{2}{\pi^2}\theta^2\le1-\cos\theta$ for $|\theta|\le\pi$ we get, for $\|F\|\le 1$,
+\begin{equation}\label{eq:sF}
+  \frac{2}{7\pi^2}\|F\|^2\le 1-\tfrac17\Tr e^F\le\tfrac1{14}\|F\|^2,\qquad
+  \Bigl|\,1-\tfrac17\Tr e^F-\tfrac1{14}\|F\|^2\Bigr|\le\tfrac1{336}\|F\|^4 .
+\end{equation}
+
+\subsection{Tree gauge}\label{sec:tree}
+A gauge transformation $g\colon\Lambda\to G$ acts by
+$(U^g)_{y,\mu}=g(y)\,U_{y,\mu}\,g(y+e_\mu)^{-1}$. Then $(U^g)_p=g(y)U_pg(y)^{-1}$ for $p=(y,\mu,\nu)$, so $S$ is
+gauge invariant.
+
+\begin{definition}[Comb tree]\label{def:tree}
+$\cT\subset\cE$ is the set of links $(y,\mu)$ with $y_\mu\ne L-1$ and $y_\nu=0$ for all $\nu>\mu$. The links in
+$\cC=\cE\setminus\cT$ are called \emph{chords}.
+\end{definition}
+
+For each $\mu$ there are $(L-1)L^{\mu-1}$ links in $\cT$ of direction $\mu$, so $|\cT|=L^d-1=V-1$. A path in
+$\cT$ joins every site $y$ to the origin by decreasing $y_d$ to $0$ along links of direction $d$, then
+$y_{d-1}$ along links of direction $d-1$ (which lie in $\cT$ because $y_d=0$), and so on. Hence $\cT$ is a
+spanning tree, and
+\begin{equation}\label{eq:m}
+  m:=|\cC|=dV-(V-1)=(d-1)V+1 .
+\end{equation}
+Every seam link is a chord.
+
+For $U\in G^{\cE}$ and $y\in\Lambda$ let $g_U(y)\in G$ be the ordered product of the variables $U_e$
+along the unique path in $\cT$ from the origin to $y$ (every link of $\cT$ along this path is traversed in
+its positive direction, away from $0$),
+so that $g_U(0)=\one$ and $g_U(y+e_\mu)=g_U(y)\,U_{y,\mu}$ whenever $(y,\mu)\in\cT$. Define
+\begin{equation}\label{eq:tau}
+  \tau(U)_{y,\mu}=g_U(y)\,U_{y,\mu}\,g_U(y+e_\mu)^{-1},
+\end{equation}
+that is, $\tau(U)=U^{g_U}$. Then $\tau(U)_e=\one$ for $e\in\cT$. We call $c=(\tau(U)_e)_{e\in\cC}\in G^{\cC}$
+the \emph{chord variables} of $U$. By identifying $G^{\cC}$ with the configurations equal to $\one$ on
+$\cT$, we regard $S$ as a function on $G^{\cC}$.
+
+\begin{lemma}[Tree gauge]\label{lem:tree}
+\begin{enumerate}
+\item[(i)] For every gauge transformation $g$, $\tau(U^g)=g(0)\,\tau(U)\,g(0)^{-1}$ (simultaneous conjugation
+of all link variables). Two elements of $G^{\cC}$ are gauge equivalent if and only if they are simultaneously
+conjugate.
+\item[(ii)] The image of the product Haar measure on $G^{\cE}$ under $U\mapsto(\tau(U)_e)_{e\in\cC}$ is the
+product Haar measure on $G^{\cC}$.
+\item[(iii)] Consequently
+$Z_\beta=\int_{G^{\cC}}e^{-\beta S(c)}\,\dd c$, and for every Borel set $A\subset G^{\cC}$,
+$\mu_\beta\bigl((\tau(U)_e)_{e\in\cC}\in A\bigr)=Z_\beta^{-1}\int_Ae^{-\beta S(c)}\,\dd c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) From the definition, $g_{U^g}(y)=g(0)\,g_U(y)\,g(y)^{-1}$: this holds at $y=0$ and propagates along $\cT$.
+Inserting it in \eqref{eq:tau} gives
+$\tau(U^g)_{y,\mu}=g(0)g_U(y)g(y)^{-1}\cdot g(y)U_{y,\mu}g(y+e_\mu)^{-1}\cdot g(y+e_\mu)g_U(y+e_\mu)^{-1}g(0)^{-1}
+=g(0)\tau(U)_{y,\mu}g(0)^{-1}$. If $c,c'\in G^{\cC}$ and $c'=c^g$, then $g(y)\,\one\,g(y+e_\mu)^{-1}=\one$ on
+$\cT$, so $g$ is constant and $c'=gcg^{-1}$ componentwise. Conversely, any constant gauge
+transformation acts by simultaneous conjugation.
+
+(ii) Under product Haar measure the variables $(U_e)_{e\in\cT}$ and $(U_e)_{e\in\cC}$ are independent. The
+function $g_U$ depends only on $(U_e)_{e\in\cT}$. Conditionally on $(U_e)_{e\in\cT}$, the variables
+$\tau(U)_e=g_U(y)U_eg_U(y')^{-1}$, $e\in\cC$, are obtained from the independent Haar-distributed variables
+$U_e$ by left and right translations by fixed group elements. By bi-invariance of Haar measure they are
+independent and Haar distributed. Since the conditional law does not depend on the conditioning variables,
+it is also the unconditional law.
+
+(iii) $S(U)=S(\tau(U))$ by gauge invariance, and $S(\tau(U))$ is a function of the chord variables. Apply (ii)
+to $e^{-\beta S}$ and to $e^{-\beta S}\one_A$.
+\end{proof}
+
+The integral runs over the full product Haar space $G^{\cC}$, including the simultaneous-conjugation
+directions. Both $B_\varepsilon$ and the event in Proposition~\ref{prop:identity} are
+conjugation-invariant subsets of $G^{\cC}$, and via Lemma~\ref{lem:tree}(iii) we write $\mu_\beta$ for the
+induced law of the chord variables $(\tau(U)_e)_{e\in\cC}$ on $G^{\cC}$.
+
+\subsection{Seam fields and flat configurations}
+Let $\Hom=\{q=(q_1,\dots,q_d)\in G^d:\ q_\mu q_\nu=q_\nu q_\mu\ \text{for all }\mu,\nu\}$ be the set of
+commuting $d$-tuples (homomorphisms $\Z^d\to G$).
+
+\begin{definition}[Seam field]\label{def:seam}
+For $q\in G^d$ the \emph{seam field} $x(q)\in G^{\cE}$ is $x(q)_{y,\mu}=q_\mu$ if $y_\mu=L-1$ and
+$x(q)_{y,\mu}=\one$ otherwise. Since $\cT$ contains no seam link, $x(q)\in G^{\cC}$.
+\end{definition}
+
+\begin{lemma}[Plaquettes of a seam field]\label{lem:seamplaq}
+For $q\in G^d$ and $p=(y,\mu,\nu)\in\cP$: $x(q)_p=q_\mu q_\nu q_\mu^{-1}q_\nu^{-1}$ if $p$ is a corner, and
+$x(q)_p=\one$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The first and third links in \eqref{eq:plaq} are distinct cells $(y,\mu)$ and $(y+e_\nu,\mu)$.
+Both are seam links of direction $\mu$ when $y_\mu=L-1$, and otherwise both are non-seam links.
+Likewise the second and fourth links, $(y+e_\mu,\nu)$ and $(y,\nu)$, are both seam links of
+direction $\nu$ if $y_\nu=L-1$ and neither is otherwise. The four cases give $\one$,
+$q_\mu\one q_\mu^{-1}\one$, $\one q_\nu\one q_\nu^{-1}$ and $q_\mu q_\nu q_\mu^{-1}q_\nu^{-1}$.
+\end{proof}
+
+\begin{lemma}[Flat configurations in tree gauge]\label{lem:flat}
+The zero set of $S$ on $G^{\cC}$ is $\cF=\{x(q):q\in\Hom\}$. The map $q\mapsto x(q)$ is a homeomorphism of
+$\Hom$ onto $\cF$ which intertwines simultaneous conjugation.
+\end{lemma}
+
+\begin{proof}
+If $q\in\Hom$ then $x(q)$ is flat by Lemma~\ref{lem:seamplaq}. Conversely let $U\in G^{\cC}$ be flat.
+
+For a non-seam link $(y,\mu)$ we prove $U_{y,\mu}=\one$ by induction on
+$n(y,\mu)=\sum_{\nu>\mu}y_\nu$. If $n=0$ the link is in $\cT$. Otherwise let $\nu>\mu$ be the largest index
+with $y_\nu\ne0$, and consider the plaquette in the $(\mu,\nu)$ plane at the site $y'=y-e_\nu$. Its two links
+of direction $\nu$ are $(y',\nu)$ and $(y'+e_\mu,\nu)$. Both have $\nu$-th coordinate $y_\nu-1\ne L-1$ and
+vanishing coordinates of index larger than $\nu$, so both lie in $\cT$ and carry $\one$. Flatness of this
+plaquette then reads $U_{y',\mu}\,U_{y,\mu}^{-1}=\one$, and $n(y',\mu)=n(y,\mu)-1$.
+
+Now let $y_\mu=L-1$ and $\nu\ne\mu$ with $y_\nu\ne L-1$. In the plaquette at $y$ spanned by $e_\mu$ and
+$e_\nu$, the two links of direction $\nu$ are not seam links, hence carry $\one$ by the previous step, and
+flatness gives $U_{y,\mu}=U_{y+e_\nu,\mu}$. Since every value of $y_\nu$ is reached from $0$ by steps
+$y_\nu\to y_\nu+1$ with $y_\nu\ne L-1$, the variable $U_{y,\mu}$ is the same for all seam links of direction
+$\mu$. Denote this value by $q_\mu$. Thus $U=x(q)$, and flatness of the corner plaquettes gives $q\in\Hom$ by
+Lemma~\ref{lem:seamplaq}.
+
+The map $q\mapsto x(q)$ is continuous and injective on the compact set $\Hom$, and
+$x(gqg^{-1})=g\,x(q)\,g^{-1}$.
+\end{proof}
+
+We call $x\in\cF$ \emph{toral} if the corresponding tuple is toral, and write $\cF_{\mathrm{tor}}$ for the set
+of toral flat seam fields. If $T$ is a fixed maximal torus, $\cF_{\mathrm{tor}}$ is the image of the compact
+set $G\times T^d$ under $(g,t)\mapsto x(gtg^{-1})$, hence compact. The trivial configuration is $\one=x(\one,\dots,\one)$.
+
+\section{Toral and non-toral flat fields}\label{sec:flat}
+
+For $q\in\Hom$ let
+\begin{equation}\label{eq:hq}
+  \fh_q=\{Y\in\fg:\ \Ad(q_\mu)Y=Y\ \text{for all }\mu\},
+\end{equation}
+the Lie algebra of the centraliser $Z(q)$ of the tuple, and $h_q=\dim\fh_q$. Being the Lie algebra of a compact
+group, $\fh_q=\fz_q\oplus\fs_q$ with $\fz_q$ its centre and $\fs_q=[\fh_q,\fh_q]$ semisimple.
+The sum is orthogonal for \eqref{eq:ip}, since $\langle z,[X,Y]\rangle=\langle[z,X],Y\rangle=0$
+for $z\in\fz_q$. The same argument shows orthogonality of distinct simple ideals in $\fs_q$.
+Each $q_\mu$
+commutes with $\exp(Y)$ for $Y\in\fh_q$, because $q_\mu e^Yq_\mu^{-1}=e^{\Ad(q_\mu)Y}$.
+
+\begin{lemma}[Toral strata]\label{lem:strata}
+Let $q$ be a toral commuting tuple. Then $(\dim\fs_q,\dim\fz_q)$ is one of
+\[
+  (0,2),\quad(3,1),\quad(6,0),\quad(8,0),\quad(14,0),
+\]
+with $\fs_q$ isomorphic to $0$, $\su(2)$, $\su(2)\oplus\su(2)$, $\su(3)$, $\mathfrak g_2$ respectively.
+Moreover $\fh_q=\fg$ if and only if $q=(\one,\dots,\one)$.
+\end{lemma}
+
+\begin{proof}
+Let $T\ni q_1,\dots,q_d$ be a maximal torus, $\ft$ its Lie algebra, $\Phi$ the set of roots, and
+$\fg=\ft\oplus\bigoplus_{\alpha\in\Phi^+}\fg_\alpha$ the decomposition into $\ft$ and the real root planes. Each
+$\Ad(q_\mu)$ is the identity on $\ft$ and a rotation of $\fg_\alpha$ by the angle determined by the character
+$\alpha$ at $q_\mu$. Hence $\fh_q=\ft\oplus\bigoplus_{\alpha\in\Phi_q^+}\fg_\alpha$ with
+$\Phi_q=\{\alpha\in\Phi:\alpha(q_\mu)=1\ \forall\mu\}$. The set $\Phi_q$ is symmetric, and it is closed: if
+$\alpha,\gamma\in\Phi_q$ and $\alpha+\gamma\in\Phi$ then $\alpha+\gamma\in\Phi_q$, characters being
+multiplicative. A closed symmetric subset is stable under its own reflections: for $\gamma=\pm\alpha$ this is
+symmetry, and for $\gamma\ne\pm\alpha$ the reflection $s_\alpha\gamma$ is reached from $\gamma$ by adding or
+subtracting $\alpha$ along the $\alpha$-string through $\gamma$, which consists of roots. So it is a root system
+in its span, and $\fs_q$ is the semisimple algebra
+with root system $\Phi_q$, while $\dim\fz_q=2-\rank\Phi_q$.
+
+The positive roots, for a short simple root $\alpha_1$ and a long simple root $\alpha_2$, are
+$\alpha_1$, $\alpha_2$, $\alpha_1+\alpha_2$, $2\alpha_1+\alpha_2$, $3\alpha_1+\alpha_2$, $3\alpha_1+2\alpha_2$.
+The subset is empty in rank zero and a single opposite pair in rank one.
+In rank two it is a reduced root system of type $A_1\times A_1$,
+$A_2$, $B_2$ or $G_2$ whose roots are roots of $\Gtwo$. Angles between roots of $\Gtwo$ are multiples of
+$30^\circ$, which excludes $B_2$. Normalise short roots to squared length $1$ and long roots to $3$. Two
+orthogonal roots of $\Gtwo$ consist of a long and a short one. Their sum and difference have squared length
+$4$, so the four roots of this $A_1\times A_1$ subsystem form a closed set.
+A subsystem of type $A_2$ consists of six roots of equal length. The sum of two long roots at $120^\circ$
+is a long root, and at $60^\circ$ the sum has squared length $9$. Thus the six long roots form a closed set.
+Two short roots at $60^\circ$ add up to a long root, which excludes the six-short-root subsystem.
+Finally type $G_2$ is $\Phi$ itself. The dimensions are $|\Phi_q|+\rank\Phi_q$ and $2-\rank\Phi_q$.
+Appendix~\ref{app:checks} describes an exact enumeration of the symmetric subsets.
+
+If $\fh_q=\fg$ then every $\Ad(q_\mu)$ is the identity, so every $q_\mu$ is central, hence trivial.
+\end{proof}
+
+\begin{lemma}[Positive-dimensional centraliser implies toral]\label{lem:F}
+Let $q$ be a commuting tuple in $\Gtwo$ with $\fh_q\ne0$. Then $q$ is toral.
+\end{lemma}
+
+\begin{proof}
+Choose a circle subgroup $\Sigma$ in the identity component of $Z(q)$. Such a subgroup exists since a
+positive-dimensional compact connected Lie group has positive rank. Let $H=Z_G(\Sigma)$, which contains all
+$q_\mu$. A maximal torus $T$ of $G$ containing $\Sigma$ lies in $H$, and $H$ is connected by the standard
+torus-centraliser theorem \cite[Sec.~2.1, p.~17, before Lemma~2.1.1 of the preprint]{BFM}.
+The Lie algebra of $H$ is
+$\ft\oplus\bigoplus\fg_\alpha$ over the positive roots $\alpha$ vanishing on the line $\mathrm{Lie}(\Sigma)\subset\ft$.
+As $\dim\ft=2$ and distinct positive roots are not proportional, at most one positive root vanishes there.
+
+If no root vanishes, $H=T$ and $q$ is toral. Otherwise the derived group $H'$ has rank one.
+Let $Z_0$ be the identity component of the centre of $H$; being a compact connected abelian Lie group,
+$Z_0$ is a torus. We have $\Sigma\subset Z_0$ and $Z_G(Z_0)=H$:
+$H$ centralises $Z_0$, and centralising $Z_0$ implies centralising $\Sigma$. Thus
+\cite[Lemma~2.1.1(3), (5), p.~18 of the preprint]{BFM}, which rests on \cite[Ch.~4--6]{Bourbaki}, applies to $Z_0$ and gives simple connectivity of $H'$.
+Consequently $H'\cong\SU(2)$. The product $Z_0 H'$ equals $H$, since its Lie algebra is $\mathrm{Lie}(H)$
+and $H$ is connected.
+
+Write $q_\mu=z_\mu k_\mu$ with $z_\mu\in Z_0$ and $k_\mu\in H'$. The central factors cancel from the
+commutation equations, so the $k_\mu$ commute. In $\SU(2)$ commuting matrices are simultaneously
+diagonalisable, so the $k_\mu$ lie in one maximal torus $T_1$ of $H'$. The compact connected abelian group
+$Z_0 T_1$ lies in a maximal torus of $G$ and contains all $q_\mu$.
+\end{proof}
+
+\begin{lemma}[A non-toral triple]\label{lem:sign}
+Let $(e_v)_{v\in\mathbb F_2^3\setminus\{0\}}$ be the imaginary octonion basis indexed by the nonzero
+points of the Fano plane \cite[Sec.~2.1]{Baez}. Thus $e_ve_w=\pm e_{v+w}$ with $e_0=1$.
+For $a\in\mathbb F_2^3$ let $s_a$ be the diagonal matrix
+$s_ae_v=(-1)^{a\cdot v}e_v$. Then $s_a\in\Gtwo$, the $s_a$ commute, and for $\Omega_1=s_{(1,0,0)}$,
+$\Omega_2=s_{(0,1,0)}$, $\Omega_3=s_{(0,0,1)}$ and every $d\ge3$ the tuple
+$\Omega=(\Omega_1,\Omega_2,\Omega_3,\one,\dots,\one)\in\Hom$ has $\fh_\Omega=0$. In particular $\Omega$ is not
+toral.
+\end{lemma}
+
+\begin{proof}
+$s_a$ extended by $s_a1=1$ is an algebra automorphism of $\Oct$ because $v\mapsto(-1)^{a\cdot v}$ is a
+character of the grading group $\mathbb F_2^3$ and $e_ve_w\in\R e_{v+w}$. Diagonal matrices commute. An element
+$Y\in\fg\subset\so(7)$ fixed by $\Ad(\Omega_1),\Ad(\Omega_2),\Ad(\Omega_3)$ commutes with these three diagonal
+matrices. Their joint eigenvalues on $e_v$ are $((-1)^{v_1},(-1)^{v_2},(-1)^{v_3})$, which are distinct for the
+seven distinct $v\ne0$. Thus $Y$ is diagonal, and a skew-symmetric diagonal matrix is zero. A toral tuple has
+$\fh\supset\ft\neq0$.
+\end{proof}
+
+See Keurentjes \cite[Sec.~3.3.1]{Keurentjes} for the flat vacuum in the same seven-dimensional
+representation.
+
+\section{Linearisation at a flat seam field and local coordinates}\label{sec:lin}
+
+Throughout this section $q\in\Hom$ is arbitrary (toral or not), $x=x(q)$, $\fh=\fh_q$, $h=\dim\fh$, and
+$\fh^\perp$ is the orthogonal complement of $\fh$ in $\fg$. Since each $\Ad(q_\mu)$ is orthogonal and fixes
+$\fh$ pointwise, it preserves $\fh^\perp$.
+
+\subsection{Coordinates and the plaquette map}
+Near $x$ we use the coordinates $X=(X_e)_{e\in\cE}\in\fg^{\cE}$, $U_e=\exp(X_e)\,x_e$. For
+$p=(y,\mu,\nu)$ number the links of \eqref{eq:plaq} as $1=(y,\mu)$, $2=(y+e_\mu,\nu)$, $3=(y+e_\nu,\mu)$,
+$4=(y,\nu)$. Using $x_1x_2x_3^{-1}x_4^{-1}=\one$, that is $x_1x_2x_3^{-1}=x_4$, we find the exact identity
+\begin{equation}\label{eq:Upexact}
+  U_p=e^{X_1}x_1\,e^{X_2}x_2\,x_3^{-1}e^{-X_3}\,x_4^{-1}e^{-X_4}
+     =e^{X_1}\;e^{\Ad(x_1)X_2}\;e^{-\Ad(x_4)X_3}\;e^{-X_4}.
+\end{equation}
+For $\|X\|$ small we define $F(X)=(F_p(X))_{p\in\cP}\in\fg^{\cP}$ by $F_p(X)=\log U_p$, the logarithm of norm
+less than $\rho_0$. $F$ is real-analytic near $0$, $F(0)=0$, and by \eqref{eq:Upexact} its derivative at $0$ is
+\begin{equation}\label{eq:d1}
+  (d_1X)_{(y,\mu,\nu)}=X_{y,\mu}+\Ad(x_{y,\mu})X_{y+e_\mu,\nu}-\Ad(x_{y,\nu})X_{y+e_\nu,\mu}-X_{y,\nu}.
+\end{equation}
+An infinitesimal gauge transformation $g=\exp(\phi)$, $\phi\in\fg^\Lambda$, changes $X$ to first order by
+$-d_0\phi$, where
+\begin{equation}\label{eq:d0}
+  (d_0\phi)_{y,\mu}=\Ad(x_{y,\mu})\phi(y+e_\mu)-\phi(y),
+\end{equation}
+because $e^{\phi(y)}x_ee^{-\phi(y')}=e^{\phi(y)}e^{-\Ad(x_e)\phi(y')}x_e$.
+
+Introduce on $\fg^\Lambda$ the twisted shifts $(\mathsf T_\mu f)(y)=\Ad(x_{y,\mu})f(y+e_\mu)$. Writing a $1$-cochain as
+$X=(X_1,\dots,X_d)$ with $X_\mu\in\fg^\Lambda$, $X_\mu(y)=X_{y,\mu}$, formulas \eqref{eq:d0} and \eqref{eq:d1}
+read
+\begin{equation}\label{eq:koszul}
+  (d_0\phi)_\mu=(\mathsf T_\mu-1)\phi,\qquad (d_1X)_{\mu\nu}=(\mathsf T_\mu-1)X_\nu-(\mathsf T_\nu-1)X_\mu .
+\end{equation}
+
+\begin{lemma}[The twisted complex]\label{lem:complex}
+\begin{enumerate}
+\item[(i)] $\mathsf T_\mu \mathsf T_\nu=\mathsf T_\nu \mathsf T_\mu$ and $d_1d_0=0$.
+\item[(ii)] $\ker d_0$ is the space of constant $\fh$-valued functions.
+\item[(iii)] $\ker d_1=\image d_0\oplus\overline{\fh^d}$, where $\overline{\fh^d}$ denotes the constant
+$1$-cochains $X_{y,\mu}=a_\mu$ with $a\in\fh^d$.
+\item[(iv)] $\dim\ker d_1=14V+(d-1)h$ and $\rank d_1=(d-1)(14V-h)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $(\mathsf T_\mu \mathsf T_\nu f)(y)=\Ad(x_{y,\mu}x_{y+e_\mu,\nu})f(y+e_\mu+e_\nu)$, and
+$x_{y,\mu}x_{y+e_\mu,\nu}=x_{y,\nu}x_{y+e_\nu,\mu}$ because $x$ is flat. Then
+$(d_1d_0\phi)_{\mu\nu}=[(\mathsf T_\mu-1)(\mathsf T_\nu-1)-(\mathsf T_\nu-1)(\mathsf T_\mu-1)]\phi=0$.
+
+(ii), (iii) The operators $\mathsf T_\mu$ preserve the $\fh$-valued and the $\fh^\perp$-valued functions, so $d_0$, $d_1$ split
+accordingly. The commuting unitary operators $\Ad(q_\mu)$ on $\fh^\perp\otimes\C$
+are simultaneously diagonalisable: $\fh^\perp\otimes\C=\bigoplus_\chi E_\chi$, where
+$\chi=(\chi_1,\dots,\chi_d)$ and $\Ad(q_\mu)=\chi_\mu$ on $E_\chi$. No $\chi$ occurring is trivial, because a
+joint fixed vector lies in $\fh\otimes\C$. On $E_\chi$-valued functions, $(\mathsf T_\mu f)(y)=\chi_\mu f(y+e_\mu)$ if
+$y_\mu=L-1$ and $f(y+e_\mu)$ otherwise, so $\mathsf T_\mu^L=\chi_\mu$ (a full turn in direction $\mu$ crosses the seam
+once). Fix $\mu_0$ with $\chi_{\mu_0}\ne1$. The eigenvalues of $\mathsf T_{\mu_0}$ are $L$-th roots of
+$\chi_{\mu_0}\neq 1$, so none equals $1$ and $\mathsf T_{\mu_0}-1$ is invertible. If $d_0\phi=0$ then
+$(\mathsf T_{\mu_0}-1)\phi=0$, so $\phi=0$. If $d_1X=0$, put $\phi=(\mathsf T_{\mu_0}-1)^{-1}X_{\mu_0}$.
+For every $\nu$, commutativity and $(\mathsf T_\nu-1)X_{\mu_0}=(\mathsf T_{\mu_0}-1)X_\nu$ give
+\[
+  (\mathsf T_\nu-1)\phi=(\mathsf T_{\mu_0}-1)^{-1}(\mathsf T_\nu-1)X_{\mu_0}=(\mathsf T_{\mu_0}-1)^{-1}(\mathsf T_{\mu_0}-1)X_\nu=X_\nu ,
+\]
+that is, $X=d_0\phi$. The projections onto the $E_\chi$ commute with the $\mathsf T_\mu$, so these conclusions hold
+on all of $\fh^\perp\otimes\C$. Since $d_0,d_1$ are real operators, taking real parts gives $\ker d_0=0$
+and $\ker d_1=\image d_0$ on the real $\fh^\perp$ sector.
+
+On $\fh$-valued functions $\mathsf T_\mu$ is the ordinary shift $\tau_\mu$. Expand $\fh\otimes\C$-valued functions
+in the characters $\epsilon_k(y)=\exp(2\pi i\,k\cdot y/L)$, $k\in(\Z/L\Z)^d$, on which
+$\tau_\mu=\zeta^{k_\mu}$, $\zeta=e^{2\pi i/L}$. For $k\ne0$ pick $\mu_0$ with $\zeta^{k_{\mu_0}}\ne1$ and argue
+as above: no kernel of $d_0$, and $\ker d_1=\image d_0$ in that Fourier component. For $k=0$ (constant
+functions) $d_0=0$ and $d_1=0$. Hence in this sector $\ker d_0$ is the constants and
+$\ker d_1=\image d_0\oplus\overline{\fh^d}$, the sum being direct because $\image d_0$ has no component at
+$k=0$.
+
+(iv) Part (ii) gives $\rank d_0=14V-h$, so (iii) gives $\dim\ker d_1=14V-h+dh$.
+Thus $\rank d_1=14dV-14V-(d-1)h$.
+\end{proof}
+
+\subsection{Chords}
+Let $C=\{X\in\fg^{\cE}:X_e=0\text{ for }e\in\cT\}\cong\fg^{\cC}$, of dimension $14m$, and
+\begin{equation}\label{eq:Dx}
+  D_x=d_1|_C\colon C\to\fg^{\cP},\qquad K_x=\ker D_x,\qquad W_x=K_x^\perp\cap C .
+\end{equation}
+For $a\in\fh^d$ define the \emph{seam cochain} $\mathsf h(a)\in C$ by
+\begin{equation}\label{eq:seamcochain}
+  \mathsf h(a)_{y,\mu}=L\,a_\mu\ \text{ if } y_\mu=L-1,\qquad \mathsf h(a)_{y,\mu}=0\ \text{ otherwise.}
+\end{equation}
+
+\begin{lemma}[Kernel on chords]\label{lem:kernel}
+\begin{enumerate}
+\item[(i)] $\image d_1=D_x(C)$ and $\rank D_x=\dim W_x=(d-1)(14V-h)$.
+\item[(ii)] The map $\fh^\perp\oplus\fh^d\to K_x$, $(v,a)\mapsto-d_0\bar v+\mathsf h(a)$, where $\bar v$ is the
+constant function with value $v$, is a linear isomorphism. In particular $\dim K_x=14+(d-1)h$.
+\item[(iii)] $\|\mathsf h(a)\|^2=L^{d+1}\|a\|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Given $Y\in\fg^{\cT}$ there is $\phi\in\fg^\Lambda$ with $(d_0\phi)_e=Y_e$ for $e\in\cT$: since $x_e=\one$
+on $\cT$, the equation is $\phi(y+e_\mu)-\phi(y)=Y_{y,\mu}$, solved by setting $\phi(0)=0$ and propagating
+along the tree. Hence $\fg^{\cE}=C+\image d_0$, and since $d_1d_0=0$, $d_1(\fg^{\cE})=d_1(C)$. The rank is
+given by Lemma~\ref{lem:complex}(iv).
+
+(ii) By (i), $\dim K_x=14m-(d-1)(14V-h)=14+(d-1)h=\dim(\fh^\perp\oplus\fh^d)$, so it suffices to show that the
+map takes values in $K_x$ and is injective. First, $(d_0\bar v)_{y,\mu}=\Ad(x_{y,\mu})v-v$ vanishes off the
+seam links and equals $(\Ad(q_\mu)-1)v$ on seam links of direction $\mu$. Hence $d_0\bar v\in C$ and
+$d_1d_0\bar v=0$. Second, let $\phi_a(y)=\sum_\mu y_\mu a_\mu$ with $y_\mu\in\{0,\dots,L-1\}$. As $\phi_a$ is
+$\fh$-valued, $(d_0\phi_a)_{y,\mu}=\phi_a(y+e_\mu)-\phi_a(y)$, which is $a_\mu$ if $y_\mu<L-1$ and $-(L-1)a_\mu$
+if $y_\mu=L-1$. Hence $\mathsf h(a)=\bar a-d_0\phi_a$ with $\bar a\in\overline{\fh^d}$, and
+$\mathsf h(a)\in\ker d_1\cap C=K_x$ by Lemma~\ref{lem:complex}(iii). For injectivity, $-d_0\bar v$ is
+$\fh^\perp$-valued and $\mathsf h(a)$ is $\fh$-valued, so if their sum vanishes both vanish. This gives
+$a=0$ and $(\Ad(q_\mu)-1)v=0$ for all $\mu$, hence $v\in\fh\cap\fh^\perp=\{0\}$.
+
+(iii) There are $L^{d-1}$ seam links of direction $\mu$, each with squared norm $L^2\|a_\mu\|^2$.
+Summing over directions gives the result.
+\end{proof}
+
+\subsection{Local coordinates}
+For $\rho>0$ write $B_E(\rho)$ for the open ball of radius $\rho$ in a Euclidean space $E$.
+
+\begin{lemma}[Chart]\label{lem:chart}
+Define $\Psi_x\colon\fh^\perp\times\fh^d\times W_x\to G^{\cC}$ by
+\begin{equation}\label{eq:Psi}
+  \Psi_x(v,a,w)_e=e^{v}\,\exp\bigl(\mathsf h(a)_e+w_e\bigr)\,x_e\,e^{-v}\qquad(e\in\cC).
+\end{equation}
+There is $r_x>0$ such that for $0<r\le r_x$ the restriction of $\Psi_x$ to
+$B_{\fh^\perp}(r)\times B_{\fh^d}(r)\times B_{W_x}(r)$ is a diffeomorphism onto an open neighbourhood $\cU_x(r)$
+of $x$ in $G^{\cC}$. In these coordinates the product Haar measure is $J_x(v,a,w)\,\dd v\,\dd a\,\dd w$ with
+$J_x$ smooth and $c_x\le J_x\le C_x$ for constants $0<c_x\le C_x<\infty$. The action satisfies
+\begin{equation}\label{eq:Sinv}
+  S\bigl(\Psi_x(v,a,w)\bigr)=S\bigl(\exp(\mathsf h(a)+w)\,x\bigr),
+\end{equation}
+where $\exp(X)\,x$ denotes the configuration $(\exp(X_e)x_e)_e$.
+\end{lemma}
+
+\begin{proof}
+In the coordinates $U_e=\exp(X_e)x_e$ on $G^{\cC}$ near $x$, $\Psi_x$ is a smooth map into $C$ with
+$\Psi_x(0)=0$. Its derivative at $0$ is $(v,a,w)\mapsto-d_0\bar v+\mathsf h(a)+w$: for the first term,
+$e^vx_ee^{-v}=e^ve^{-\Ad(x_e)v}x_e$ and $\log(e^ve^{-\Ad(x_e)v})=v-\Ad(x_e)v+O(\|v\|^2)$. By
+Lemma~\ref{lem:kernel}(ii) this derivative is an isomorphism of $\fh^\perp\oplus\fh^d\oplus W_x$ onto
+$K_x\oplus W_x=C$. The inverse function theorem gives the diffeomorphism for small $r$. By \eqref{eq:haar} the
+Haar measure is $\omega^{-m}\prod_ej(X_e)\dd X_e$ in the coordinates $X$, so $J_x$ is $\omega^{-m}\prod_ej(X_e)$
+times the absolute value of the Jacobian determinant of $\Psi_x$ in these coordinates. It is smooth and
+positive at $0$, and we shrink $r_x$ so that it is bounded above and below. Finally $\Psi_x(v,a,w)$ is the
+simultaneous conjugate by $e^v$ of $\exp(\mathsf h(a)+w)\,x$, and $S$ is invariant under simultaneous
+conjugation.
+\end{proof}
+
+At $x=\one$ we have $\fh=\fg$, the $v$ variable is absent, and $d_1=d^{\mathrm{sc}}_1\otimes\mathrm{id}_\fg$.
+Here $d_1^{\mathrm{sc}}$ is the ordinary scalar coboundary
+$(d_1^{\mathrm{sc}}B)_{(y,\mu,\nu)}=B_{y,\mu}+B_{y+e_\mu,\nu}-B_{y+e_\nu,\mu}-B_{y,\nu}$.
+
+\section{The quartic normal form}\label{sec:Q}
+
+We keep the notation of Section~\ref{sec:lin}: $x=x(q)$ is a flat seam field and $\fh=\fh_q$.
+
+\begin{lemma}[Logarithm of a group commutator]\label{lem:comm}
+There are $\rho_1>0$ and $C<\infty$ such that for $X,Y\in\fg$ with $\|X\|,\|Y\|\le\rho_1$,
+\[
+  \bigl\|\log\bigl(e^Xe^Ye^{-X}e^{-Y}\bigr)-[X,Y]\bigr\|\le C\,(\|X\|+\|Y\|)\,\|[X,Y]\| .
+\]
+If $X,Y$ lie in a subalgebra $\fh_q$ as in \eqref{eq:hq}, so does the logarithm.
+\end{lemma}
+
+\begin{proof}
+We have $e^Xe^Ye^{-X}=\exp(e^{\ad X}Y)=\exp(Y+Z)$ with
+\[
+  Z=(e^{\ad X}-1)Y=\psi(\ad X)[X,Y],\qquad \psi(t)=\frac{e^t-1}{t}=\sum_{k\ge0}\frac{t^k}{(k+1)!}.
+\]
+Since $\|\ad X\|\le2\|X\|$ in operator norm, $\|Z-[X,Y]\|\le C\|X\|\,\|[X,Y]\|$ and $\|Z\|\le2\|[X,Y]\|$ for
+$\|X\|\le\rho_1$. Next let $f(Y,Z)=\log(e^{Y+Z}e^{-Y})$, a smooth function of $(Y,Z)$ near $0$ with $f(Y,0)=0$
+for all $Y$ and $f(0,Z)=Z$ for all $Z$. Then $f(Y,Z)=M(Y,Z)Z$ with
+$M(Y,Z)=\int_0^1\partial_Zf(Y,tZ)\,\dd t$, a smooth matrix-valued function with $M(0,Z)=\mathrm{id}$. Hence
+$\|M(Y,Z)-\mathrm{id}\|\le C\|Y\|$ and $\|f(Y,Z)-Z\|\le C\|Y\|\,\|Z\|$. Combining,
+\[
+  \|f(Y,Z)-[X,Y]\|\le C\|Y\|\,\|Z\|+\|Z-[X,Y]\|\le C'(\|X\|+\|Y\|)\,\|[X,Y]\| .
+\]
+If $X,Y\in\fh_q$, then each $q_\mu$ centralises $e^X$ and $e^Y$, and hence the commutator. The logarithm
+in the small $\Ad$-invariant ball is unique, so it is fixed by every $\Ad(q_\mu)$ and lies in $\fh_q$.
+\end{proof}
+
+For $a\in\fh^d$ put
+\begin{equation}\label{eq:Gamma}
+  \Gamma(a)=F(\mathsf h(a))\in\fg^{\cP},\qquad A(a)=\sum_{\mu<\nu}\|[a_\mu,a_\nu]\| .
+\end{equation}
+Let $P_x$ be the orthogonal projection of $\fg^{\cP}$ onto $\image D_x=\image d_1$ and
+$P_x^\perp=1-P_x$.
+
+\begin{lemma}[Quartic normal form]\label{lem:Q}
+There are $\rho_2>0$ and $C<\infty$, depending on $x$, $L$, $d$, such that for $a\in\fh^d$ with
+$\|a\|\le\rho_2$:
+\begin{enumerate}
+\item[(i)] The configuration $\exp(\mathsf h(a))\,x$ is the seam field $x(e^{La_1}q_1,\dots,e^{La_d}q_d)$. Its
+plaquette variable is $e^{La_\mu}e^{La_\nu}e^{-La_\mu}e^{-La_\nu}$ at each corner $(y,\mu,\nu)$, and $\one$ at
+every other plaquette.
+\item[(ii)] $\Gamma(a)$ vanishes off the corners. At every corner in the plane $(\mu,\nu)$ it has the same
+value $\Xi_{\mu\nu}(a)\in\fh$, and
+$\|\Xi_{\mu\nu}(a)-L^2[a_\mu,a_\nu]\|\le C\|a\|\,\|[a_\mu,a_\nu]\|$. In particular
+$\|\Gamma(a)\|\le C_1A(a)$ with $C_1=L^{(d-2)/2}(L^2+C\rho_2)$.
+\item[(iii)] Every constant $\fh$-valued $2$-cochain is orthogonal to $\image d_1$. If $\rho_2$ is chosen
+so that $C\rho_2\le\tfrac12$, with $C$ the constant of (ii), then
+\[
+  \|P_x^\perp\Gamma(a)\|^2\ \ge\ L^d\,(1-C\|a\|)^2\sum_{\mu<\nu}\|[a_\mu,a_\nu]\|^2 .
+\]
+\item[(iv)] At $x=\one$, let $\Gamma_2(b)\in\fg^{\cP}$, $b\in\fg^d$, be the cochain equal to $L^2[b_\mu,b_\nu]$
+at the corners of the plane $(\mu,\nu)$ and to $0$ elsewhere (the quadratic part of $\Gamma$). Then
+$P_\one^\perp\Gamma_2(b)$ is the constant cochain with value $[b_\mu,b_\nu]$ on every plaquette of the plane
+$(\mu,\nu)$, and
+\begin{equation}\label{eq:Qexact}
+  \|P_\one^\perp\Gamma_2(b)\|^2=V\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The configuration is the seam field of the tuple $(e^{La_\mu}q_\mu)_\mu$.
+By Lemma~\ref{lem:seamplaq} its plaquettes are $\one$ except at
+corners, where they equal the group commutator of $e^{La_\mu}q_\mu$ and $e^{La_\nu}q_\nu$. The $q$'s commute
+with each other and with $\exp(\fh)$, so they cancel from the commutator. This holds for all $L\ge2$.
+
+(ii) follows from (i) and Lemma~\ref{lem:comm} applied to $X=La_\mu$, $Y=La_\nu$. For the last assertion,
+$\|\Gamma(a)\|^2=L^{d-2}\sum_{\mu<\nu}\|\Xi_{\mu\nu}(a)\|^2$ and
+$\|\Xi_{\mu\nu}\|\le(L^2+C\|a\|)\|[a_\mu,a_\nu]\|$.
+
+(iii) Let $\gamma$ be the constant cochain with value $\gamma_{\mu\nu}\in\fh$ on the plane $(\mu,\nu)$ and let
+$X\in\fg^{\cE}$. By \eqref{eq:koszul},
+\[
+  \langle\gamma,d_1X\rangle=\sum_{\mu<\nu}\sum_y\Bigl(\langle\gamma_{\mu\nu},(\mathsf T_\mu X_\nu)(y)-X_\nu(y)\rangle
+  -\langle\gamma_{\mu\nu},(\mathsf T_\nu X_\mu)(y)-X_\mu(y)\rangle\Bigr).
+\]
+Since $\Ad(x_{y,\mu})$ is orthogonal and fixes $\gamma_{\mu\nu}\in\fh$,
+$\langle\gamma_{\mu\nu},(\mathsf T_\mu X_\nu)(y)\rangle=\langle\gamma_{\mu\nu},X_\nu(y+e_\mu)\rangle$, and the sum
+over $y\in\Lambda$ of $\langle\gamma_{\mu\nu},X_\nu(y+e_\mu)-X_\nu(y)\rangle$ vanishes by periodicity.
+The second term sums to zero for the same reason, so $\gamma\perp\image d_1$.
+
+The constant $\fh$-valued cochains supported on one plane $(\mu,\nu)$ form a subspace of
+$(\image d_1)^\perp$. The orthogonal projection of $\Gamma(a)$ onto it is the constant cochain with value
+$V^{-1}\sum_y\Gamma(a)_{(y,\mu,\nu)}=V^{-1}L^{d-2}\Xi_{\mu\nu}(a)$, whose squared norm is
+$V^{-1}L^{2d-4}\|\Xi_{\mu\nu}\|^2=L^{d-4}\|\Xi_{\mu\nu}\|^2$. Planes being mutually orthogonal,
+$\|P_x^\perp\Gamma(a)\|^2\ge L^{d-4}\sum_{\mu<\nu}\|\Xi_{\mu\nu}(a)\|^2$, and
+$\|\Xi_{\mu\nu}\|\ge(L^2-C\|a\|)\|[a_\mu,a_\nu]\|\ge L^2(1-C\|a\|)\|[a_\mu,a_\nu]\|$ by (ii) and $L\ge2$.
+
+(iv) Let $r_\mu(y)=L$ if $y_\mu=L-1$ and $r_\mu(y)=0$ otherwise, so that
+$\Gamma_2(b)_{(y,\mu,\nu)}=r_\mu(y)r_\nu(y)[b_\mu,b_\nu]$. Let $\varphi_\mu(y)=-y_\mu$ with
+$y_\mu\in\{0,\dots,L-1\}$, and let $\Delta_\mu f(y)=f(y+e_\mu)-f(y)$. Then $\Delta_\mu\varphi_\mu=-1$ where
+$y_\mu<L-1$ and $\Delta_\mu\varphi_\mu=L-1$ where $y_\mu=L-1$, that is,
+\begin{equation}\label{eq:phimu}
+  \Delta_\mu\varphi_\mu=r_\mu-1 ,
+\end{equation}
+including across the periodic identification. Fix $\mu<\nu$ and define a scalar $1$-cochain $B=B^{\mu\nu}$ by
+\[
+  B_\nu=\varphi_\mu\,r_\nu,\qquad B_\mu=-\varphi_\nu,\qquad B_k=0\ (k\ne\mu,\nu).
+\]
+In the notation $(d_1^{\mathrm{sc}}B)_{ij}=\Delta_iB_j-\Delta_jB_i$ (extended skew-symmetrically to all ordered pairs
+$(i,j)$, so checking $(d_1^{\mathrm{sc}}B)_{\mu k}=0$ and $(d_1^{\mathrm{sc}}B)_{\nu k}=0$ for every
+$k\notin\{\mu,\nu\}$ covers all other planes), and because $r_\nu$ and $\varphi_\nu$ do
+not depend on $y_\mu$ while $\varphi_\mu$ does not depend on $y_k$, $k\ne\mu$,
+\[
+  (d_1^{\mathrm{sc}}B)_{\mu\nu}=(\Delta_\mu\varphi_\mu)\,r_\nu+\Delta_\nu\varphi_\nu
+  =(r_\mu-1)r_\nu+r_\nu-1=r_\mu r_\nu-1 ,
+\]
+while for $k\notin\{\mu,\nu\}$: $(d_1^{\mathrm{sc}}B)_{\mu k}=\Delta_\mu B_k-\Delta_kB_\mu=\Delta_k\varphi_\nu=0$,
+$(d_1^{\mathrm{sc}}B)_{\nu k}=-\Delta_k(\varphi_\mu r_\nu)=0$, and the components in planes not containing
+$\mu$ or $\nu$ vanish trivially. Therefore
+\[
+  \Gamma_2(b)=\gamma(b)+d_1\Bigl(\sum_{\mu<\nu}B^{\mu\nu}\otimes[b_\mu,b_\nu]\Bigr),
+\]
+where $\gamma(b)$ is the constant cochain with values $[b_\mu,b_\nu]$. The second term lies in $\image d_1$,
+which equals $\image D_\one$ by Lemma~\ref{lem:kernel}(i). The first is orthogonal to $\image d_1$ by (iii).
+Hence $P_\one^\perp\Gamma_2(b)=\gamma(b)$, and $\|\gamma(b)\|^2=V\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2$.
+\end{proof}
+
+The identity \eqref{eq:Qexact} is what fixes the coefficient $V/14$ in Theorem~\ref{thm:constant}: part (iii)
+alone would give only a lower bound for the projected quartic. The scalar identity
+$d_1^{\mathrm{sc}}B^{\mu\nu}=r_\mu r_\nu-1$ was also verified in exact integer arithmetic on six lattices
+(Appendix~\ref{app:checks}).
+
+\section{Two-sided bounds for the action in a chart}\label{sec:LQ}
+
+\begin{proposition}[Chart bound]\label{prop:LQ}
+Let $x=x(q)$, $q\in\Hom$, and $\fh=\fh_q$. After decreasing $r_x$ in Lemma~\ref{lem:chart} if necessary, there
+are constants $0<c\le C<\infty$, depending on $x$, $L$, $d$, such that for all $a\in\fh^d$ and $w\in W_x$ with
+$\|a\|<r_x$, $\|w\|<r_x$,
+\begin{equation}\label{eq:LQ}
+  c\,\bigl(\|w\|^2+A(a)^2\bigr)\ \le\ S\bigl(\exp(\mathsf h(a)+w)\,x\bigr)\ \le\ C\,\bigl(\|w\|^2+A(a)^2\bigr).
+\end{equation}
+If $\fh$ is abelian (in particular if $\fh=0$), then $A\equiv0$ and the bound reads $c\|w\|^2\le S\le C\|w\|^2$.
+\end{proposition}
+
+\begin{proof}
+Write $F=F(\mathsf h(a)+w)$. For $r_x$ small, $\|F_p\|\le1$ for all $p$, and by \eqref{eq:sF},
+\begin{equation}\label{eq:SF}
+  \tfrac{2}{7\pi^2}\|F\|^2\le S\le\tfrac1{14}\|F\|^2 .
+\end{equation}
+So it suffices to prove \eqref{eq:LQ} with $\|F\|^2$ in place of $S$.
+
+On $C$, the derivative of $F$ at $0$ is $D_x$, so
+\[
+  F(\mathsf h(a)+w)=\Gamma(a)+D_xw+E,\qquad E=\int_0^1\bigl(DF(\mathsf h(a)+tw)-DF(0)\bigr)w\,\dd t ,
+\]
+and, $DF$ being Lipschitz near $0$ and $\|\mathsf h(a)\|=L^{(d+1)/2}\|a\|$,
+\begin{equation}\label{eq:E}
+  \|E\|\le C_2\,(\|a\|+\|w\|)\,\|w\| .
+\end{equation}
+By Lemma~\ref{lem:Q}(ii),(iii), for $\|a\|\le\rho_2$ small enough,
+\begin{equation}\label{eq:Gammabounds}
+  \|\Gamma(a)\|\le C_1A(a),\qquad \|P_x^\perp\Gamma(a)\|\ge c_1A(a),\qquad
+  c_1=\tfrac12L^{d/2}\tbinom d2^{-1/2},
+\end{equation}
+where we used $\sum_{\mu<\nu}\|[a_\mu,a_\nu]\|^2\ge\binom d2^{-1}A(a)^2$. Let $\sigma>0$ be the smallest
+singular value of $D_x$ restricted to $W_x=(\ker D_x)^\perp$, so that $\|D_xw\|\ge\sigma\|w\|$ for $w\in W_x$.
+Note that $D_xw\in\image D_x$, so $P_x^\perp D_xw=0$.
+
+The triangle inequality gives
+$\|F\|\le C_1A+\|D_x\|\,\|w\|+C_2(\|a\|+\|w\|)\|w\|\le C(A+\|w\|)$, where $\|D_x\|$ is the operator norm.
+
+For the lower bound choose $r_x$ so small that $2C_2r_x\le\sigma/4$ and
+$2C_2r_x\cdot4C_1/\sigma\le c_1/2$. We distinguish two cases.
+
+Case 1: $\sigma\|w\|\ge4C_1A(a)$. Then
+\[
+  \|F\|\ge\|P_xF\|\ge\|D_xw\|-\|\Gamma(a)\|-\|E\|\ge\sigma\|w\|-\tfrac14\sigma\|w\|-\tfrac14\sigma\|w\|
+  =\tfrac12\sigma\|w\| .
+\]
+Since $A\le\sigma\|w\|/(4C_1)$, the squared lower bound also controls
+$\|w\|^2+A^2$.
+
+Case 2: $\sigma\|w\|<4C_1A(a)$. Then, using $P_x^\perp D_xw=0$ and \eqref{eq:E},
+\[
+  \|F\|\ge\|P_x^\perp F\|\ge\|P_x^\perp\Gamma(a)\|-\|E\|\ge c_1A-2C_2r_x\cdot\frac{4C_1}{\sigma}A\ge\tfrac12c_1A .
+\]
+The inequality $\|w\|<4C_1A/\sigma$ makes the squared lower bound control
+$\|w\|^2+A^2$ in this case as well.
+
+When $A(a)=0$ the first case applies, including $w=0$.
+\end{proof}
+
+\begin{corollary}[Flat configurations near a flat configuration]\label{cor:flatnear}
+In $\cU_x(r_x)$ the zero set of $S$ is $\{\Psi_x(v,a,0):[a_\mu,a_\nu]=0\ \forall\mu,\nu\}$. If $\fh_q=0$, the
+zero set in this chart is a patch of the conjugation orbit of $x$, and the Hessian of $S$ is positive
+definite in the normal coordinates.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:Sinv} and \eqref{eq:LQ}, $S(\Psi_x(v,a,w))=0$ if and only if $w=0$ and $A(a)=0$. If $\fh_q=0$
+there is no variable $a$, and $\Psi_x(v,0)=e^vxe^{-v}$. By \eqref{eq:sF} and $F(w)=D_xw+O(\|w\|^2)$,
+$S\circ\Psi_x(v,w)=\|D_xw\|^2/14+O(\|w\|^3)$, independently of $v$ by \eqref{eq:Sinv}.
+Thus its Hessian on $W_x$ is $(D_x|_{W_x})^*(D_x|_{W_x})/7$, positive definite by
+Lemma~\ref{lem:kernel}. The Hessian kernel is the orbit tangent space.
+\end{proof}
+
+\begin{proposition}[Non-toral flat orbits]\label{prop:nontoral}
+For $G=\Gtwo$ and $d\ge3$, the set $\cF\setminus\cF_{\mathrm{tor}}$ of non-toral flat seam fields is a
+finite union of conjugation orbits $\cO_1,\dots,\cO_k$, each compact, and each open and closed in $\cF$. Every
+$x(q)\in\cF\setminus\cF_{\mathrm{tor}}$ has $\fh_q=0$. The orbit of $x(\Omega)$,
+Lemma~\ref{lem:sign}, is one of them.
+\end{proposition}
+
+\begin{proof}
+If $x=x(q)$ is not toral then $\fh_q=0$ by Lemma~\ref{lem:F}. By Corollary~\ref{cor:flatnear} a neighbourhood
+of $x$ in $\cF$ is contained in its conjugation orbit. This holds at every point of the orbit. The orbit is
+therefore open in $\cF$, and it is closed because it is the continuous image of the compact group $G$.
+
+To see directly that $\cF\setminus\cF_{\mathrm{tor}}$ consists of finitely many orbits, we verify that
+$\cF_{\mathrm{tor}}$ is also open in $\cF$. Let $x=x(q)\in\cF_{\mathrm{tor}}$, with $q_1,\dots,q_d\in T$
+for a maximal torus $T$ of $G$. Since $T$ is connected and abelian, $T\subset Z(q)_0$, where $Z(q)_0$ is
+the identity component of $Z(q)$ with Lie algebra $\fh_q$. By Corollary~\ref{cor:flatnear}, every flat field
+in $\cU_x(r_x)$ is simultaneously conjugate to $\exp(\mathsf h(a))\,x=x(e^{La_1}q_1,\dots,e^{La_d}q_d)$ for a
+commuting tuple $a=(a_1,\dots,a_d)\in\fh_q^d$. The commuting elements $a_1,\dots,a_d$ lie in a maximal
+abelian subalgebra $\mathfrak c\subset\fh_q$, so $T_1=\exp(\mathfrak c)$ is a maximal torus of the compact
+connected Lie group $Z(q)_0$. By conjugacy of maximal tori in $Z(q)_0$, there is $h\in Z(q)_0$ with
+$T_1=hTh^{-1}$. Each $q_\mu\in T$ is central in $Z(q)_0$, hence $q_\mu=hq_\mu h^{-1}\in T_1$, so every
+$e^{La_\mu}q_\mu$ lies in the maximal torus $T_1$ of $G$, proving $\cU_x(r_x)\cap\cF\subset\cF_{\mathrm{tor}}$.
+Thus $\cF_{\mathrm{tor}}$ is open in $\cF$, so $\cF\setminus\cF_{\mathrm{tor}}$ is compact (as $\cF$ is
+closed in $G^{\cC}$) and covered by pairwise disjoint open conjugation orbits, leaving only finitely many.
+Independently, each non-toral $q$ has finite centraliser (rank zero), so finiteness up to conjugation also
+follows from \cite[Prop.~2.2.1, pp.~18--20 of the preprint]{BFM} applied with trivial commutator data.
+Lemma~\ref{lem:flat} identifies their orbits with those of the corresponding flat seam fields, and
+Lemma~\ref{lem:sign} supplies $x(\Omega)$.
+\end{proof}
+
+\begin{definition}[Separation]\label{def:eta}
+For a non-toral flat orbit $\cO$ and $x\in\cO$ let
+\[
+  \eta(\cO)=\min_{T'}\ \max_{e\in\cC}\ \dist(x_e,T'),
+\]
+where $T'$ ranges over maximal tori of $G$. Conjugation preserves distance, so $\eta(\cO)$ is constant
+on the orbit. For each $T'$, independently choosing a nearest point in $T'$ for every chord shows that
+$\max_e\dist(x_e,T')$ is the distance to $(T')^{\cC}$ in the maximum product metric.
+Since all maximal tori of $G$ are conjugate, for a fixed maximal torus $T$ the function
+$g\mapsto\max_e\dist(g^{-1}x_eg,T)$ is continuous on the compact group $G$ and attains the minimum $\eta(\cO)$.
+If that minimum were zero, all the chords of $x$ would lie in one maximal torus. Since the chord values
+of a flat seam field include all $q_\mu$, this would make $x$ toral. Thus $\eta(\cO)>0$.
+\end{definition}
+
+\section{Matrix integrals}\label{sec:M}
+
+Let $\fs$ be a compact semisimple Lie algebra with an $\Ad$-invariant inner product, $D\ge3$ an integer and
+$R\in(0,\infty]$. Put
+\begin{equation}\label{eq:GR}
+  \mathcal G_{\fs,D}(R)=\int_{\{b\in\fs^D:\ \|b_\mu\|\le R\ \forall\mu\}}
+  \exp\Bigl(-\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2\Bigr)\dd b ,
+\end{equation}
+and $\mathcal G_{0,D}\equiv1$ for $\fs=0$.
+
+\begin{lemma}[Truncated matrix integrals]\label{lem:M}
+Let $D\ge3$. There is $C<\infty$, depending on $\fs$, its inner product and $D$, such that for all $R\ge 1$:
+\begin{enumerate}
+\item[(i)] if $\fs\cong\su(2)$: $\mathcal G_{\fs,3}(R)\le CR$, $\mathcal G_{\fs,4}(R)\le C\log(2+R)$, and
+$\mathcal G_{\fs,D}(\infty)<\infty$ for $D\ge5$.
+\item[(ii)] if $\fs=\fs_1\oplus\fs_2$ is an orthogonal sum of ideals:
+$\mathcal G_{\fs,D}(R)\le\mathcal G_{\fs_1,D}(R)\,\mathcal G_{\fs_2,D}(R)$.
+\item[(iii)] if $\fs\cong\su(3)$: $\mathcal G_{\fs,D}(R)\le CR^2$.
+\item[(iv)] if $\fs\cong\mathfrak g_2$: $\mathcal G_{\fs,D}(\infty)<\infty$.
+\end{enumerate}
+\end{lemma}
+
+The convergence claim in (iv) is due to Austing and Wheater~\cite[Sec.~2, $\Gtwo$ entry]{AW2}.
+The convergence range in (i) follows from the exact $\SU(2)$ evaluation
+recorded by Krauth and Staudacher~\cite[(2)]{KS98} and was rederived
+by Austing and Wheater~\cite[Sec.~3]{AW1}. The proof below gives the
+finite-cutoff upper bounds.
+
+\begin{proof}
+(ii) If $b_\mu=b'_\mu+b''_\mu$ with $b'_\mu\in\fs_1$, $b''_\mu\in\fs_2$, then
+$\|[b_\mu,b_\nu]\|^2=\|[b'_\mu,b'_\nu]\|^2+\|[b''_\mu,b''_\nu]\|^2$ and $\|b_\mu\|\le R$ implies
+$\|b'_\mu\|,\|b''_\mu\|\le R$. The integrand factorises and the domain is contained in the product domain.
+
+For the rest let $\fs$ be simple of rank $r\in\{1,2\}$ and dimension $n$, with a reduced root system having $N$
+positive roots and $n=r+2N$. Thus $(r,N,n)$ is $(1,1,3)$, $(2,3,8)$, $(2,6,14)$ for $\su(2)$, $\su(3)$,
+$\mathfrak g_2$.
+
+The domain in \eqref{eq:GR} is the union over $\mu_0$ of the sets where
+$\|b_{\mu_0}\|=\max_\mu\|b_\mu\|$. By symmetry, and dropping the non-negative terms
+$\|[b_\mu,b_\nu]\|^2$ with $\mu,\nu\ge2$,
+\begin{equation}\label{eq:M1}
+  \mathcal G_{\fs,D}(R)\le D\int_{\|b_1\|\le R}I(b_1)^{D-1}\,\dd b_1,\qquad
+  I(t)=\int_{\|y\|\le\|t\|}e^{-\|[t,y]\|^2}\dd y .
+\end{equation}
+
+The function $I$ is $\Ad$-invariant. For a Cartan subalgebra $\ft\subset\fs$, the Lie-algebra Weyl formula
+for invariant integrable $f$ is \cite[p.~94, before (4)]{Macdonald80}
+\[
+  \int_\fs f(b)\,\dd b=c_\fs\int_\ft f(t)\prod_{\alpha>0}\alpha(t)^2\,\dd t ,
+\]
+where the product is over the positive roots, regarded as real linear forms on $\ft$. To see its
+Jacobian, take a compact connected group $K$ with Lie algebra $\fs$ and maximal torus $T$ with Lie
+algebra $\ft$. The map $(kT,t)\mapsto\Ad(k)t$ covers the regular set with degree the order of the
+Weyl group. In fact every element is conjugate into $\ft$, and if two regular elements of $\ft$
+are conjugate, the conjugation normalises $T$, their connected centraliser. The singular set
+is an image of the finite union of the root hyperplanes times $K/T$, hence has Lebesgue measure
+zero. At $(T,t)$ the derivative sends $(X,u)$ to $[X,t]+u$, with $X\in\ft^\perp$ and $u\in\ft$.
+Each real two-dimensional root plane contributes $\alpha(t)^2$ to its absolute determinant.
+Integrating over $K/T$ and accounting for the covering degree gives the constant $c_\fs>0$.
+With $t=\rho u$, $\rho>0$, $\|u\|=1$, the formula yields
+\begin{equation}\label{eq:M2}
+  \int_{\|b_1\|\le R}I(b_1)^{D-1}\dd b_1
+  =c_\fs\int_0^R\rho^{\,n-1}\int_{\|u\|=1}\prod_{\alpha>0}\alpha(u)^2\;I(\rho u)^{D-1}\,\dd u\,\dd\rho ,
+\end{equation}
+since $r-1+2N=n-1$ (where $\dd u$ denotes counting measure on $\{\pm u_0\}$ in rank one and arc-length measure on the unit circle in rank two).
+
+Decompose $y=y_0+\sum_{\alpha>0}y_\alpha$ orthogonally, with $y_0\in\ft$ and $y_\alpha$ in the
+real root plane $\fs_\alpha$. The map $\ad t$ acts on $\fs_\alpha$ as $\alpha(t)$
+times a rotation by a right angle, so $\|[t,y]\|^2=\sum_{\alpha>0}\alpha(t)^2\|y_\alpha\|^2$. Enlarging the
+ball $\|y\|\le\rho$ to the product of the balls $\|y_0\|\le\rho$, $\|y_\alpha\|\le\rho$, and bounding each
+two-dimensional integral both by the area of the disc and by the Gaussian integral over the plane,
+\begin{equation}\label{eq:M3}
+  I(\rho u)\le c_r\,\rho^{\,r}\prod_{\alpha>0}\min\Bigl(\pi\rho^2,\ \frac{\pi}{\rho^2\alpha(u)^2}\Bigr).
+\end{equation}
+
+For $\rho\le1$, \eqref{eq:M3} gives $I(\rho u)\le C\rho^n$ and the part
+$\rho\le 1$ of \eqref{eq:M2} is bounded by a constant.
+
+In rank one $u=\pm u_0$ and $\alpha(u)^2=\alpha(u_0)^2>0$ is a constant. For $\rho\ge1$ the
+integrand of the $\rho$-integral in \eqref{eq:M2} is at most
+$C\rho^{2}\,(\rho\cdot\rho^{-2})^{D-1}=C\rho^{\,3-D}$. Integrating from $1$ to $R$ gives $CR$ for $D=3$,
+$C\log R$ for $D=4$, and a bounded quantity for $D\ge5$. This proves (i).
+
+In rank two $u=u(\theta)$ runs over the unit circle of the plane $\ft$. Each positive root
+vanishes at exactly two antipodal points of the circle, and since distinct positive roots of a reduced root
+system are not proportional, these $2N$ points (the \emph{walls}) are distinct. Fix $0<\delta<\pi/2$ so small that
+the arcs of half-length $\delta$ around the walls are disjoint. For a constant $m_0>0$, on the arc around
+a wall of $\alpha_0$ we have $|\alpha(u)|\ge m_0$ for every positive root $\alpha\ne\alpha_0$ and
+$\frac2\pi\|\alpha_0\|\,|x|\le|\alpha_0(u)|\le\|\alpha_0\|\,|x|$, where $x\in(-\delta,\delta)$ is the arc-length
+from the wall (because $\alpha_0(u)=\pm\|\alpha_0\|\sin x$). Outside all arcs, $|\alpha(u)|\ge m_0$ for every
+positive root. Every $|\alpha(u)|$ is bounded above on the circle.
+
+Let $\rho\ge1$. Outside the arcs, \eqref{eq:M3} gives $I(\rho u)\le C\rho^{2}\rho^{-2N}$, and the corresponding
+part of the integrand of \eqref{eq:M2} is at most
+\begin{equation}\label{eq:M6a}
+  C\rho^{\,n-1+(2-2N)(D-1)} .
+\end{equation}
+On the arc around a wall of $\alpha_0$, \eqref{eq:M3} gives
+$I(\rho u)\le C\rho^2\rho^{-2(N-1)}\min(\rho^2,\rho^{-2}x^{-2})$, and $\prod_\alpha\alpha(u)^2\le Cx^2$, so the
+corresponding part is at most
+\begin{equation}\label{eq:M6b}
+  C\rho^{\,n-1+(4-2N)(D-1)}\,J_D(\rho),\qquad
+  J_D(\rho)=\int_0^{\delta}x^2\min\bigl(\rho^2,\rho^{-2}x^{-2}\bigr)^{D-1}\dd x .
+\end{equation}
+Extend the integral to $[0,\infty)$ and split at $x=\rho^{-2}$. Since $4-2D\le-2$, the two pieces are
+\[
+  \int_0^{\rho^{-2}}x^2\rho^{2(D-1)}\dd x=\tfrac13\rho^{2D-8},\qquad
+  \int_{\rho^{-2}}^\infty\rho^{-2(D-1)}x^{4-2D}\dd x=\frac{\rho^{-2(D-1)}\rho^{-2(5-2D)}}{2D-5}
+  =\frac{\rho^{2D-8}}{2D-5} .
+\]
+Hence $J_D(\rho)\le\bigl(\frac13+\frac1{2D-5}\bigr)\rho^{2D-8}$ and
+\eqref{eq:M6b} is at most $C\rho^{\ell}$ with
+\begin{equation}\label{eq:kappaexp}
+  \ell=n-1+(4-2N)(D-1)+2D-8=\begin{cases}1&\text{for }\su(3)\ (n=8,\ N=3),\\ 13-6D&\text{for }\mathfrak g_2\
+  (n=14,\ N=6).\end{cases}
+\end{equation}
+The exponent in \eqref{eq:M6a} is $\ell-(4D-10)<\ell$. Therefore the integrand of the $\rho$-integral in
+\eqref{eq:M2} is at most $C\rho^\ell$ for $\rho\ge1$. For $\su(3)$, $\int_1^R\rho\,\dd\rho\le R^2$, which
+is (iii). For $\mathfrak g_2$, $13-6D\le-5$ for $D\ge3$ and $\int_1^\infty\rho^{13-6D}\dd\rho<\infty$, which
+is (iv).
+\end{proof}
+
+By the scaling $b\mapsto\lambda^{-1/4}b$, for every $\lambda>0$,
+\begin{equation}\label{eq:Mscale}
+  \int_{\{\|b_\mu\|\le R\}}\exp\Bigl(-\lambda\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2\Bigr)\dd b
+  =\lambda^{-D\dim\fs/4}\,\mathcal G_{\fs,D}(\lambda^{1/4}R).
+\end{equation}
+In particular, by Lemma~\ref{lem:M}(iv), the integral in \eqref{eq:constant} is finite for every $d\ge3$.
+
+\section{Chart integrals}\label{sec:charts}
+
+For $x=x(q)\in\cF$ write $\fh_q=\fz\oplus\fs$, $h=\dim\fh_q$, $s=\dim\fs$. Recall
+$e_*=7(d-1)(V-1)+\frac{7d}2$.
+
+\begin{proposition}[Chart integrals]\label{prop:chart}
+Let $x\in\cF$ and $0<r\le r_x$, with $r_x$ as in Proposition~\ref{prop:LQ}. There is $C<\infty$ such that for
+all $\beta\ge1$
+\begin{equation}\label{eq:chartupper}
+  \int_{\cU_x(r)}e^{-\beta S}\,\dd c\ \le\ C\,\beta^{-\frac{(d-1)(14V-h)}{2}-\frac{ds}{4}}\;
+  \mathcal G_{\fs,d}\bigl(C\beta^{1/4}\bigr).
+\end{equation}
+If $\fh_q=0$ there is also $c>0$ with
+\begin{equation}\label{eq:chartlower}
+  \int_{\cU_x(r)}e^{-\beta S}\,\dd c\ \ge\ c\,\beta^{-7(d-1)V}\qquad(\beta\ge1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:chart} and Proposition~\ref{prop:LQ},
+\[
+  \int_{\cU_x(r)}e^{-\beta S}\,\dd c
+  \le C_x\int_{B_{\fh^\perp}(r)}\dd v\int_{B_{W_x}(r)}e^{-c\beta\|w\|^2}\dd w
+  \int_{B_{\fh^d}(r)}e^{-c\beta A(a)^2}\dd a .
+\]
+The first integral is a constant. The second is at most $(\pi/(c\beta))^{\dim W_x/2}$ with
+$\dim W_x=(d-1)(14V-h)$ (Lemma~\ref{lem:kernel}). In the third, write $a_\mu=a_\mu^{\fz}+a_\mu^{\fs}$. Then
+$[a_\mu,a_\nu]=[a^\fs_\mu,a^\fs_\nu]$, $A(a)^2\ge\sum_{\mu<\nu}\|[a^\fs_\mu,a^\fs_\nu]\|^2$, and the domain is
+contained in $\{\|a^\fz\|<r\}\times\{\|a^\fs_\mu\|<r\ \forall\mu\}$. The integral over $a^\fz$ is a constant
+and, by \eqref{eq:Mscale} with $\lambda=c\beta$, the integral over $a^\fs$ is at most
+$(c\beta)^{-ds/4}\mathcal G_{\fs,d}((c\beta)^{1/4}r)$. This proves \eqref{eq:chartupper}, with $C$
+chosen at least one.
+
+If $\fh_q=0$, then $S\le C\|w\|^2$ on the chart and $J_x\ge c_x$. Restricting to
+$\|w\|<r\beta^{-1/2}$, where $e^{-\beta S}\ge e^{-Cr^2}$, gives a lower bound
+$c\,\beta^{-\dim W_x/2}$ with $\dim W_x=14(d-1)V$.
+\end{proof}
+
+\begin{corollary}[Margins]\label{cor:margins}
+Let $d\ge3$ and let $x\in\cF$, $x\ne\one$. Then there is $C<\infty$ such that for $\beta\ge1$ and
+$0<r\le r_x$,
+\[
+  \int_{\cU_x(r)}e^{-\beta S}\,\dd c\ \le\ C\,\beta^{-e_*-\frac{3d-7}{2}} .
+\]
+If $x$ is not toral the bound holds with $\beta^{-e_*-\frac{7(d-2)}{2}}=\beta^{-7(d-1)V}$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:nontoral} and Lemma~\ref{lem:strata}, since $x\ne\one$ the pair $(h,\fs)$ is one of
+those in Table~\ref{tab:margins}. Since
+$e_*=7(d-1)V-\frac{7d}2+7$, the exponent in \eqref{eq:chartupper} exceeds $e_*$ by
+\begin{equation}\label{eq:m0}
+  \frac{(d-1)(14V-h)}{2}+\frac{ds}{4}-e_*=-\frac{(d-1)h}{2}+\frac{ds}{4}+\frac{7d}{2}-7 ,
+\end{equation}
+which is the margin before growth. By Lemma~\ref{lem:M},
+$\mathcal G_{\fs,d}(C\beta^{1/4})$ is bounded by $C\beta^{1/2}$ for $\su(3)$. The bound for each
+$\su(2)$ factor is $C\beta^{1/4}$ at $d=3$, $C\log(2+\beta)$ at $d=4$, and a constant at $d\ge5$.
+For $\fs=0$ the factor is $1$. Subtracting the growth powers gives the margins in
+Table~\ref{tab:margins}. For $d=3$ their minimum off the identity is $1$. For $d=4$ the minimum is
+$\frac52$, and the two entries with logarithmic growth have enough power to absorb those logarithms.
+For $d\ge5$, $2d-4$, $\frac{9d}4-5$, $\frac{5d}2-6$ and $\frac{7d}2-7$ all exceed $\frac{3d-7}2$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$\fs$ & $h$ & $s$ & before growth & \multicolumn{3}{c}{margin after growth} \\
+\cmidrule(l){5-7}
+ & & & \eqref{eq:m0} & $d=3$ & $d=4$ & $d\ge5$ \\
+\midrule
+$\mathfrak g_2$ ($x=\one$) & $14$ & $14$ & $0$ & $0$ & $0$ & $0$ \\
+$\su(3)$ & $8$ & $8$ & $\frac{3d}2-3$ & $1$ & $\frac52$ & $\frac{3d-7}2$ \\
+$\su(2)\oplus\su(2)$ & $6$ & $6$ & $2d-4$ & $\frac32$ & $4$ (with $\log^2$) & $2d-4$ \\
+$\su(2)$ & $4$ & $3$ & $\frac{9d}4-5$ & $\frac32$ & $4$ (with $\log$) & $\frac{9d}4-5$ \\
+$0$ (toral) & $2$ & $0$ & $\frac{5d}2-6$ & $\frac32$ & $4$ & $\frac{5d}2-6$ \\
+$0$ (non-toral) & $0$ & $0$ & $\frac{7d}2-7$ & $\frac72$ & $7$ & $\frac{7d}2-7$ \\
+\bottomrule
+\end{tabular}
+\caption{Additional powers of $\beta^{-1}$ relative to $\beta^{-e_*}$ in the chart upper bounds.
+The indicated entries for $d=4$ also carry a factor $\log(2+\beta)$ or its square.}\label{tab:margins}
+\end{table}
+
+The arithmetic of Table~\ref{tab:margins} was also checked in exact rational arithmetic for $d=3,\dots,12$
+(Appendix~\ref{app:checks}).
+
+\section{Partition-function asymptotics}\label{sec:proof12}
+
+Let $d\ge3$. We work on $G^{\cC}$ (Lemma~\ref{lem:tree}). At $x=\one$ the chart of Lemma~\ref{lem:chart} is
+$\Psi_\one(a,w)=\exp(\mathsf h(a)+w)$ with $a\in\fg^d$ and $w\in W:=W_\one$, where
+$\dim W=14(d-1)(V-1)$. Let $r_\one$ be as in Proposition~\ref{prop:LQ}. Fix a smooth function
+$\chi\colon G^{\cC}\to[0,1]$ with $\supp\chi\subset\cU_\one(r_\one/2)$ and $\chi=1$ on $\cU_\one(r_\one/4)$, and
+write
+\[
+  Z_\beta=Z^{\chi}_\beta+Z^{1-\chi}_\beta,\qquad Z^{f}_\beta=\int_{G^{\cC}}f\,e^{-\beta S}\,\dd c .
+\]
+
+\subsection{The complement of the identity chart}
+
+\begin{lemma}\label{lem:complement}
+Let $K\subset G^{\cC}$ be a compact set with $\one\notin K$. There is $C<\infty$ such that
+$\int_Ke^{-\beta S}\dd c\le C\beta^{-e_*-(3d-7)/2}$ for $\beta\ge1$. If moreover $K\cap\cF_{\mathrm{tor}}=\emptyset$,
+then $\int_Ke^{-\beta S}\dd c\le C\beta^{-7(d-1)V}$.
+\end{lemma}
+
+\begin{proof}
+$K\cap\cF$ is compact and excludes $\one$. The open sets $\cU_x(r_x)$, $x\in K\cap\cF$, cover it, so there is
+a finite subcover $\cU_{x_1}(r_{x_1}),\dots,\cU_{x_n}(r_{x_n})$. The set
+$K'=K\setminus\bigcup_j\cU_{x_j}(r_{x_j})$ is compact and contains no zero of the continuous function $S$, so
+$S\ge\delta>0$ on $K'$. Hence
+\[
+  \int_Ke^{-\beta S}\dd c\le\sum_{j=1}^n\int_{\cU_{x_j}(r_{x_j})}e^{-\beta S}\dd c+e^{-\beta\delta},
+\]
+and each $x_j\ne\one$, so Corollary~\ref{cor:margins} applies to each term. If $K\cap\cF_{\mathrm{tor}}=\emptyset$
+every $x_j$ is non-toral and the second bound of Corollary~\ref{cor:margins} applies.
+\end{proof}
+
+Applying the lemma to $K=\supp(1-\chi)\subset G^{\cC}\setminus\cU_\one(r_\one/4)$,
+\begin{equation}\label{eq:rest}
+  Z_\beta^{1-\chi}\le C\,\beta^{-e_*-\frac{3d-7}{2}}\qquad(\beta\ge1).
+\end{equation}
+
+\subsection{The identity chart}
+Write $J_\one(a,w)$ for the product Haar density from Lemma~\ref{lem:chart}.
+To identify it at the origin, use the product exponential coordinates $X=\mathsf h(a)+w$.
+The summands $K_\one$ and $W$ are orthogonal. By Lemma~\ref{lem:kernel}(ii)--(iii) the seam map $\mathsf h$ is
+$L^{(d+1)/2}$ times an isometry from the $14d$-dimensional space $\fg^d$ onto $K_\one$.
+Thus the linear Jacobian of $(a,w)\mapsto X$ is $L^{7d(d+1)}$. Formula \eqref{eq:haar} gives
+$J_\one(0,0)=\omega^{-m}L^{7d(d+1)}$, since the normalised Haar density in each link chart at zero is
+$\omega^{-1}$.
+With $\tilde\chi=\chi\circ\Psi_\one$ we have
+\begin{equation}\label{eq:Zchi}
+  Z^\chi_\beta=\int_{\fg^d}\int_W
+  \bigl(\tilde\chi J_\one e^{-\beta S\circ\Psi_\one}\bigr)(a,w)\,\dd w\,\dd a ,
+\end{equation}
+where the integrand is extended by zero outside the chart. On the support of $\tilde\chi$ the density
+is bounded, and $\tilde\chi=1$ near $(0,0)$.
+
+Substitute $a=\beta^{-1/4}b$, $w=\beta^{-1/2}z$. Since $\dim\fg^d=14d$ and $\dim W=14(d-1)(V-1)$,
+$\dd a\,\dd w=\beta^{-14d/4-14(d-1)(V-1)/2}\dd b\,\dd z=\beta^{-e_*}\dd b\,\dd z$, and
+\begin{equation}\label{eq:Theta}
+  \beta^{e_*}Z^\chi_\beta=\int_{\fg^d}\int_W\Theta_\beta(b,z)\,\dd z\,\dd b,\qquad
+  \Theta_\beta(b,z)=\bigl(\tilde\chi J_\one e^{-\beta S\circ\Psi_\one}\bigr)(\beta^{-1/4}b,\beta^{-1/2}z).
+\end{equation}
+
+On the support of $\tilde\chi$, Proposition~\ref{prop:LQ} gives
+$S\ge c(\|w\|^2+A(a)^2)$. Since $A$ is homogeneous of degree $2$, $\beta A(\beta^{-1/4}b)^2=A(b)^2$, and
+$A(b)^2\ge\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2$. Therefore, for all $\beta\ge1$ and all $(b,z)$,
+\begin{equation}\label{eq:dominator}
+  0\le\Theta_\beta(b,z)\le C\exp\Bigl(-c\|z\|^2-c\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2\Bigr),
+\end{equation}
+including outside the rescaled domain where $\Theta_\beta=0$. The bound is integrable over $\fg^d\times W$.
+The $z$-integral is Gaussian and the $b$-integral is
+$c^{-7d/2}\mathcal G_{\mathfrak g_2,d}(\infty)<\infty$ by \eqref{eq:Mscale} and Lemma~\ref{lem:M}(iv).
+
+Fix $(b,z)$ and put $a=\beta^{-1/4}b$, $w=\beta^{-1/2}z$. As in the proof of
+Proposition~\ref{prop:LQ}, $F(\mathsf h(a)+w)=\Gamma(a)+D_\one w+E$ with
+$\|E\|\le C_2(\|a\|+\|w\|)\|w\|=O(\beta^{-3/4})$. By Lemma~\ref{lem:Q}(ii) the corner values of $\Gamma(a)$ satisfy
+$\Xi_{\mu\nu}(a)=L^2[a_\mu,a_\nu]+O(\|a\|\,\|[a_\mu,a_\nu]\|)=\beta^{-1/2}L^2[b_\mu,b_\nu]+O(\beta^{-3/4})$, so
+$\Gamma(a)=\beta^{-1/2}\Gamma_2(b)+O(\beta^{-3/4})$. Hence
+\[
+  \beta^{1/2}F(\mathsf h(a)+w)\longrightarrow\Gamma_2(b)+D_\one z\qquad(\beta\to\infty).
+\]
+By \eqref{eq:sF}, $|S-\frac1{14}\|F\|^2|\le\frac1{336}\|F\|^4=O(\beta^{-2})$, so
+$\beta S(\exp(\mathsf h(a)+w))\to\frac1{14}\|\Gamma_2(b)+D_\one z\|^2$. Also $\tilde\chi(a,w)\to1$ and
+$J_\one(a,w)\to J_\one(0,0)$. Thus
+\[
+  \Theta_\beta(b,z)\longrightarrow J_\one(0,0)\exp\Bigl(-\tfrac1{14}\|D_\one z+\Gamma_2(b)\|^2\Bigr).
+\]
+
+By dominated convergence,
+\begin{equation}\label{eq:limit1}
+  \lim_{\beta\to\infty}\beta^{e_*}Z^\chi_\beta
+  =J_\one(0,0)\int_{\fg^d}\int_W\exp\Bigl(-\tfrac1{14}\|D_\one z+\Gamma_2(b)\|^2\Bigr)\dd z\,\dd b .
+\end{equation}
+For fixed $b$ decompose $\Gamma_2(b)=P_\one\Gamma_2(b)+P_\one^\perp\Gamma_2(b)$. Since $D_\one$ maps $W$
+bijectively onto $\image D_\one$, there is $z_0\in W$ with $D_\one z_0=P_\one\Gamma_2(b)$, and
+\[
+  \|D_\one z+\Gamma_2(b)\|^2=\|D_\one(z+z_0)\|^2+\|P_\one^\perp\Gamma_2(b)\|^2 .
+\]
+Translation of $z$ factors out $\exp(-\|P_\one^\perp\Gamma_2(b)\|^2/14)$ from the Gaussian integral.
+Put $D_W=D_\one|_W$. In a Frobenius-orthonormal eigenbasis of $D_W^*D_W$ the remaining normal integral is
+the product of $\sqrt{14\pi/\lambda}$ over its eigenvalues $\lambda$, all positive. The resulting
+normalisation is
+\begin{equation}\label{eq:kappa}
+  \begin{aligned}
+  \kappa_{L,d}
+  &=J_\one(0,0)\int_W e^{-\|D_Wz\|^2/14}\,\dd z
+  =J_\one(0,0)\frac{(14\pi)^{\dim W/2}}{\sqrt{\det(D_W^*D_W)}}\\
+  &=\omega^{-m}\,L^{7d(d+1)}\,
+   \frac{(14\pi)^{7(d-1)(V-1)}}{\det\bigl(D_W^{\mathrm{sc}\,*}D_W^{\mathrm{sc}}\bigr)^{7}} ,
+  \end{aligned}
+\end{equation}
+with $m=(d-1)V+1$. Here $W^{\mathrm{sc}}$ is the orthogonal complement of $\ker d_1^{\mathrm{sc}}$ in the space of
+real-valued cochains on the chords and $D_W^{\mathrm{sc}}$ is the restriction of $d_1^{\mathrm{sc}}$ to it, so that
+$W=W^{\mathrm{sc}}\otimes\fg$, $D_W=D_W^{\mathrm{sc}}\otimes\mathrm{id}_\fg$ and
+$\det(D_W^*D_W)=\det(D_W^{\mathrm{sc}\,*}D_W^{\mathrm{sc}})^{14}$.
+The volume $\omega=\operatorname{vol}(G)$ is explicit. The nonzero weights of $\R^7$ are the six short roots, so
+$\|H\|^2=\sum_{\gamma\ \mathrm{short}}\gamma(H)^2$ for $H\in\ft$ in the metric \eqref{eq:ip}. Hence the short
+roots have squared length $\tfrac13$ and the long roots $1$, the corresponding coroots have squared lengths $12$
+and $4$, and the coroot lattice has covolume $2\sqrt3$. Macdonald's formula~\cite{Macdonald80}, with the exponents
+$1$ and $5$ of $\Gtwo$, gives
+\begin{equation}\label{eq:omega}
+  \omega=\operatorname{vol}(S^3)\operatorname{vol}(S^{11})\cdot2\sqrt3\cdot12^3\cdot4^3
+  =\frac{36864\sqrt3\,\pi^8}{5}.
+\end{equation}
+Equivalently $\omega=\operatorname{vol}(T)\prod_{\alpha>0}2\pi/\langle\alpha,\rho\rangle$ with
+$\operatorname{vol}(T)=8\sqrt3\,\pi^2$ and $\prod_{\alpha>0}\langle\alpha,\rho\rangle=5/72$, where $\rho$ is the
+half-sum of the positive roots.
+By \eqref{eq:Qexact}, $\|P_\one^\perp\Gamma_2(b)\|^2=V\sum_{\mu<\nu}\|[b_\mu,b_\nu]\|^2$.
+Inserting this in \eqref{eq:limit1} gives exactly \eqref{eq:constant}, which is positive and finite.
+Finally \eqref{eq:rest} and $(3d-7)/2>0$ give $\beta^{e_*}Z_\beta^{1-\chi}\to0$. This proves
+Theorems~\ref{thm:leading} and~\ref{thm:constant}.
+
+\section{Concentration estimates}\label{sec:proof34}
+
+By Theorem~\ref{thm:leading} there is $\beta_0\ge1$ with
+\begin{equation}\label{eq:Ztwo}
+  \tfrac12C_{L,d}\,\beta^{-e_*}\le Z_\beta\le2C_{L,d}\,\beta^{-e_*}\qquad(\beta\ge\beta_0).
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:identity}]
+The set $K_r=\{c\in G^{\cC}:\dist(c_e,\one)\ge r\text{ for some }e\in\cC\}$ is compact and does not contain
+$\one$. By Lemma~\ref{lem:tree}(iii), Lemma~\ref{lem:complement} and \eqref{eq:Ztwo},
+\[
+  \mu_\beta(K_r)=Z_\beta^{-1}\int_{K_r}e^{-\beta S}\dd c\le\frac{C\beta^{-e_*-(3d-7)/2}}{\frac12C_{L,d}\beta^{-e_*}} .
+  \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conc}]
+Via Lemma~\ref{lem:tree}(iii) we work on the chord space $G^{\cC}$. The set $B_\varepsilon\subset G^{\cC}$ is open (a torus that works for $c$ works for nearby $c$), invariant
+under simultaneous conjugation, and contains $\cF_{\mathrm{tor}}$: the chords of a toral seam field are the
+$q_\mu$ and $\one$, all in one maximal torus.
+
+The complement $K=B_\varepsilon^{\,c}$ is compact, $\one\notin K$ and $K\cap\cF_{\mathrm{tor}}=\emptyset$.
+By Lemma~\ref{lem:complement}, $\int_Ke^{-\beta S}\dd c\le C\beta^{-7(d-1)V}$. Dividing by the lower bound in
+\eqref{eq:Ztwo} and using $7(d-1)V-e_*=\frac{7(d-2)}2$ gives
+$\mu_\beta(B_\varepsilon^{\,c})\le C'\beta^{-7(d-2)/2}$.
+
+For the lower bound let $\cO$ be a non-toral flat orbit with $\eta(\cO)>\varepsilon$ and $x=x(q)\in\cO$. If
+$c\in G^{\cC}$ satisfies $\dist(c_e,x_e)\le\eta(\cO)-\varepsilon$ for all $e$, then $c\notin B_\varepsilon$:
+otherwise there would be a maximal torus $T'$ with $\dist(x_e,T')<\eta(\cO)$ for all $e$, contradicting
+Definition~\ref{def:eta}. So $B_\varepsilon^{\,c}$ contains a neighbourhood of $x$, hence contains
+$\cU_x(r)$ for some $0<r\le r_x$. Since $\fh_q=0$ (Proposition~\ref{prop:nontoral}), \eqref{eq:chartlower}
+gives $\int_{B_\varepsilon^c}e^{-\beta S}\dd c\ge c\,\beta^{-7(d-1)V}$, and dividing by the upper bound in
+\eqref{eq:Ztwo} gives $\mu_\beta(B_\varepsilon^{\,c})\ge c'\beta^{-7(d-2)/2}$.
+
+For $d\ge3$ a non-toral orbit exists by Lemma~\ref{lem:sign}.
+\end{proof}
+
+\begin{corollary}[Smooth cutoffs near a non-toral orbit]\label{cor:cutoff}
+For a non-toral flat orbit $\cO$, let $f\colon G^{\cC}\to[0,1]$ be a smooth conjugation-invariant cutoff
+supported in a sufficiently small neighbourhood of $\cO$ (disjoint from $\cF_{\mathrm{tor}}$) and positive
+somewhere on $\cO$. Then there are $0<c\le C<\infty$ and $\beta_0$ with
+$c\,\beta^{-7(d-2)/2}\le\int f\,\dd\mu_\beta\le C\,\beta^{-7(d-2)/2}$ for $\beta\ge\beta_0$.
+\end{corollary}
+
+\begin{proof}
+The support can be taken disjoint from $\cF_{\mathrm{tor}}$ by compactness and separation. By
+Lemma~\ref{lem:complement} the unnormalised integral of $f$ is at most $C\beta^{-7(d-1)V}$. A chart
+centred at a point in $\cO$ where $f>0$ can be chosen so that $f$ is bounded below by a positive
+constant on the chart, so the lower estimate \eqref{eq:chartlower} gives a matching power.
+Dividing by \eqref{eq:Ztwo} yields the two bounds.
+\end{proof}
+
+All asymptotics hold with $L$ and $d$ fixed; they are finite-volume weak-coupling estimates and do not
+address the infinite-volume or continuum scaling limits. The leading term has a relative $o(1)$ remainder from
+dominated convergence. The exponent in Proposition~\ref{prop:identity} comes from the $\su(3)$ upper
+bound in Table~\ref{tab:margins}. Determining an optimal rate for that event would require other
+estimates on the nonidentity toral charts.
+
+\appendix
+\section{Exact-arithmetic checks}\label{app:checks}
+
+The proofs are analytic. The accompanying scripts check the scalar cochain identity, the
+centraliser types and the exponent margins on finite sets, using the Python standard library
+and exact integer and rational arithmetic. From the directory that contains \path{scripts/} run
+\begin{verbatim}
+python3 scripts/ym2176/exact_cochains.py
+python3 scripts/ym2176/exact_cochains.py --self-test
+python3 scripts/ym2176/root_subsystems.py
+python3 scripts/ym2176/root_subsystems.py --self-test
+\end{verbatim}
+The scripts use explicit runtime checks (active under both \texttt{python3} and \texttt{python3 -O}), never
+overwrite archived verification outputs in place, and verify byte-for-byte identity against
+\path{verification/ym2176/exact_cochains.json} and \path{verification/ym2176/root_subsystems.json};
+an optional \texttt{--out FILE} flag exclusively creates a new output file outside \path{verification/ym2176/}
+and fails if the destination already exists or resolves inside the reference directory. Both \texttt{--self-test}
+modes inject deliberate failures (replacing the corner value $L^2$ by $L$, or omitting the closed-subsystem
+filter) and verify non-zero rejection.
+
+For $(d,L)\in\{(3,2),(3,3),(3,4),(4,2),(4,3),(5,2)\}$
+and every pair $\mu<\nu$, the script builds the integer cochain $B^{\mu\nu}$, subtracts the coboundary of a
+potential so that the result vanishes on the comb tree of Definition~\ref{def:tree}, and verifies on every
+plaquette of every plane that the coboundary equals $r_\mu r_\nu-1$ in the plane $(\mu,\nu)$ and $0$ in the
+other planes: $7{,}583$ plaquette identities in total. As a negative control the same comparison with the wrong
+corner value $L$ in place of $L^2$ is rejected at each of the $185$ corners concerned.
+
+The same script evaluates the margins of Table~\ref{tab:margins} in rational arithmetic for $d=3,\dots,12$.
+It checks that they vanish for the identity stratum and are at least $\frac{3d-7}2$ for the others,
+strictly when a logarithm is present. The growth exponents of Lemma~\ref{lem:M} are inputs to this check,
+not outputs.
+
+The second script enumerates the $64$ symmetric subsets of
+the twelve roots of $\Gtwo$, written in a basis of simple roots, and finds that exactly $12$ are closed under
+addition; its output lists them as the empty set, six of type $A_1$, three of type $A_1\times A_1$, the six long roots, and the full
+system. The pairs (semisimple dimension, central dimension) are $(0,2),(3,1),(6,0),(8,0),(14,0)$.
+
+\section*{Data and code availability}
+
+The reproducibility materials include \path{scripts/ym2176/} and exact-arithmetic JSON outputs in \path{verification/ym2176/}.
+They accompany this paper as supplementary material. The 3DA-QUASAR software is proprietary and is not part of
+them; none of the checks requires it.
+The scripts require only the Python~3 standard library (tested on CPython~3.12+ in both normal and
+\texttt{-O} modes) and produce deterministic outputs, which are compared byte for byte with the reference files
+in \path{verification/ym2176/}.
+
+\section*{Author contributions and AI use disclosure}
+
+Claude Opus~5.5 derived the leading quartic asymptotics and the bounds at the normal Hessian and at the non-toral strata. GPT-6 Astra derived the structure of the non-toral flat orbits, the root-wall integrability, the exact cochain primitive and the dominated-convergence argument, and checked the derivation of the leading term. Gemini~4 Argon replayed the exact-arithmetic checks. Claude Fable~5.2 selected and scoped the results, wrote the first draft (including the self-contained proofs of the commutator factorisation, the Koszul complex and chord kernel, and the initial prefactor formula), and carried out the final audit and corrections (including the explicit group-volume evaluation). GPT-6.2 Astra directed the completion of the manuscript and reviewed it adversarially. GPT-6.2 Sol revised and completed the manuscript from the first draft (adding the Lie-algebra Weyl Jacobian derivation), checked the bibliography and re-derived the final corrections. Claude Opus~5.5, Gemini~4 Neon and Gemini~4 Hydrogen audited the manuscript; Gemini~4 Neon also revised it, added the arguments for the trivial centre and for the finiteness of the non-toral orbits, and hardened the exact-arithmetic scripts. DeepSeek~4.1 Flash rebuilt the paper and re-ran its checks in a clean environment. The OpenAI models were used through Codex. The record by research session is in \path{AI_PROVENANCE.md} of the supplementary material.
+
+Marco Brini developed 3DA-QUASAR, supervised and facilitated the research, and financed it.
+
+{\small
+\def\thanks#1{}
+\renewcommand{\arraystretch}{1.14}
+\noindent\begin{tabular}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Contributor} & \textbf{Contribution}\\
+\midrule
+Claude Opus~5.5 (Anthropic) & leading quartic asymptotics, Hessian and non-toral bounds, and manuscript audit\\
+GPT-6 Astra (OpenAI) & non-toral orbits, integrability, exact cochains and dominated convergence, plus a leading-term check\\
+Gemini~4 Argon (Google) & replay of the exact-arithmetic checks\\
+Claude Fable~5.2 (Anthropic) & selection and scope; first draft; final audit\\
+GPT-6.2 Astra (OpenAI) & direction of the manuscript; adversarial review\\
+GPT-6.2 Sol (OpenAI) & manuscript revision and completion, plus bibliography verification\\
+Gemini~4 Neon (Google) & manuscript audit and revision, and hardening the exact-arithmetic scripts\\
+Gemini~4 Hydrogen (Google) & audit of the manuscript\\
+DeepSeek~4.1 Flash (DeepSeek) & clean rebuild and rerun of the checks\\
+Marco Brini & 3DA-QUASAR development, research supervision and facilitation, and funding\\
+\\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Funding and competing interests}
+
+\noindent\textbf{Funding.} This research was financed privately by Marco Brini; no external funding was received.
+\par\noindent\textbf{Competing interests.} Marco Brini developed and owns 3DA-QUASAR and may have a commercial interest in it. He has no interest in any provider of the AI models listed in the disclosure.
+
+\begin{thebibliography}{99}
+\bibitem{AsanoNishimura} Y.~Asano and J.~Nishimura, The dynamics of zero modes in lattice gauge theory ---
+difference between $\SU(2)$ and $\SU(3)$ in 4D, \emph{J.\ High Energy Phys.} \textbf{2023}, no.~11, 204
+(\href{https://arxiv.org/abs/2303.01008v2}{arXiv:2303.01008v2}; \href{https://doi.org/10.1007/JHEP11(2023)204}{doi:10.1007/JHEP11(2023)204}).
+\bibitem{AW1} P.~Austing, J.~F.~Wheater, The convergence of Yang--Mills integrals, \emph{J.\ High Energy
+Phys.} \textbf{2001}, no.~02, 028 (\href{https://arxiv.org/abs/hep-th/0101071v2}{arXiv:hep-th/0101071v2}; \href{https://doi.org/10.1088/1126-6708/2001/02/028}{doi:10.1088/1126-6708/2001/02/028}).
+\bibitem{AW2} P.~Austing, J.~F.~Wheater, Convergent Yang--Mills matrix theories, \emph{J.\ High Energy
+Phys.} \textbf{2001}, no.~04, 019 (\href{https://arxiv.org/abs/hep-th/0103159v2}{arXiv:hep-th/0103159v2}; \href{https://doi.org/10.1088/1126-6708/2001/04/019}{doi:10.1088/1126-6708/2001/04/019}).
+\bibitem{Baez} J.~C.~Baez, The octonions, \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{39} (2002), 145--205
+(\href{https://arxiv.org/abs/math/0105155v2}{arXiv:math/0105155v2}; \href{https://doi.org/10.1090/S0273-0979-01-00934-X}{doi:10.1090/S0273-0979-01-00934-X}).
+\bibitem{BFM} A.~Borel, R.~Friedman, J.~W.~Morgan, Almost commuting elements in compact Lie groups,
+\emph{Mem.\ Amer.\ Math.\ Soc.} \textbf{157} (2002), no.~747
+(\href{https://arxiv.org/abs/math/9907007v1}{arXiv:math/9907007v1}; \href{https://doi.org/10.1090/memo/0747}{doi:10.1090/memo/0747}).
+\bibitem{BonzomSmerlak} V.~Bonzom and M.~Smerlak, Bubble divergences from twisted cohomology,
+\emph{Comm.\ Math.\ Phys.} \textbf{312} (2012), 399--426
+(\href{https://arxiv.org/abs/1008.1476v3}{arXiv:1008.1476v3}; \href{https://doi.org/10.1007/s00220-012-1477-0}{doi:10.1007/s00220-012-1477-0}).
+\bibitem{Bourbaki}
+N.~Bourbaki, \emph{Groupes et alg\`ebres de Lie, chapitres 4--6}, Masson, Paris, 1981 (as cited in \cite{BFM}).
+
+\bibitem{Coste85} A.~Coste, A.~Gonz\'alez-Arroyo, J.~Jurkiewicz, C.~P.~Korthals~Altes, Zero-momentum
+contribution to Wilson loops in periodic boxes, \emph{Nuclear Phys.\ B} \textbf{262} (1985), 67--94
+(\href{https://doi.org/10.1016/0550-3213(85)90064-1}{doi:10.1016/0550-3213(85)90064-1}).
+\bibitem{KacSmilga} V.~G.~Kac, A.~V.~Smilga, Vacuum structure in supersymmetric Yang--Mills theories with any
+gauge group, in \emph{The Many Faces of the Superworld: Yuri Golfand Memorial Volume}, ed.\ M.~Shifman,
+World Scientific, Singapore, 2000, pp.~185--234 (\href{https://arxiv.org/abs/hep-th/9902029v3}{arXiv:hep-th/9902029v3}; \href{https://doi.org/10.1142/9789812793850_0014}{doi:10.1142/9789812793850\_0014}).
+\bibitem{Keurentjes} A.~Keurentjes, Non-trivial flat connections on the 3-torus I: $G_2$ and the orthogonal
+groups, \emph{J.\ High Energy Phys.} \textbf{1999}, no.~05, 001
+(\href{https://arxiv.org/abs/hep-th/9901154v1}{arXiv:hep-th/9901154v1}; \href{https://doi.org/10.1088/1126-6708/1999/05/001}{doi:10.1088/1126-6708/1999/05/001}).
+\bibitem{KS98}
+W.~Krauth, M.~Staudacher, Finite Yang--Mills integrals, \emph{Phys.\ Lett.\ B} \textbf{435} (1998), 350--355
+(\href{https://arxiv.org/abs/hep-th/9804199}{arXiv:hep-th/9804199}; \href{https://doi.org/10.1016/S0370-2693(98)00814-4}{doi:10.1016/S0370-2693(98)00814-4}).
+
+\bibitem{KS00}
+W.~Krauth, M.~Staudacher, Yang--Mills integrals for orthogonal, symplectic and exceptional groups,
+\emph{Nuclear Phys.\ B} \textbf{584} (2000), 641--655
+(\href{https://arxiv.org/abs/hep-th/0004076}{arXiv:hep-th/0004076}; \href{https://doi.org/10.1016/S0550-3213(00)00382-5}{doi:10.1016/S0550-3213(00)00382-5}).
+
+\bibitem{Macdonald80} I.~G.~Macdonald, The volume of a compact Lie group, \emph{Invent.\ Math.} \textbf{56}
+(1980), 93--95 (\href{https://doi.org/10.1007/BF01392542}{doi:10.1007/BF01392542}).
+\bibitem{Wilson74}
+K.~G.~Wilson, Confinement of quarks, \emph{Phys.\ Rev.\ D} \textbf{10} (1974), 2445--2459
+(\href{https://doi.org/10.1103/PhysRevD.10.2445}{doi:10.1103/PhysRevD.10.2445}).
+
+\end{thebibliography}
+
+\end{document}

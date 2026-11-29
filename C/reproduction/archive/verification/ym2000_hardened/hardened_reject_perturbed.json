@@ -1,0 +1,73 @@
+{
+  "checker": "replay_hardened.py",
+  "file": "perturbed(verification/ym1925/irr_D3_L3_D.npy; U[0,0,0,0,1]+=1e-5)",
+  "D": 3,
+  "L": 3,
+  "n": 243,
+  "slice_dim": 162,
+  "gauge_rank": 81,
+  "W_float": 5.354967354189631,
+  "H_radius_max": 4.440892098500626e-16,
+  "D0_radius_max": 1.1102230246251565e-16,
+  "grad_norm_ub": 5.0292703784566865e-05,
+  "grad_bound_ok": false,
+  "normQ2_ub": 1.0000000000034701,
+  "normQ_ub": 1.000000000001735,
+  "normQ_bound_ok": true,
+  "eig_absmin_float": 0.0018572789817570504,
+  "index_float": 3,
+  "delta": 0.0003,
+  "hessian_tests": {
+    "minus_delta": {
+      "shift": -0.0003,
+      "ok": true,
+      "neg": 3,
+      "min_margin_lb": 0.002157270685801675
+    },
+    "plus_delta": {
+      "shift": 0.0003,
+      "ok": true,
+      "neg": 3,
+      "min_margin_lb": 0.001557270685799691
+    }
+  },
+  "hessian_min_margin_lb": 0.001557270685799691,
+  "inertia_ok": true,
+  "matrix_inertia_neg": 3,
+  "certificate_ok": false,
+  "certified_critical_point_index": null,
+  "certified_index": null,
+  "beta_ub": 3333.333333333334,
+  "eta_ub": 0.1676423459488471,
+  "existence_radius_ub": 0.335284691898276,
+  "K_ub": 122.3486395378834,
+  "h_ub": 68369.37651926882,
+  "kantorovich_ok": false,
+  "fixed_radius_R": 1e-10,
+  "fixed_radius_contract_ub": 1.0666666670988856e-05,
+  "fixed_radius_ok": false,
+  "joint_gram_test": {
+    "lmin_float": 0.1886935509376192,
+    "shift": 0.0943467754688096,
+    "ok": true,
+    "neg": 0,
+    "min_margin_lb": 0.09434677534552598,
+    "certified_lmin_gt": 0.0943467754688096
+  },
+  "transversality_ok": true,
+  "gauge_gram_test": {
+    "lmin_float": 1.132161305625714,
+    "shift": 0.566080652812857,
+    "ok": true,
+    "neg": 0,
+    "min_margin_lb": 0.5660806526721297,
+    "certified_lmin_gt": 0.566080652812857
+  },
+  "irreducible_ok": true,
+  "maxangle_float": 0.44345660638629425,
+  "maxangle_ub_conditional": 1.7845953739793987,
+  "maxangle_ub_certified": null,
+  "radius_2pi_over_L2": 0.6981317007977318,
+  "seconds_iv": 2.0912535190582275,
+  "seconds": 2.384382963180542
+}

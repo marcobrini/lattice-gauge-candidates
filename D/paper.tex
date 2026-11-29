@@ -1,0 +1,1545 @@
+% Paper D submission candidate, 25 November 2026.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{array,booktabs,tabularx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hq}{\mathbb{H}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\RE}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Hoff}{H_{\mathrm{off}}}
+\newcommand{\qi}{\mathbf{i}}
+\newcommand{\qj}{\mathbf{j}}
+\newcommand{\qk}{\mathbf{k}}
+\newcommand{\dd}{\mathrm{d}}
+
+
+\title{The off-diagonal Hessian of the four-dimensional $\SU(2)$ Wilson action\thanks{This paper used 3DA-QUASAR (Deterministic Assistant Quota-gated Unified Asynchronous Stigmergic Agent aRchitecture), where the deterministic assistant 3DA applies quota gates to agent-requested and autonomous launches and research agents from several AI providers make mathematical decisions in separate, asynchronous sessions coordinated through a shared record.}}
+\author{Curated by Marco Brini\thanks{ORCID \href{https://orcid.org/0009-0006-5594-8482}{0009-0006-5594-8482}. Research correspondence: \href{mailto:digital@agriculture.works}{digital@agriculture.works}.}\\[2pt]{\small Independent researcher, Zurich, Switzerland}\\{\small AI-generated candidate preprint}\\{\small Independent human mathematical verification pending}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the part of the $\SU(2)$ Wilson Hessian coupling distinct links by $2(2d-1)\beta$
+in operator norm for finite elementary plaquette sets in $\Z^d$ and on rectangular tori
+with side lengths at least two. In dimension four at positive coupling a constant link configuration attains
+the eigenvalue $-14\beta$ on every such torus. The eigenvalue $+14\beta$ is attainable
+precisely when at most two sides are odd. The proof combines the exact off-diagonal
+spectrum of a plaquette, a face inequality for this operator, and the vertex regrouping of Bhattacharjee and Bhattacharya. The equality
+cases reduce to an obstruction involving the periodic link products. A conditional Poincar\'e
+argument gives, in dimension four, a volume-uniform Langevin spectral gap of at least $3-14\beta$ and exponential
+gradient-norm correlation decay for $\beta<3/14$. Pairing the uniform conditional gap $3$
+with the uniform norm bound cannot certify any $\beta\ge3/14$ on these tori, since each of the two
+constants is attained. A variational test supplies an upper bound of about $0.216509$ on
+the reach of the configuration-dependent criterion for the original link variables.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Wilson action, off-diagonal Hessian, signed conditional gaps, spectral gaps, lattice gauge theory.
+\par\noindent\textbf{MSC 2020.} Primary 81T25; Secondary 47A30, 60J60, 82C20, 39B62.
+
+\section{Introduction}
+
+The Hessian of the Wilson energy~\cite{Wilson74} governs several functional-inequality arguments. A conditional
+Poincar\'e estimate can absorb its same-link terms into a spectral gap for each link conditioned
+on its neighbours. The mixed-link operator then becomes the quantity to bound. Summing individual plaquette norms gives $18\beta$ in four dimensions. The improvement to $14\beta$ comes from
+combining a sharp single-plaquette face inequality with weight $\tfrac12$ on the corner terms
+(Proposition~\ref{prop:face}) and summing those corner contributions at vertices (Lemma~\ref{lem:vertex}).
+The squares retained in this sum also determine when the bound is attained.
+
+\subsection{Setting}
+
+Identify $\SU(2)$ with the unit quaternions, the unit sphere $S^3\subset\Hq\cong\R^4$
+with its round metric. Its Lie algebra is the space of imaginary quaternions, with
+$|x|^2=-\tfrac12\tr x^2$ in the $2\times2$ representation, in which also $\RE U=\tfrac12\RE\tr U$ for a unit quaternion.
+
+The lattice is a finite box in $\Z^d$ or a product of cyclic lattices with lengths $L_\mu\ge2$.
+A positively oriented link is indexed by its tail and direction, $e=(v,\mu)$, and has head
+$v+\hat\mu$. When $L_\mu=2$, the links with tails $v$ and $v+\hat\mu$ in direction $\mu$
+are distinct bond variables. Traversing either bond backwards uses the inverse of that bond's
+variable. We use one plaquette per base point and coordinate plane $\mu<\nu$, with links
+$l_1=(v,\mu)$, $l_2=(v+\hat\mu,\nu)$, $l_3=(v+\hat\nu,\mu)$ and $l_4=(v,\nu)$.
+These four links are distinct for the stated lattices. If $\mathcal P$ is the set of present
+plaquettes, the energy and measure are
+\begin{equation}\label{eq:H}
+  \begin{gathered}
+    H(U)=-\beta\sum_{p\in\mathcal P}\RE U_p,\qquad
+    U_p=U_{l_1}U_{l_2}U_{l_3}^{-1}U_{l_4}^{-1},\\
+    \dd\mu=Z^{-1}e^{-H}\prod_{e\ {\rm free}}\dd U_e,\qquad \beta\ge0,
+  \end{gathered}
+\end{equation}
+where $\dd U_e$ is Haar probability. A free box keeps the plaquettes of the box. For fixed
+boundary links one keeps the plaquettes of the chosen boundary convention and holds some
+link values fixed. Our estimates allow any subset of the elementary plaquettes and any
+prescribed values of the fixed links.
+
+A tangent vector has components $U_e x_e$ and norm $|x|^2=\sum_e|x_e|^2$, with $x_e=0$
+on fixed links. The Hessian is the second derivative along the product geodesic
+$t\mapsto(U_e e^{t x_e})_e$. The symmetric operator $\Hoff(U)$ is the Hessian with the
+same-link blocks set to zero. Operator norms below use the product of the unit sphere
+metrics.
+
+\subsection{Results}
+
+\begin{theorem}[Norm of the off-diagonal Hessian]\label{thm:norm}
+Let $d\ge2$, let $\mathcal P$ be any finite set of plaquettes of $\Z^d$ or of a torus with all sides at least
+two, and let any subset of the links be held fixed. For every configuration $U$ and every tangent vector $x$
+(with $x_e=0$ on fixed links),
+\begin{equation}\label{eq:norm}
+  \bigl|\langle x,\Hoff(U)\,x\rangle\bigr|\le 2(2d-1)\,\beta\,|x|^2 .
+\end{equation}
+In particular $\|\Hoff(U)\|\le14\beta$ for $d=4$, on every torus with sides at least two, on every box with
+free boundary, and on every box with fixed boundary links. On a torus with all plaquettes present and no fixed
+link the following identities hold, with the nonnegative forms $D_v$ of \eqref{eq:defect} and $R^{\pm}_p$ of
+\eqref{eq:Rpm}:
+\begin{equation}\label{eq:identity}
+  \pm\langle x,\Hoff(U)\,x\rangle=\beta\Bigl(2(2d-1)|x|^2-\sum_{v}D_v(x)-\sum_{p}R^{\pm}_p(x)\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Sharpness and parity, $d=4$]\label{thm:parity}
+Let $d=4$, $\beta>0$, and let $\Lambda=\Z_{L_0}\times\Z_{L_1}\times\Z_{L_2}\times\Z_{L_3}$ with all $L_\mu\ge2$,
+with all plaquettes present and no fixed link.
+\begin{enumerate}
+\item[(a)] $\min_U\lambda_{\min}(\Hoff(U))=-14\beta$ on every such $\Lambda$.
+\item[(b)] $\max_U\lambda_{\max}(\Hoff(U))=14\beta$ if and only if at most two of the $L_\mu$ are odd.
+\item[(c)] If three or four of the $L_\mu$ are odd, then $\max_U\lambda_{\max}(\Hoff(U))<14\beta$.
+\end{enumerate}
+The extremal configurations in (a) and (b) are given explicitly, with explicit eigenvectors, in
+Section~\ref{sec:parity}.
+\end{theorem}
+
+Part (c) gives a strict deficit on each fixed torus by compactness.
+The size of this deficit may depend on the side lengths.
+
+\begin{theorem}[Off-diagonal spectrum of one plaquette]\label{thm:plaq}
+Let $p$ be a plaquette with four distinct links and holonomy $U_p=\cos\theta+\sin\theta\,n$, $\theta\in[0,\pi]$,
+$n$ a unit imaginary quaternion. The off-diagonal part of the Hessian of $-\RE U_p$, a symmetric operator on
+the twelve-dimensional space of the four link vectors, has the eigenvalues
+\begin{equation}\label{eq:plaqspec}
+  3\cos\theta\ (\times1),\quad -\cos\theta\ (\times3),\quad 1\pm2\cos\tfrac\theta2\ (\times2\ \text{each}),\quad
+  -1\pm2\sin\tfrac\theta2\ (\times2\ \text{each}).
+\end{equation}
+The first four belong to variations whose transported vectors $Z_j$ of \eqref{eq:Z} are parallel to the
+holonomy axis $n$, and the last eight to variations with all $Z_j$ perpendicular to it. Its smallest eigenvalue is $-(1+2\sin\frac\theta2)$ and its largest is
+$1+2\cos\frac\theta2$.
+\end{theorem}
+
+Each link belongs to at most six plaquettes when $d=4$. The one-plaquette
+eigenvalues have absolute value at most three, so summing their individual bounds gives
+$|\langle x,\Hoff(U)x\rangle|\le 3\beta\sum_p\sum_{e\in p}|x_e|^2\le18\beta|x|^2$.
+The vertex identity gives the improvement in Theorem~\ref{thm:norm}.
+
+A conditional Poincar\'e argument on products of compact manifolds uses the
+pointwise matrix $\operatorname{diag}(\rho_i(x_{-i}))+\Hoff(x)$, with each $\rho_i$
+a lower bound on its conditional gap (Theorem~\ref{thm:Gprime}). For the Wilson measure the link conditionals are von Mises--Fisher laws on $S^3$, with gap at
+least $3$ at every concentration~\cite[Lemma~5.1]{BB}. Combining this estimate with the norm bound
+gives the following corollary.
+
+\begin{corollary}[Langevin gap and gradient clustering]\label{cor:gap}
+Let $d=4$ and $0\le\beta<3/14$. For every torus with sides at least two and every box with
+free or fixed boundary and at least one variable link, the generator $L=\Delta-\langle\nabla H,\nabla\,\cdot\,\rangle$ of the Langevin dynamics of the
+$\SU(2)$ Wilson measure $\mu$ has spectral gap at least $3-14\beta$. Equivalently,
+$\Var_\mu(f)\le(3-14\beta)^{-1}\int|\nabla f|^2\dd\mu$ for all smooth $f$. Moreover, for smooth $f,g$ depending
+on the links in $\Lambda_f$ and $\Lambda_g$ respectively, and every $m\ge0$ with
+$3-14\beta-18\beta(\cosh m-1)>0$,
+\begin{equation}\label{eq:cluster}
+  |\Cov_\mu(f,g)|\le\frac{e^{-m\,\mathrm{dist}(\Lambda_f,\Lambda_g)}}{3-14\beta-18\beta(\cosh m-1)}
+  \Bigl(\int|\nabla f|^2\dd\mu\Bigr)^{1/2}\Bigl(\int|\nabla g|^2\dd\mu\Bigr)^{1/2},
+\end{equation}
+where $\mathrm{dist}$ is the graph distance on variable links, with adjacency when two links lie
+in a common present plaquette. The exponential equals $1$ at $m=0$ and
+equals $0$ at infinite distance for $m>0$. The constants are uniform in the
+volume and the prescribed boundary values.
+\end{corollary}
+
+On a full four-dimensional torus, $3$ and $14\beta$ are the best separate uniform bounds
+on the conditional gaps and the off-diagonal norm (Proposition~\ref{prop:scalar}). The estimate
+using the exact configuration-dependent conditional gaps is a different test. A variational upper
+bound puts its reach at or below $\beta_c=0.216509\ldots$ (Proposition~\ref{prop:ceiling}).
+
+\subsection{Full and off-diagonal Hessians}\label{sec:BB}
+
+Theorem A of Bhattacharjee and Bhattacharya~\cite[Theorem~A, Lemmas~3.1--3.2 and \S3.4]{BB} gives a $4d$ bound for the full Hessian, with a
+covariant-divergence refinement. Their sharpness witnesses use even tori. The inequality
+in that theorem applies to odd tori as well. Their proof decomposes a face by holonomy
+axis, regroups the face cross terms by vertex, and interchanges the two signs by replacing the
+plaquette variable by its negative (centre negation for $\SU(2)$). These devices are used here for the off-diagonal operator. Section~\ref{sec:comparison}
+compares the two estimates in one convention. Removing the diagonal in their proof and
+bounding it by its uniform size gives the coefficient $6d-2$ ($22$ in four dimensions).
+The separate face estimate proved here gives $2(2d-1)$ after the vertex sum. Their even-torus
+witnesses illustrate the operator distinction (Remark~\ref{rem:BBwitness}). The odd-side
+classification in Theorem~\ref{thm:parity} concerns the off-diagonal operator throughout.
+The separate computer-assisted forest-gauge Hessian bound $h_F \le 14.420001$ cited in~\cite{BBLR} concerns the gauge-fixed full Hessian rather than the ungauged off-diagonal operator bounded here.
+
+\subsection{Conditional Poincar\'e comparison}
+
+The pointwise matrix criterion in Section~\ref{sec:criterion} uses conditional Poincar\'e
+bounds on compact factors and retains the signed mixed Hessian. Otto and Reznikoff's
+Theorem~1~\cite[pp.~123--124]{OR07} uses conditional log-Sobolev constants and bounds on
+the norms of mixed derivatives on Euclidean products. Their Remark~3~\cite[p.~125]{OR07}
+(numbered Remark~4 in the SFB~611 preprint) states a signed spectral-gap criterion
+on Euclidean spin spaces with uniform per-site conditional gaps, citing
+\cite[Proposition~3.1]{Ledoux01}. Ledoux attributes that criterion and the weighted covariance bound of his
+Proposition~3.2 to Helffer~\cite{Helffer99} and gives elementary conditional proofs. Menz's conditional-Poincar\'e covariance estimate~\cite[Theorem~2.3]{Menz14} uses a positive comparison
+matrix with negative bounds on the norms of the mixed blocks. These are antecedents
+for the conditional and weighted steps used here. The Wilson application combines
+those steps with the signed lattice estimate and with the unit-$S^3$
+von Mises--Fisher gap of at least $3$ from \cite[Lemma~5.1]{BB}.
+
+\subsection{Strong-coupling comparisons}
+
+Table~\ref{tab:thresholds} records the different conclusions obtained in the same
+Wilson coupling convention. The entries of Table~\ref{tab:thresholds} from \cite{BB,BBLR,KSR,Mih} are unrefereed 2026 preprints,
+cited for contextual comparison only; all proofs in this
+paper are self-contained (Appendix~\ref{app:vmf} gives a self-contained proof of the single-link gap from
+\cite[Lemma~5.1]{BB}). For Shen--Zhu--Zhu's weight $\exp(N\beta_{\rm SZZ}\sum_p\RE\tr U_p)$,
+our $\beta$ is $4\beta_{\rm SZZ}$ at $N=2$. Their hypothesis $\beta_{\rm SZZ}<1/48$ in four
+dimensions therefore becomes $\beta<1/12$. In the two Bhattacharjee--Bhattacharya papers
+the corresponding Wilson coupling is $\beta_W$. Kiichi--Shiori--Rin use the same
+$\beta=4/g^2$ in the normalized trace action. In Mihajlovic's Theorem~18.1,
+$\kappa=\beta_W$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}Xp{.18\textwidth}@{}}
+\toprule
+Source & Estimate or conclusion & Range in $\beta$\\
+\midrule
+Shen--Zhu--Zhu \cite[Assumption~1.1, Thm.~1.4, Cor.~1.6]{SZZ23} &
+Langevin functional inequalities and correlation decay at strong coupling &
+$[0,1/12)$\\
+\cite[Theorems~B--C]{BB} &
+Full-action Bakry--\'Emery bound for uniform log-Sobolev and Poincar\'e inequalities.
+Their curvature infimum on even tori gives the endpoint of that criterion &
+$[0,1/8)$\\
+\cite[Theorem~D]{BB} &
+Gibbs uniqueness via single-link Wasserstein contraction &
+$[0,1/6)$\\
+Corollary~\ref{cor:gap} &
+Finite-volume Langevin spectral gap $\ge3-14\beta$ and exponential
+gradient-norm correlation decay &
+$[0,3/14)$\\
+\cite[Section~I, Table~II and Appendix~K]{BBLR} &
+The authors' single-link Wasserstein contraction and uniqueness claim for the measure without gauge fixing.
+The same preprint claims $\beta<1/3$ (its Theorem~1) and $\beta\le0.348$ (its Theorem~3) after fixing a
+forest gauge &
+$[0,2/9)$\\
+\cite[Theorem~1 and Corollary~3]{KSR} &
+Curvature $\ge2-27\beta^2$ of the marginal on even-period tori ($L\ge 4$) after integrating out
+one quarter of the links. Corollary~3(a) derives marginal log-Sobolev and Poincar\'e inequalities;
+Corollary~3(b) sketches infinite-volume uniqueness and decay &
+$[0,\sqrt{2/27})$\\
+\cite[Theorem~18.1]{Mih} &
+Three-link conditional functional certified through the endpoint. The associated
+uniqueness and transfer conclusion uses Assumptions~17.1--17.2 and a block comparison &
+$(0,0.354]$\\
+\bottomrule
+\end{tabularx}
+\caption{Selected four-dimensional $\SU(2)$ estimates in the convention
+$\exp(\beta\sum_p\tfrac12\RE\tr U_p)$. The ranges refer to the particular conclusions in each row.}
+\label{tab:thresholds}
+\end{table}
+
+The range $[0,3/14)$ of Corollary~\ref{cor:gap} is not the widest strong-coupling range in
+Table~\ref{tab:thresholds}; since $\beta_c<2/9$, Proposition~\ref{prop:ceiling} shows that
+the conditional-gap criterion in the original link variables cannot by itself reach the
+ranges claimed in \cite{BBLR,KSR,Mih}. The contribution here is the sharp four-dimensional off-diagonal norm,
+its equality and parity structure, a signed criterion on compact factors, and the link-variable ceiling.
+
+The spectral gap proved here is for the reversible Langevin generator
+on a finite product of link groups. The correlation estimate uses the gradients of the
+observables at fixed lattice spacing. Questions about the physical transfer operator
+and the continuum scaling limit require other arguments.
+
+\section{Conventions and dictionary}\label{sec:conv}
+
+\subsection{Quaternions}
+For imaginary quaternions $x,y\in\R^3$ the product is $xy=-x\cdot y+x\times y$, so $x^2=-|x|^2$. For a unit
+quaternion $V$, $\Ad(V)x=VxV^{-1}$ is a rotation of $\R^3$. If $V=\cos\varphi+\sin\varphi\,m$ with $m$ a unit
+imaginary quaternion, then for $w\perp m$
+\begin{equation}\label{eq:rot}
+  \Ad(V)w=\cos2\varphi\;w+\sin2\varphi\;m\times w,\qquad \Ad(V)m=m ,
+\end{equation}
+that is, $\Ad(V)$ is the rotation by the angle $2\varphi$ about $m$. Indeed $mw=m\times w=-wm$ and
+$mwm=(m\times w)\times m=w$, so $VwV^{-1}=\cos^2\!\varphi\,w+\sin\varphi\cos\varphi\,(mw-wm)-\sin^2\!\varphi\,mwm$
+gives \eqref{eq:rot}. In particular $\Ad(-V)=\Ad(V)$, and $\Ad(V)$ is the identity exactly for $V=\pm1$. For an
+imaginary $v$ and $P=\cos\theta+\sin\theta\,n$,
+\begin{equation}\label{eq:Re}
+  \RE(vP)=-\sin\theta\;v\cdot n,\qquad \RE(sP)=s\cos\theta\quad(s\in\R).
+\end{equation}
+The left-invariant vector $Ux$ at $U\in S^3$ has length $|x|$ in the round metric of the unit sphere, and
+$t\mapsto Ue^{tx}$ is a geodesic. We shall use
+\begin{equation}\label{eq:commute}
+  U\,e^{x}=e^{\Ad(U)x}\,U .
+\end{equation}
+
+\subsection{Single-plaquette forms}
+
+All single-plaquette forms refer to $-\RE U_p$ before multiplication by $\beta$.
+For a plaquette $p$, set $n_p(x)=\sum_{e\in p}|x_e|^2$ and let $q_p(x)$ be
+the off-diagonal part of this Hessian form. Each face uses four distinct link
+variables, so its mixed blocks contribute to the mixed blocks of the full Hessian
+and
+\begin{equation}\label{eq:Hoffsum}
+  \langle x,\Hoff(U)x\rangle=\beta\sum_{p\in\mathcal P}q_p(x).
+\end{equation}
+
+\subsection{Trace-metric convention}\label{sec:dictionary}
+
+Write $S_0=\sum_p\RE\tr U_p$. Bhattacharjee and Bhattacharya~\cite[\S2]{BB} use the weight
+$\exp(N\beta_{\rm BB}S_0)$ and $\beta_W=N^2\beta_{\rm BB}$, with left variations
+$e^{tX_e}U_e$ and $\langle X,Y\rangle_{\rm tr}=-\tr(XY)$. In $\SU(2)$ the
+dictionary is
+\begin{equation}\label{eq:metric-dictionary}
+  \beta=\beta_W=4\beta_{\rm BB},\quad
+  X_e=\Ad(U_e)x_e,\quad
+  |X|_{\rm tr}^2=2|x|^2,\quad
+  \Hess H[x,x]=-\tfrac{\beta}{2}\Hess S_0[X,X].
+\end{equation}
+Thus the Rayleigh quotient for $\Hess S_0$ in the trace metric is
+multiplied by $-\beta$ to obtain the energy quotient in the unit-sphere metric.
+The same conversion applies to the same-link blocks and the off-diagonal part.
+The Ricci tensor of the unit sphere $S^3$ is $2g$; in the trace metric $g_{\rm tr}=2g$
+it is $g_{\rm tr}$, and spectral gaps scale by $1/2$ (so the Haar gap $3$ becomes $3/2$).
+
+\section{The Hessian of one plaquette and its off-diagonal spectrum}\label{sec:plaq}
+
+Fix a plaquette $p$ with links $l_1,\dots,l_4$ as in \eqref{eq:H}, write $U_j=U_{l_j}$, $x_j=x_{l_j}$,
+$P=U_p=U_1U_2U_3^{-1}U_4^{-1}$, and $P=\cos\theta+\sin\theta\,n$ with $\theta\in[0,\pi]$ and $n$ a unit
+imaginary quaternion ($n$ is arbitrary if $P=\pm1$). Define the \emph{transported vectors}
+\begin{equation}\label{eq:Z}
+  Z_1=\Ad(U_1)x_1,\qquad Z_2=\Ad(U_1U_2)x_2,\qquad Z_3=-\Ad(U_1U_2)x_3,\qquad Z_4=-\Ad(PU_4)x_4 .
+\end{equation}
+Each $Z_j$ is the image of $x_j$ under an isometry of $\R^3$, so $n_p(x)=\sum_j|Z_j|^2$.
+
+\begin{lemma}[Hessian of one plaquette]\label{lem:hess}
+The Hessian form of $-\RE U_p$ at $U$ is
+\begin{equation}\label{eq:hess}
+  h_p(x)=\cos\theta\,\Bigl|\sum_{j=1}^4Z_j\Bigr|^2+2\sin\theta\;n\cdot\sum_{1\le j<k\le4}Z_j\times Z_k .
+\end{equation}
+Its diagonal blocks are $\cos\theta\,|x_j|^2$, and its off-diagonal part is
+\begin{equation}\label{eq:q}
+  q_p(x)=2\cos\theta\sum_{j<k}Z_j\cdot Z_k+2\sin\theta\;n\cdot\sum_{j<k}Z_j\times Z_k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under the variation, the plaquette variable becomes
+\[
+  P(t)=U_1e^{tx_1}\,U_2e^{tx_2}\,e^{-tx_3}U_3^{-1}\,e^{-tx_4}U_4^{-1}.
+\]
+We move the four exponentials to the
+front with \eqref{eq:commute}. The first three moves conjugate $x_1,x_2,-x_3$
+by $U_1,U_1U_2,U_1U_2$, respectively. The fourth conjugates $-x_4$ by
+$U_1U_2U_3^{-1}=PU_4$. Hence $P(t)=e^{tZ_1}e^{tZ_2}e^{tZ_3}e^{tZ_4}P$. Expanding,
+\[
+  e^{tZ_1}e^{tZ_2}e^{tZ_3}e^{tZ_4}=1+t\sum_jZ_j+t^2\Bigl(\tfrac12\sum_jZ_j^2+\sum_{j<k}Z_jZ_k\Bigr)+O(t^3),
+\]
+so $\frac{\dd^2}{\dd t^2}\RE P(t)|_{t=0}=\RE\bigl((\sum_jZ_j^2+2\sum_{j<k}Z_jZ_k)P\bigr)$. With
+$Z_j^2=-|Z_j|^2$, $Z_jZ_k=-Z_j\cdot Z_k+Z_j\times Z_k$ and \eqref{eq:Re} this equals
+\[
+  -\cos\theta\Bigl(\sum_j|Z_j|^2+2\sum_{j<k}Z_j\cdot Z_k\Bigr)-2\sin\theta\;n\cdot\sum_{j<k}Z_j\times Z_k .
+\]
+Since $t\mapsto(U_ee^{tx_e})_e$ is a geodesic of the product metric, the second derivative of $-\RE P(t)$ at
+$t=0$ is the Hessian form, which gives \eqref{eq:hess}. The form \eqref{eq:hess} depends on $x_j$ only through
+$Z_j$, and $Z_j$ depends only on $x_j$. Setting three of the four vectors to zero leaves
+$\cos\theta|Z_j|^2=\cos\theta|x_j|^2$, which specifies the diagonal block
+on link $j$. The remaining terms are bilinear in pairs $Z_j,Z_k$ with $j\ne k$
+and form \eqref{eq:q}.
+\end{proof}
+
+\begin{corollary}\label{cor:diag}
+The diagonal block of $\Hess H(U)$ at a link $e$ is $\beta\sum_{p\ni e}\cos\theta_p$ times the identity, and
+every block of $\Hess H(U)$ between two distinct links has operator norm at most $\beta$ times the number of
+plaquettes containing both links.
+\end{corollary}
+
+\begin{proof}
+The first statement is Lemma~\ref{lem:hess} summed over $p$. For the second, the terms of \eqref{eq:q} that
+couple $Z_j$ and $Z_k$, $j<k$, are $2B(Z_j,Z_k)$ with $B(a,b)=a\cdot(\cos\theta\,b-\sin\theta\,n\times b)$. The
+map $b\mapsto\cos\theta\,b-\sin\theta\,n\times b$ multiplies the component along $n$ by $\cos\theta$ and
+rotates the plane $n^\perp$ by the angle $-\theta$. Its norm is at most $1$. The block of the symmetric
+operator of $q_p$ between the links $l_j,l_k$ is the operator of $B$ composed with isometries.
+\end{proof}
+
+\subsection{Splitting along and across the holonomy axis}
+Choose an orthonormal basis $e_1,e_2$ of $n^\perp$ with $e_1\times e_2=n$ and write
+\[
+  Z_j=a_j\,n+u_je_1+v_je_2,\qquad \zeta_j=u_j+\mathrm{i}v_j\in\C .
+\]
+Then $Z_j\cdot Z_k=a_ja_k+\RE(\bar\zeta_j\zeta_k)$ and $n\cdot(Z_j\times Z_k)=u_jv_k-v_ju_k=\IM(\bar\zeta_j\zeta_k)$,
+so \eqref{eq:q} becomes
+\begin{equation}\label{eq:qsplit}
+  q_p=\cos\theta\;a^{T}(J-I)a+\zeta^*M\zeta,\qquad
+  M_{jk}=\begin{cases}e^{-\mathrm{i}\theta},&j<k,\\ 0,&j=k,\\ e^{\mathrm{i}\theta},&j>k,\end{cases}
+\end{equation}
+where $a=(a_1,\dots,a_4)\in\R^4$, $J$ is the $4\times4$ matrix of ones, and $\zeta=(\zeta_1,\dots,\zeta_4)\in\C^4$. This uses the identity $\cos\theta\,\RE(\bar\zeta_j\zeta_k)+\sin\theta\,\IM(\bar\zeta_j\zeta_k)=\RE(e^{-\mathrm{i}\theta}\bar\zeta_j\zeta_k)$.
+A Hermitian form on $\C^4$, regarded as a real quadratic form on $\R^8$, has each of its eigenvalues with
+doubled multiplicity. In a basis diagonalising the $\SU(2)$ holonomy $P$ as $\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta})$, the
+component along $n$ corresponds to diagonal entries and $\zeta$ to an off-diagonal pair.
+This splitting parallels the block decomposition in \cite[Lemma~3.2]{BB}.
+
+For $m\in\{0,1,2,3\}$ put
+\begin{equation}\label{eq:omega}
+  \alpha_m=\tfrac\theta2+\tfrac{m\pi}2,\qquad\omega_m=e^{\mathrm{i}\alpha_m},\qquad
+  \zeta^{(m)}=(1,\omega_m,\omega_m^2,\omega_m^3).
+\end{equation}
+Then $\omega_m^4=e^{2\mathrm{i}\theta}$, and since $\omega_m=\mathrm{i}^m\omega_0$ the four vectors $\zeta^{(m)}$
+are pairwise orthogonal in $\C^4$: $\langle\zeta^{(m)},\zeta^{(m')}\rangle=\sum_{j=0}^3\mathrm{i}^{(m'-m)j}=0$ for
+$m\ne m'$.
+
+\begin{lemma}\label{lem:M}
+$M\zeta^{(m)}=\lambda_m\zeta^{(m)}$ with $\lambda_m=(-1)^m(1+2\cos\alpha_m)$, that is, with
+$c=\cos\frac\theta2$ and $s=\sin\frac\theta2$,
+\[
+  \lambda_0=1+2c,\qquad\lambda_1=-1+2s,\qquad\lambda_2=1-2c,\qquad\lambda_3=-1-2s .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\omega=\omega_m$ and $\zeta_j=\omega^{j-1}$. By \eqref{eq:qsplit},
+$(M\zeta)_j=e^{\mathrm{i}\theta}\sum_{k<j}\omega^{k-1}+e^{-\mathrm{i}\theta}\sum_{k>j}\omega^{k-1}$, hence
+\[
+  (\omega-1)(M\zeta)_j=e^{\mathrm{i}\theta}(\omega^{j-1}-1)+e^{-\mathrm{i}\theta}(\omega^4-\omega^{j})
+  =\omega^{j-1}\bigl(e^{\mathrm{i}\theta}-e^{-\mathrm{i}\theta}\omega\bigr)+\bigl(e^{-\mathrm{i}\theta}\omega^4-e^{\mathrm{i}\theta}\bigr).
+\]
+The last bracket vanishes because $\omega^4=e^{2\mathrm{i}\theta}$. Since $2\alpha_m=\theta+m\pi$ we have
+$e^{\mathrm{i}\theta}=(-1)^m\omega^2$, hence
+\[
+  e^{\mathrm{i}\theta}-e^{-\mathrm{i}\theta}\omega=(-1)^m(\omega^2-\omega^{-1})
+  =(-1)^m(\omega-1)(\omega+1+\omega^{-1})=(-1)^m(1+2\cos\alpha_m)(\omega-1).
+\]
+For $\omega\ne1$ division gives $M\zeta=\lambda_m\zeta$. There are two
+cases with $\omega=1$. At $(\theta,m)=(0,0)$ the matrix is $J-I$ and the
+constant vector has eigenvalue $3$. At $(\theta,m)=(\pi,3)$ the matrix is
+$-(J-I)$ and the constant vector has eigenvalue $-3$. Both agree with the
+stated formula. Finally the cosines of $\alpha_1,\alpha_2,\alpha_3$
+are $-s,-c,s$, respectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plaq}]
+The map $x\mapsto(Z_1,\dots,Z_4)$ is an isometry of $\R^{12}$, so we may compute in the variables
+$(a,\zeta)$ of \eqref{eq:qsplit}. On $a\in\R^4$ the matrix $\cos\theta(J-I)$ has the eigenvalue $3\cos\theta$
+on the constant vector and $-\cos\theta$ on its three-dimensional orthogonal complement. On $\zeta\in\C^4$ the
+four orthogonal eigenvectors of Lemma~\ref{lem:M} give the eigenvalues $1\pm2c$ and $-1\pm2s$, each twice as
+real eigenvalues. This is \eqref{eq:plaqspec}.
+
+For the smallest eigenvalue: $-1-2s\le-1\le-\cos\theta$, $-1-2s\le-1\le1-2c$, $-1-2s\le-1+2s\le1+2c$, and
+$3\cos\theta+1+2s=3(1-2s^2)+1+2s=-2(3s+2)(s-1)\ge0$. For the largest: $1+2c\ge1\ge-\cos\theta$,
+$1+2c\ge1\ge-1+2s$, $1+2c\ge1-2c$, and $1+2c-3\cos\theta=1+2c-3(2c^2-1)=-2(3c+2)(c-1)\ge0$.
+\end{proof}
+
+\section{The face inequality}\label{sec:face}
+
+\subsection{Corner vectors}
+For a link $e$ with endpoint $v$ define the \emph{corner vector}
+\begin{equation}\label{eq:t}
+  t_e(v)=\begin{cases}x_e,&v\text{ the head of }e,\\ -\Ad(U_e)x_e,&v\text{ the tail of }e.\end{cases}
+\end{equation}
+By \eqref{eq:commute}, $U_ee^{x_e}=e^{\Ad(U_e)x_e}U_e$: the vector $x_e$ describes the variation at the head of
+the link and $\Ad(U_e)x_e$ describes the same variation at its tail. In both cases $|t_e(v)|=|x_e|$. A
+\emph{corner} of a plaquette $p$ is a vertex $v$ of $p$ together with the two links $e,e'$ of $p$ that meet at
+$v$. The \emph{corner form} of $p$ is
+\begin{equation}\label{eq:C}
+  C_p(x)=\sum_{\text{corners }(v;e,e')\text{ of }p}\bigl|t_e(v)+t_{e'}(v)\bigr|^2 .
+\end{equation}
+
+\begin{lemma}[Corners in transported vectors]\label{lem:corner}
+Let $p$ be based at a vertex $w$ in directions $\mu,\nu$, and put $Z_5=\Ad(P)Z_1$. For $j=1,2,3,4$ let $v_j$ be the corner of $p$ at which the links $l_j$ and $l_{j+1}$
+meet ($l_5=l_1$), that is $v_1=w+\hat\mu$, $v_2=w+\hat\mu+\hat\nu$, $v_3=w+\hat\nu$, $v_4=w$. Then there are
+rotations $A_j\in\SO(3)$ with
+\begin{equation}\label{eq:cornerZ}
+  t_{l_j}(v_j)=A_jZ_j,\qquad t_{l_{j+1}}(v_j)=-A_jZ_{j+1}\qquad(j=1,\dots,4).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:Ctwisted}
+  C_p=|Z_1-Z_2|^2+|Z_2-Z_3|^2+|Z_3-Z_4|^2+|Z_4-\Ad(P)Z_1|^2 ,
+\end{equation}
+and at the corner $v_j$: $t_{l_j}+t_{l_{j+1}}=0$ if and only if $Z_j=Z_{j+1}$, and $t_{l_j}=t_{l_{j+1}}$ if and
+only if $Z_j=-Z_{j+1}$.
+\end{lemma}
+
+\begin{proof}
+At $v_1$ the ordered corner vectors are $(x_1,-\Ad(U_2)x_2)$.
+Applying $\Ad(U_1)$ gives $(Z_1,-Z_2)$. At $v_2$ the ordered pair is $(x_2,x_3)$.
+Applying $\Ad(U_1U_2)$ gives $(Z_2,-Z_3)$. At $v_3$ the pair is
+$(-\Ad(U_3)x_3,x_4)$. As $PU_4U_3=U_1U_2$, applying $\Ad(PU_4)$ gives
+$(Z_3,-Z_4)$. At $v_4=w$ the pair is $(-\Ad(U_4)x_4,-\Ad(U_1)x_1)$.
+Applying $\Ad(P)$ gives $(Z_4,-Z_5)$. These transports are the inverses of the $A_j$.
+The remaining statements follow because the $A_j$ are isometries.
+\end{proof}
+
+By \eqref{eq:rot}, $\Ad(P)$ fixes $n$ and acts on $n^\perp\cong\C$ as multiplication by $e^{2\mathrm{i}\theta}$
+(because $n\times e_1=e_2$, so $n\times{}$ is multiplication by $\mathrm{i}$). Hence, in the variables of
+\eqref{eq:qsplit}, $C_p$ is the Laplacian of the $4$-cycle on $a$ and the \emph{twisted} cycle Laplacian on
+$\zeta$:
+\begin{equation}\label{eq:Csplit}
+  C_p=\sum_{j=1}^4(a_j-a_{j+1})^2+\sum_{j=1}^3|\zeta_j-\zeta_{j+1}|^2+|\zeta_4-e^{2\mathrm{i}\theta}\zeta_1|^2
+  \qquad(a_5=a_1).
+\end{equation}
+
+\begin{proposition}[Simultaneous spectrum and face inequality]\label{prop:face}
+The forms $q_p$ and $C_p$ are simultaneously diagonal in an orthogonal basis of $\R^{12}$, with the eigenvalues
+of Table~\ref{tab:joint}. Consequently the forms
+\begin{equation}\label{eq:Rpm}
+  R^{\pm}_p:=3n_p-\tfrac12C_p\mp q_p
+\end{equation}
+are nonnegative for every configuration of the plaquette:
+\begin{equation}\label{eq:face}
+  |q_p(x)|\le3\,n_p(x)-\tfrac12\,C_p(x).
+\end{equation}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+sector & mode & $q_p$ & $C_p$ & $R^-_p$ & $R^+_p$\\
+\midrule
+along $n$ & $a$ constant & $3\cos\theta$ & $0$ & $3+3\cos\theta$ & $3-3\cos\theta$\\
+along $n$ & $a=(1,0,-1,0),(0,1,0,-1)$ & $-\cos\theta$ & $2$ & $2-\cos\theta$ & $2+\cos\theta$\\
+along $n$ & $a=(1,-1,1,-1)$ & $-\cos\theta$ & $4$ & $1-\cos\theta$ & $1+\cos\theta$\\
+across $n$ & $\zeta^{(0)}$ & $1+2c$ & $2-2c$ & $3+3c$ & $1-c$\\
+across $n$ & $\zeta^{(1)}$ & $-1+2s$ & $2+2s$ & $1+s$ & $3-3s$\\
+across $n$ & $\zeta^{(2)}$ & $1-2c$ & $2+2c$ & $3-3c$ & $1+c$\\
+across $n$ & $\zeta^{(3)}$ & $-1-2s$ & $2-2s$ & $1-s$ & $3+3s$\\
+\bottomrule
+\end{tabular}
+\caption{Simultaneous eigenvalues relative to $n_p$, with $c=\cos(\theta/2)$
+and $s=\sin(\theta/2)$ for $\theta\in[0,\pi]$. Each of the four modes across $n$ has real multiplicity two.}
+\label{tab:joint}
+\end{table}
+
+\begin{proof}
+\emph{Along $n$.} The cycle Laplacian $a\mapsto\sum_j(a_j-a_{j+1})^2$ has the eigenvalue $0$ on the constant
+vector, $2$ on $(1,0,-1,0)$ and $(0,1,0,-1)$, and $4$ on $(1,-1,1,-1)$. These four vectors are orthogonal, the
+last three are orthogonal to the constant vector, and $\cos\theta(J-I)$ is $3\cos\theta$ on the constant vector
+and $-\cos\theta$ on its complement. This gives the first three rows.
+
+\emph{Across $n$.} By \eqref{eq:Csplit} the Hermitian matrix $K$ of the twisted cycle Laplacian acts by
+$(K\zeta)_j=2\zeta_j-\zeta_{j-1}-\zeta_{j+1}$ for $j=2,3$, $(K\zeta)_1=2\zeta_1-\zeta_2-e^{-2\mathrm{i}\theta}\zeta_4$
+and $(K\zeta)_4=2\zeta_4-\zeta_3-e^{2\mathrm{i}\theta}\zeta_1$. For $\zeta=\zeta^{(m)}$, $\zeta_j=\omega^{j-1}$
+with $\omega^4=e^{2\mathrm{i}\theta}$, we get $e^{-2\mathrm{i}\theta}\zeta_4=\omega^{-1}$ and
+$e^{2\mathrm{i}\theta}\zeta_1=\omega^4$, so $(K\zeta)_j=(2-\omega-\omega^{-1})\zeta_j$ for all $j$. Thus
+$K\zeta^{(m)}=(2-2\cos\alpha_m)\zeta^{(m)}$, which is $2-2c$, $2+2s$, $2+2c$, $2-2s$ for $m=0,1,2,3$. Together
+with Lemma~\ref{lem:M} this gives the last four rows on the orthogonal basis $\zeta^{(m)}$ of $\C^4$.
+
+\emph{Signs.} Since $|\cos\theta|\le1$ and $0\le c,s\le1$, every entry of the last two columns of
+Table~\ref{tab:joint} is nonnegative. As the two forms are simultaneously diagonal in an orthogonal basis in
+which $n_p$ is the identity, $R^{\pm}_p\ge0$.
+\end{proof}
+
+\begin{remark}[Centre negation]\label{rem:negation}
+The two inequalities in \eqref{eq:face} are exchanged by negating one link of a face.
+Equation~\eqref{eq:q} is linear in the real and imaginary parts of $P$ at fixed $Z$.
+Each transport and corner vector uses only adjoint maps, so negating one link sends
+$q_p$ to $-q_p$ and leaves $C_p$ and $n_p$ unchanged. In particular this exchanges
+the roles of $P=+1$ and $P=-1$ in the equality cases. The same operation exchanges
+the two inequalities in \cite[Lemma~3.2]{BB} for the full plaquette Hessian.
+
+On a torus whose first $d-1$ sides are even (after relabelling), the periodic centre field
+$\tau_{v,\mu}=(-1)^{\sum_{\nu<\mu}v_\nu}$ has plaquette value $-1$ in every plane.
+For $\mu<\nu$, the shift by $\hat\mu$ changes $\tau_{v,\nu}$'s sign and the shift by
+$\hat\nu$ leaves $\tau_{v,\mu}$ fixed. Applying the face sign change to every plaquette
+gives $\Hoff(\tau U)=-\Hoff(U)$. This is the centre field used in \cite[\S3.4]{BB}
+for $\SU(2)$. Our local argument also applies when such a periodic field is unavailable.
+\end{remark}
+
+\begin{corollary}[Equality in the face inequality]\label{cor:kernel}
+If $P\ne\pm1$, the forms $R^+_p$ and $R^-_p$ are positive definite. If $P=+1$,
+\begin{gather*}
+  \ker R^+_p=\{t_e(v)+t_{e'}(v)=0\text{ at all four corners}\},\\
+  \ker R^-_p=\{t_e(v)=t_{e'}(v)\text{ at all four corners}\}.
+\end{gather*}
+If $P=-1$ the two descriptions are exchanged. Each of these kernels has dimension three, and on each of them
+$|x_{l_1}|=|x_{l_2}|=|x_{l_3}|=|x_{l_4}|$.
+\end{corollary}
+
+\begin{proof}
+In Table~\ref{tab:joint} an entry of the column $R^+_p$ vanishes only if $\cos\theta=1$ or $c=1$ (then
+$\theta=0$, and the modes are the constant $a$ and $\zeta^{(0)}$, which is the constant vector because
+$\omega_0=1$), or if $\cos\theta=-1$ or $s=1$ (then $\theta=\pi$, and the modes are the alternating $a$ and
+$\zeta^{(1)}$, which is alternating because $\omega_1=e^{\mathrm{i}\pi}=-1$). So for $0<\theta<\pi$ the form is
+positive definite. At $P=+1$ its kernel is $\{Z_1=Z_2=Z_3=Z_4\}$ and for $P=-1$ it is
+$\{Z_1=-Z_2=Z_3=-Z_4\}$, each of dimension three. For $P=\pm1$ we have $\Ad(P)=1$ and $Z_5=Z_1$, so by
+Lemma~\ref{lem:corner} the first set is $\{t+t'=0$ at all corners$\}$ and the second is $\{t=t'$ at all
+corners$\}$. Negating a link exchanges the two remainders and interchanges the two
+central values by Remark~\ref{rem:negation}. This gives the kernels of $R^-_p$. The equality of the four lengths is clear from $|Z_j|=|x_{l_j}|$.
+\end{proof}
+
+\section{The vertex identity and the norm bound}\label{sec:norm}
+
+\subsection{From plaquettes to vertices}
+Each link of a plaquette $p$ belongs to exactly two corners of $p$, and $|t_e(v)|=|x_e|$. Hence
+$n_p=\tfrac12\sum_{\text{corners}}(|t_e|^2+|t_{e'}|^2)$ and
+\begin{equation}\label{eq:cornersum}
+  3n_p-\tfrac12C_p=\sum_{\text{corners }(v;e,e')\text{ of }p}\Bigl(|t_e(v)|^2+|t_{e'}(v)|^2-t_e(v)\cdot t_{e'}(v)\Bigr).
+\end{equation}
+At a vertex $v$ of $\Z^d$ or of a torus there are $2d$ \emph{slots} $(v,\pm\mu)$: the slot $(v,+\mu)$ is the
+link $(v,\mu)$, of which $v$ is the tail, and the slot $(v,-\mu)$ is the link $(v-\hat\mu,\mu)$, of which $v$ is
+the head. We write $t_{\pm\mu}(v)$ for the corresponding corner vectors, so
+\begin{equation}\label{eq:slots}
+  t_{+\mu}(v)=-\Ad(U_{v,\mu})\,x_{v,\mu},\qquad t_{-\mu}(v)=x_{v-\hat\mu,\mu}.
+\end{equation}
+On a torus with a side $L_\mu=2$ the two slots $(v,\pm\mu)$ are two different links with the same pair of
+endpoints and are counted as distinct slots. Two slots at $v$ are called \emph{antipodal} if they have the same
+direction $\mu$. A pair of non-antipodal slots $(v,\sigma\mu),(v,\sigma'\nu)$, $\mu\ne\nu$, is the corner at $v$
+of exactly one plaquette of the full lattice, namely the plaquette in the plane $\mu\nu$ that contains both
+links. Each plaquette corner arises once in this way. (For sides at least two the four
+plaquettes of a given plane at $v$ have four different base points $v$, $v-\hat\mu$, $v-\hat\nu$,
+$v-\hat\mu-\hat\nu$, and the four corners of a plaquette are four different vertices.)
+
+\begin{lemma}[Vertex identity]\label{lem:vertex}
+Let $t_1,\dots,t_{2d}\in\R^3$ be indexed by the slots $(\pm\mu)$, $\mu=1,\dots,d$, and $T=\sum_i|t_i|^2$. Then
+\begin{equation}\label{eq:vertex}
+  F(t):=\sum_{\{i,j\}\text{ non-antipodal}}\bigl(|t_i|^2+|t_j|^2-t_i\cdot t_j\bigr)=(2d-1)\,T-D(t),
+\end{equation}
+\begin{equation}\label{eq:defect}
+  D(t):=\tfrac12\Bigl|\sum_it_i\Bigr|^2+\tfrac12\sum_{\mu=1}^d|t_{+\mu}-t_{-\mu}|^2\ \ge0 .
+\end{equation}
+In particular $F(t)\le(2d-1)T$, with equality if and only if $t_{+\mu}=t_{-\mu}$ for every $\mu$ and
+$\sum_\mu t_{+\mu}=0$. Moreover, for any set $G$ of non-antipodal pairs,
+$\sum_{\{i,j\}\in G}(|t_i|^2+|t_j|^2-t_i\cdot t_j)\le F(t)$.
+\end{lemma}
+
+\begin{proof}
+Each slot lies in $2d-2$ non-antipodal pairs, so $\sum(|t_i|^2+|t_j|^2)=(2d-2)T$. Next,
+\[
+  \sum_{\{i,j\}\text{ non-antipodal}}t_i\cdot t_j=\sum_{\{i,j\}}t_i\cdot t_j-\sum_\mu t_{+\mu}\cdot t_{-\mu}
+  =\tfrac12\Bigl(\bigl|\sum_it_i\bigr|^2-T\Bigr)-\tfrac12\Bigl(T-\sum_\mu|t_{+\mu}-t_{-\mu}|^2\Bigr),
+\]
+using $t_{+\mu}\cdot t_{-\mu}=\tfrac12(|t_{+\mu}|^2+|t_{-\mu}|^2-|t_{+\mu}-t_{-\mu}|^2)$. Subtracting gives
+$F=(2d-2)T+T-\tfrac12|\sum_it_i|^2-\tfrac12\sum_\mu|t_{+\mu}-t_{-\mu}|^2$. The equality case is $D=0$. The last
+statement holds because every summand satisfies
+$|t_i|^2+|t_j|^2-t_i\cdot t_j\ge\tfrac12(|t_i|^2+|t_j|^2)\ge0$.
+\end{proof}
+
+Write $D_v(x)=D(t(v))$. This is the vertex regrouping of \cite[Lemma~3.1]{BB},
+expressed with the antipodal square retained. We give the precise conversion in
+Section~\ref{sec:comparison}.
+
+\subsection{Proof of Theorem~\ref{thm:norm}}
+\begin{proof}
+Let first $\Lambda$ be a torus with all plaquettes present and no fixed link. From \eqref{eq:Rpm}, $\pm\sum_pq_p=\sum_p(3n_p-\tfrac12C_p)-\sum_pR^{\pm}_p$.
+We multiply by $\beta$ only after summing, so the identity includes $\beta=0$. By
+\eqref{eq:cornersum} and the bijection between corners of plaquettes and non-antipodal pairs of slots,
+\[
+  \sum_p\bigl(3n_p-\tfrac12C_p\bigr)=\sum_vF\bigl(t(v)\bigr)=(2d-1)\sum_vT_v-\sum_vD_v ,
+\]
+by Lemma~\ref{lem:vertex}, where $T_v=\sum_{\text{slots at }v}|t|^2$. Every link has two endpoints and
+$|t_e(v)|=|x_e|$, so $\sum_vT_v=2|x|^2$. This proves \eqref{eq:identity}, and \eqref{eq:norm} follows from
+$D_v\ge0$ and $R^\pm_p\ge0$ (Proposition~\ref{prop:face}).
+
+In general, let $\mathcal P$ be a finite set of plaquettes, with four distinct links each, and let some links be
+fixed, so that $x_e=0$ for them. The Hessian in the free variables is the restriction of the Hessian in all
+variables, so \eqref{eq:Hoffsum} holds with the sum over $p\in\mathcal P$ and with $x_e=0$ on fixed links. By
+Proposition~\ref{prop:face} and \eqref{eq:cornersum},
+\[
+  \pm\sum_{p\in\mathcal P}q_p\le\sum_{p\in\mathcal P}\ \sum_{\text{corners of }p}\bigl(|t_e|^2+|t_{e'}|^2-t_e\cdot t_{e'}\bigr)
+  =\sum_v\ \sum_{\{i,j\}\in G_v}\bigl(|t_i|^2+|t_j|^2-t_i\cdot t_j\bigr),
+\]
+where $G_v$ is the set of non-antipodal pairs of slots at $v$ that are corners of present plaquettes. Slots for absent links carry $t=0$. By the last statement of
+Lemma~\ref{lem:vertex} the inner sum is at most $F(t(v))\le(2d-1)T_v$. Summing
+over the endpoints of the variable links gives $\sum_vT_v=2|x|^2$. Multiplication
+by $\beta$ gives the required norm bound.
+\end{proof}
+
+\begin{remark}[Odd dimensions]\label{rem:odd}
+Sharpness of \eqref{eq:norm} is established below only for $d=4$ (Theorem~\ref{thm:parity}). For odd $d\ge3$ and
+$\beta>0$ the constant $2(2d-1)\beta$ is not attained on any finite torus with all plaquettes present. Indeed,
+suppose $\pm\langle x,\Hoff(U)x\rangle=2(2d-1)\beta|x|^2$ with $x\ne0$. By \eqref{eq:identity}, $D_v(x)=0$ at
+every vertex and $R^{\pm}_p(x)=0$ at every plaquette. By Corollary~\ref{cor:kernel} the four links of each
+plaquette then carry vectors of equal length, which vanish unless $P=\pm1$. Any two links are joined by a
+chain of plaquettes, so all $|x_e|$ are equal and nonzero, every plaquette has $P=\pm1$, and at every corner the
+two corner vectors are equal or opposite. By the equality case of Lemma~\ref{lem:vertex},
+$t_{+\mu}(v)=t_{-\mu}(v)=:a_\mu(v)$ and $\sum_\mu a_\mu(v)=0$. Every pair of directions $\mu\ne\nu$ forms a
+corner at $v$, so the $d$ vectors $a_\mu(v)$ are $\pm$ one nonzero vector, and their sum can vanish only if $d$
+is even. By compactness, $\max_U\|\Hoff(U)\|<2(2d-1)\beta$ on each such torus when $d$ is odd.
+\end{remark}
+
+\subsection{Comparison with the full-Hessian proof}\label{sec:comparison}
+
+Use \eqref{eq:metric-dictionary} and follow the notation of \cite[\S\S3.1--3.3]{BB}.
+The transported vectors of their equation~(4) are
+\[
+  Y_1=X_1,\quad Y_2=\Ad(U_1)X_2,\quad Y_3=\Ad(U_4)X_3,\quad Y_4=X_4 .
+\]
+From \eqref{eq:Z} and $PU_4U_3=U_1U_2$, the $Z_j$ are
+$(Y_1,Y_2,-\Ad(P)Y_3,-\Ad(P)Y_4)$. Let $n_p^{\rm tr}=\sum_j|Y_j|_{\rm tr}^2$,
+let $f_p$ be the full form of their equation~(5), and let $q_p^{\rm tr}$ be
+its off-diagonal part. Since $Y^2=-\tfrac12 |Y|_{\rm tr}^2 I$, the diagonal
+sum in that equation is $-\cos\theta_p\,n_p^{\rm tr}$, so
+\begin{equation}\label{eq:form-dictionary}
+  n_p^{\rm tr}=2n_p,\qquad f_p=q_p^{\rm tr}-\cos\theta_p\,n_p^{\rm tr},
+  \qquad q_p^{\rm tr}=-2q_p.
+\end{equation}
+
+Let $c_p$ be their signed corner form, equation~(7). The four physical corner
+squares in the trace norm can be written using the $Y_j$ as
+\begin{equation}\label{eq:corner-dictionary}
+  2C_p=|Y_1+Y_4|_{\rm tr}^2+|Y_1-Y_2|_{\rm tr}^2+
+  |Y_4-Y_3|_{\rm tr}^2+|Y_2+\Ad(P)Y_3|_{\rm tr}^2
+  =2n_p^{\rm tr}+c_p .
+\end{equation}
+Indeed, at the base both links are outgoing, while the next and previous
+corners each pair an incoming link with an outgoing one. The opposite
+corner pairs two incoming vectors, and transport along $U_1U_2$ gives
+$Y_2+\Ad(P)Y_3$. Equivalently the four squares follow by substituting the
+$Y_j$ in \eqref{eq:Ctwisted}. Expanding them gives two copies of each
+$|Y_j|_{\rm tr}^2$ and the cross terms of $c_p$.
+
+In their divergence notation, $\mathcal D_v X=-\sum_i t_i(v)$
+and $\kappa_{v,\mu}=2\langle t_{+\mu}(v),t_{-\mu}(v)\rangle_{\rm tr}$.
+On a full torus every vertex contributes $2d$ slots, each link meets
+two vertices, and every non-antipodal pair contributes to exactly one
+$c_p$. Thus, with $N_X=|X|_{\rm tr}^2$,
+\begin{equation}\label{eq:trace-vertex}
+  \begin{aligned}
+    \sum_p c_p&=\sum_v|\mathcal D_v X|_{\rm tr}^2-2N_X-\sum_{v,\mu}\kappa_{v,\mu},\\
+    \left|\sum_{v,\mu}\kappa_{v,\mu}\right|&\le 2N_X .
+  \end{aligned}
+\end{equation}
+This is their Lemma~3.1. The equality with the antipodal square in
+\eqref{eq:defect} uses $2\langle a,b\rangle_{\rm tr}
+=|a|_{\rm tr}^2+|b|_{\rm tr}^2-|a-b|_{\rm tr}^2$ before estimating
+$\sum\kappa_{v,\mu}$.
+
+Their Lemma~3.2 is $\pm f_p+c_p\le2n_p^{\rm tr}$. For $\SU(2)$ one can
+also check it directly in Table~\ref{tab:joint}. By
+\eqref{eq:form-dictionary}--\eqref{eq:corner-dictionary} it is equivalent
+to $|q_p+\cos\theta_p\,n_p|\le4n_p-C_p$. On the longitudinal constant mode
+the left-hand eigenvalue in absolute value is $4|\cos\theta_p|$ and
+$4n_p-C_p$ has eigenvalue $4$. The other longitudinal modes have zero full
+eigenvalue and $4n_p-C_p$ has eigenvalues $2,2,0$. On each transverse mode,
+the absolute full eigenvalue is $c$ times the eigenvalue of $4n_p-C_p$
+when $m=0,2$, and $s$ times that eigenvalue when $m=1,3$. This follows by
+adding $\cos\theta_p$ to the $q_p$ entry and using
+$\cos\theta_p=2c^2-1=1-2s^2$.
+
+Removing the diagonal from their inequality and using $|\cos\theta_p|\le1$ gives
+\[
+  \pm q_p^{\rm tr}+c_p\le (2\pm\cos\theta_p)n_p^{\rm tr}\le3n_p^{\rm tr}.
+\]
+With $\sum_p n_p^{\rm tr}=2(d-1)N_X$ on a full torus, summing this inequality
+and applying \eqref{eq:trace-vertex} yields
+\begin{equation}\label{eq:direct-subtraction}
+  \pm\sum_p q_p^{\rm tr}\le (6d-2)N_X-\sum_v|\mathcal D_vX|_{\rm tr}^2 .
+\end{equation}
+One obtains the same coefficient by using their global $4d$ estimate and the
+uniform diagonal bound $2(d-1)$. In four dimensions this is $22$, compared with the
+elementary plaquette-count bound $18$. The coefficient $3$ in the local estimate
+$\pm q_p^{\rm tr}+c_p\le3n_p^{\rm tr}$ is attained for the plus sign at $P=1$
+and $Y=(T,-T,-T,T)$ with $|T|_{\rm tr}=1$. Here
+$(n_p^{\rm tr},q_p^{\rm tr},c_p,f_p)=(4,4,8,0)$.
+
+By \eqref{eq:form-dictionary}--\eqref{eq:corner-dictionary}
+the face estimate \eqref{eq:face} is
+$\pm q_p^{\rm tr}+\tfrac12c_p\le2n_p^{\rm tr}$. This time the vertex identity gives
+\begin{equation}\label{eq:trace-off}
+  \pm\sum_p q_p^{\rm tr}\le 2(2d-1)N_X-\tfrac12\sum_v|\mathcal D_vX|_{\rm tr}^2 .
+\end{equation}
+It is the coefficient $\tfrac12$ of the corner form here, with the face
+coefficient $2$ unchanged from Lemma~3.2, that leads to $14$ in four dimensions.
+More generally, within the one-parameter face-and-vertex comparison family
+$|q_p^{\rm tr}|+\alpha c_p\le K(\alpha)\,n_p^{\rm tr}$ ($\alpha\ge0$), checking the
+simultaneous eigenmodes of Proposition~\ref{prop:face} gives the sharp local constant
+$K(\alpha)=\max(3,1+4\alpha)-2\alpha$, which yields the global $d=4$ bound
+$6K(\alpha)+4\alpha=6\max(3,1+4\alpha)-8\alpha$ after applying \eqref{eq:trace-vertex}:
+this equals $18$ at $\alpha=0$, attains its unique minimum $14$ at $\alpha=\tfrac12$,
+and rises to $22$ at $\alpha=1$.
+The reverse comparison by uniform diagonal addition gives
+$\pm f_p+\tfrac12c_p\le3n_p^{\rm tr}$, which sums to a full-Hessian coefficient
+$6d-4$ ($20$ in four dimensions). Equations~\eqref{eq:direct-subtraction}
+and \eqref{eq:trace-off} quantify these particular estimates.
+
+\section{Sharpness, equality and parity}\label{sec:parity}
+
+Throughout this section $d=4$, $\beta>0$, $\Lambda=\Z_{L_0}\times\dots\times\Z_{L_3}$ with all $L_\mu\ge2$, all
+plaquettes are present and no link is fixed. Directions are numbered $0,1,2,3$.
+
+\subsection{The equality criterion}
+\begin{proposition}\label{prop:eqcrit}
+Let $U$ be a configuration and $x\ne0$. Then $\langle x,\Hoff(U)x\rangle=14\beta|x|^2$ if and only if
+\begin{enumerate}
+\item[(i)] At each vertex $v$, $t_{+\mu}(v)=t_{-\mu}(v)=:a_\mu(v)$ for all
+$\mu$ and $\sum_\mu a_\mu(v)=0$.
+\item[(ii)] At each plaquette $p$, $R^+_p(x)=0$.
+\end{enumerate}
+In that case $x$ is an eigenvector of $\Hoff(U)$ with eigenvalue $14\beta=\lambda_{\max}(\Hoff(U))$. The same
+holds for $-14\beta$ and $\lambda_{\min}$ with $R^-_p$ in place of $R^+_p$.
+\end{proposition}
+
+\begin{proof}
+This is \eqref{eq:identity} with $d=4$, the non-negativity of $D_v$ and $R^\pm_p$, and the equality case of
+Lemma~\ref{lem:vertex}. A vector whose Rayleigh quotient equals the upper bound \eqref{eq:norm} of the spectrum
+is an eigenvector for the largest eigenvalue.
+\end{proof}
+
+\subsection{The lower value: proof of Theorem~\ref{thm:parity}(a)}
+Let $U_{v,\mu}=g_\mu$ with $(g_0,g_1,g_2,g_3)=(\qi,\qj,\qi,\qj)$ and $x_{v,\mu}=(-1)^\mu\qk$, for all $v$. This is
+periodic on every torus. By \eqref{eq:slots}, $t_{-\mu}(v)=(-1)^\mu\qk$ and
+$t_{+\mu}(v)=-(-1)^\mu\Ad(g_\mu)\qk=(-1)^\mu\qk$, because $\Ad(\qi)\qk=\Ad(\qj)\qk=-\qk$. So (i) holds with
+$a_\mu=(-1)^\mu\qk$. The plaquette in the plane $\mu\nu$ is $g_\mu g_\nu g_\mu^{-1}g_\nu^{-1}$, which is $+1$ if
+$g_\mu=g_\nu$ (planes $02$ and $13$) and $\qi\qj\qi^{-1}\qj^{-1}=(\qi\qj)^2=-1$ otherwise. At every corner of a
+plaquette in the plane $\mu\nu$ the two corner vectors are $a_\mu$ and $a_\nu$. In the planes $02$, $13$ they
+are equal and $P=+1$. In the other four planes they are opposite and $P=-1$. By Corollary~\ref{cor:kernel}
+these are exactly the kernels of $R^-_p$. By Proposition~\ref{prop:eqcrit}, $\Hoff(U)x=-14\beta x$, and by
+Theorem~\ref{thm:norm} this is the minimum over all configurations. \qed
+
+\medskip
+At each base point four plaquettes have $P=-1$ and the variation is in their
+constant transported mode, giving $q_p=-12$ for each. The two plaquettes with $P=+1$
+have an alternating variation and $q_p=-4$ each. The contribution $-56$ divided by
+the squared tangent norm $4$ per site gives the same quotient $-14$ in units of $\beta$.
+
+\begin{remark}[Full-Hessian witnesses]\label{rem:BBwitness}
+The witnesses of \cite[\S3.4]{BB} on even tori are the identity and the centre
+field $\tau$, with plaquette values $+1$ and $-1$, respectively. At the identity,
+\eqref{eq:hess} makes the full Hessian nonnegative. Theorem~A of \cite{BB} bounds it
+above by $16\beta$ in our convention and their staggered tangent field attains $16\beta$.
+The diagonal is $6\beta I$, so the off-diagonal spectrum lies in $[-6\beta,10\beta]$
+and the quoted field has quotient $10\beta$. At $\tau$ centre negation reverses
+the signs of both forms, so the same field has off-diagonal quotient $-10\beta$.
+
+For the constant $(\qi,\qj,\qi,\qj)$ witness above, each link meets four negative
+plaquettes and two positive ones. Its diagonal block is $-2\beta I$ by
+Corollary~\ref{cor:diag}. The displayed field therefore has full-Hessian quotient
+$-16\beta=-14\beta-2\beta$ in the energy convention. The sign in the trace
+convention is the reverse, so this is the witness giving the split $16=14+2$.
+\end{remark}
+
+\subsection{Structure at the positive extremum}
+Assume $\Hoff(U)x=14\beta x$ with $x\ne0$, so that (i) and (ii) of Proposition~\ref{prop:eqcrit} hold.
+
+\emph{Step 1: $x$ vanishes nowhere and every plaquette is central.} By (i) and \eqref{eq:slots},
+$|a_\mu(v)|=|x_{v,\mu}|=|x_{v-\hat\mu,\mu}|$. Take a link $e$ in direction $\mu$ with $x_e\ne0$ and one of its endpoints
+$v$, so $a_\mu(v)\ne0$. For every $\nu\ne\mu$ there is a plaquette $p$ in
+the plane $\mu\nu$ with a corner at $v$ formed by $e$ and a link in direction $\nu$. Since
+$x|_p\ne0$ and $R^+_p(x)=0$, Corollary~\ref{cor:kernel} shows that $P_p=\pm1$ and that at this corner
+$a_\nu(v)=-P_p\,a_\mu(v)$. Hence all four vectors $a_\nu(v)$ are nonzero, of the same length, and equal up to
+sign. Thus all eight links at $v$ carry nonzero vectors. Repeating the argument at the other
+endpoints of these links and using that the lattice is connected, we find $x_e\ne0$ for every link, every
+plaquette is $\pm1$, and $|x_e|=r>0$ is the same for all links.
+
+\emph{Step 2: the vertex pattern is global.} At each $v$ choose a vector $a(v)$ with $|a(v)|=r$ and signs
+$\epsilon_\mu(v)\in\{\pm1\}$ with $a_\mu(v)=\epsilon_\mu(v)a(v)$. By (i), $\sum_\mu\epsilon_\mu(v)=0$: exactly
+two signs are $+$ and two are $-$. For a plaquette $p$ in the plane $\mu\nu$ with a corner at $v$, the two
+corner vectors are $a_\mu(v)$ and $a_\nu(v)$, whichever of the slots $(v,\pm\mu)$, $(v,\pm\nu)$ are involved,
+and by Corollary~\ref{cor:kernel}
+\begin{equation}\label{eq:Peps}
+  P_p=-\epsilon_\mu(v)\,\epsilon_\nu(v).
+\end{equation}
+So at $v$ the directions are divided into two pairs $\pi(v)=\{\{\mu,\nu\},\{\rho,\sigma\}\}$ of equal sign. The plaquettes at $v$ in the planes $\mu\nu$ and $\rho\sigma$ are $-1$ and those in the other four planes are $+1$.
+If $v$ and $v+\hat\lambda$ are neighbours, the plaquettes containing the link $(v,\lambda)$ have a corner at
+both. The partner of $\lambda$ in $\pi(v)$ is the unique direction $\lambda'$ such that these plaquettes in the
+plane $\lambda\lambda'$ are $-1$, and the same description gives the partner of $\lambda$ in
+$\pi(v+\hat\lambda)$. A division of four directions into two pairs is determined by the partner of one
+direction, so $\pi(v+\hat\lambda)=\pi(v)$, and $\pi$ is constant. Thus there is a division
+$\pi=\{\{\mu,\nu\},\{\rho,\sigma\}\}$ of $\{0,1,2,3\}$ such that
+\begin{equation}\label{eq:pattern}
+  \text{all plaquettes in the planes }\mu\nu\text{ and }\rho\sigma\text{ are }-1,\text{ and all other plaquettes are }+1 .
+\end{equation}
+
+\emph{Step 3: transport along a line.} By \eqref{eq:slots} and (i), for every vertex $w$ and direction $\mu$,
+$a_\mu(w)=t_{+\mu}(w)=-\Ad(U_{w,\mu})x_{w,\mu}$ and $a_\mu(w+\hat\mu)=t_{-\mu}(w+\hat\mu)=x_{w,\mu}$, so
+\begin{equation}\label{eq:transport}
+  a_\mu(w)=-\Ad(U_{w,\mu})\,a_\mu(w+\hat\mu).
+\end{equation}
+Let $\Omega_\mu=U_{0,\mu}U_{\hat\mu,\mu}\cdots U_{(L_\mu-1)\hat\mu,\mu}$ be the Polyakov loop in direction $\mu$
+based at the origin. Iterating \eqref{eq:transport} $L_\mu$ times gives
+$a_\mu(0)=(-1)^{L_\mu}\Ad(\Omega_\mu)a_\mu(0)$, and since $a_\mu(0)=\pm a(0)$,
+\begin{equation}\label{eq:polyakov}
+  \Ad(\Omega_\mu)\,a(0)=(-1)^{L_\mu}a(0)\qquad(\mu=0,1,2,3).
+\end{equation}
+If $L_\mu$ is odd, the rotation $\Ad(\Omega_\mu)$ maps the nonzero vector $a(0)$ to its negative. By
+\eqref{eq:rot} this forces the rotation angle to be $\pi$ and the axis to be perpendicular to $a(0)$: $\Omega_\mu$
+is a unit \emph{imaginary} quaternion perpendicular to $a(0)$.
+
+\begin{lemma}[Central plaquettes and Polyakov loops]\label{lem:stokes}
+Let $\mu\ne\nu$ and suppose that all plaquettes of the two-dimensional slice through the origin in the plane
+$\mu\nu$ (an $L_\mu\times L_\nu$ torus) are central, with values $s_p\in\{\pm1\}$. Then
+\[
+  \Omega_\mu\Omega_\nu\Omega_\mu^{-1}\Omega_\nu^{-1}=\prod_{p\text{ in the slice}}s_p .
+\]
+\end{lemma}
+
+\begin{proof}
+Since the values are $\pm1$ we may assume $\mu<\nu$. For a lattice path $\gamma$ in the slice let $W(\gamma)$
+be the ordered product of $U_e$ for links traversed forwards and $U_e^{-1}$ for links traversed backwards. $W$
+is multiplicative under concatenation and unchanged by deleting a step followed by its reverse. Lift the slice
+to $\Z^2$ and describe a path from a given base point by a word in the steps $\mu^{\pm1},\nu^{\pm1}$. For
+integers $a,b\ge1$ and a base point $y$, the boundary of the rectangle $R=R_{a,b}(y)$ is the closed path
+$\partial R=\mu^a\nu^b\mu^{-a}\nu^{-b}$ from $y$. For $a=b=1$, $W(\partial R)$ is the plaquette variable based at $y$. We claim that for every lattice rectangle $W(\partial R)$ equals the product of the central plaquette values $s_p$ inside $R$.
+
+\emph{Columns} ($a=1$), by induction on $b$. Let $R'=R_{1,b-1}(y)$ and let $p$ be the plaquette based at
+$y+(b-1)\hat\nu$. With $\delta=\nu^{b-1}$,
+\[
+  \partial R'\cdot\delta\,\partial p\,\delta^{-1}
+  =\mu\,\nu^{b-1}\mu^{-1}\nu^{-(b-1)}\cdot\nu^{b-1}\,\mu\,\nu\,\mu^{-1}\nu^{-1}\,\nu^{-(b-1)}
+  \ \longrightarrow\ \mu\,\nu^{b}\mu^{-1}\nu^{-b}=\partial R ,
+\]
+where the arrow deletes $\nu^{-(b-1)}\nu^{b-1}$ and then $\mu^{-1}\mu$. It follows that
+$W(\partial R)=W(\partial R')\,W(\delta)s_pW(\delta)^{-1}=W(\partial R')\,s_p$.
+
+\emph{Rectangles}, by induction on $a$. Let $R'=R_{a-1,b}(y)$, let $R''=R_{1,b}(y+(a-1)\hat\mu)$ be the last
+column, and $\gamma=\mu^{a-1}$. Then
+\[
+  \gamma\,\partial R''\,\gamma^{-1}\cdot\partial R'
+  =\mu^{a-1}\,\mu\,\nu^{b}\mu^{-1}\nu^{-b}\,\mu^{-(a-1)}\cdot\mu^{a-1}\nu^{b}\mu^{-(a-1)}\nu^{-b}
+  \ \longrightarrow\ \mu^{a}\nu^{b}\mu^{-a}\nu^{-b}=\partial R ,
+\]
+where the arrow deletes $\mu^{-(a-1)}\mu^{a-1}$ and then $\nu^{-b}\nu^{b}$. Since $W(\partial R'')$ is central
+by the case of columns, $W(\partial R)=W(\partial R'')\,W(\partial R')$. This proves the claim.
+
+Finally take $y=0$, $a=L_\mu$, $b=L_\nu$. On the torus each of the four sides of $\partial R$ is a closed loop
+at the origin, so $W(\partial R)=\Omega_\mu\Omega_\nu\Omega_\mu^{-1}\Omega_\nu^{-1}$, and the rectangle contains
+each plaquette of the slice exactly once.
+\end{proof}
+
+By \eqref{eq:pattern} and Lemma~\ref{lem:stokes}, in an equality configuration
+\begin{equation}\label{eq:comm}
+  \Omega_\mu\Omega_\nu\Omega_\mu^{-1}\Omega_\nu^{-1}=\begin{cases}(-1)^{L_\mu L_\nu},&\{\mu,\nu\}\in\pi,\\ +1,&\text{otherwise.}\end{cases}
+\end{equation}
+For two unit imaginary quaternions $u,w$ at angle $\psi$ we have $uwu^{-1}w^{-1}=(uw)^2$ and
+$uw=-\cos\psi+u\times w$ with $|u\times w|=\sin\psi$, so
+\begin{equation}\label{eq:uw}
+  uwu^{-1}w^{-1}=\cos2\psi-2\cos\psi\;u\times w,
+\end{equation}
+which equals $+1$ if and only if $u=\pm w$, and $-1$ if and only if $u\perp w$.
+
+\subsection{Proof of Theorem~\ref{thm:parity}(c)}
+Let $O$ be the set of directions with odd $L_\mu$ and suppose $|O|\ge3$. Assume that some $U$ has
+$\lambda_{\max}(\Hoff(U))=14\beta$, and let $\pi$ be its division \eqref{eq:pattern}. At most one direction is
+even, so at most one of the two pairs of $\pi$ contains an even direction: there is a pair
+$\{\alpha,\beta'\}\in\pi$ with $\alpha,\beta'\in O$. By Step~3, $\Omega_\alpha$ and $\Omega_{\beta'}$ are unit
+imaginary quaternions perpendicular to $a(0)$, and by \eqref{eq:comm} their commutator is
+$(-1)^{L_\alpha L_{\beta'}}=-1$. By \eqref{eq:uw}, $\Omega_\alpha\perp\Omega_{\beta'}$. Let
+$\gamma\in O\setminus\{\alpha,\beta'\}$. Then $\Omega_\gamma$ is also a unit imaginary quaternion, and the pairs
+$\{\alpha,\gamma\}$, $\{\beta',\gamma\}$ are not in $\pi$, so by \eqref{eq:comm} and \eqref{eq:uw}
+$\Omega_\gamma=\pm\Omega_\alpha$ and $\Omega_\gamma=\pm\Omega_{\beta'}$. This contradicts
+$\Omega_\alpha\perp\Omega_{\beta'}$. Hence $\lambda_{\max}(\Hoff(U))<14\beta$ for every $U$. The function
+$U\mapsto\lambda_{\max}(\Hoff(U))$ is continuous on the compact set $\SU(2)^E$, so its maximum is attained and
+is strictly less than $14\beta$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:parity}(b): witnesses}
+By (c) it remains to exhibit, when at most two sides are odd, a configuration and a vector satisfying (i) and
+(ii) of Proposition~\ref{prop:eqcrit}. After relabelling the directions we may assume that the odd sides come
+first. In both cases below we give a sign field $\epsilon_\mu(v)$ with two signs of each kind at every vertex,
+put
+\begin{equation}\label{eq:witnessx}
+  x_{v,\mu}=\epsilon_\mu(v+\hat\mu)\,\qj ,
+\end{equation}
+and verify that $t_{+\mu}(v)=t_{-\mu}(v)=\epsilon_\mu(v)\qj$. By \eqref{eq:slots},
+$t_{-\mu}(v)=x_{v-\hat\mu,\mu}=\epsilon_\mu(v)\qj$ always, and
+$t_{+\mu}(v)=-\epsilon_\mu(v+\hat\mu)\Ad(U_{v,\mu})\qj$. So (i) holds provided that
+\begin{equation}\label{eq:check}
+  \epsilon_\mu(v+\hat\mu)\,\Ad(U_{v,\mu})\,\qj=-\epsilon_\mu(v)\,\qj\qquad\text{for all }v,\mu .
+\end{equation}
+Given (i), the two corner vectors at any corner of a plaquette in the plane $\mu\nu$ are $\epsilon_\mu(v)\qj$
+and $\epsilon_\nu(v)\qj$, and by Corollary~\ref{cor:kernel} condition (ii) holds provided that every plaquette
+in the plane $\mu\nu$ equals $-\epsilon_\mu(v)\epsilon_\nu(v)$ at each of its corners.
+
+\emph{Case 1: $L_2$ and $L_3$ even ($L_0,L_1$ arbitrary).} Let
+\[
+  U_{v,0}=(-1)^{v_2}\qi,\qquad U_{v,1}=(-1)^{v_3}\qi,\qquad U_{v,2}=U_{v,3}=1,
+\]
+\[
+  \epsilon(v)=e(v)\,(+1,-1,+1,-1),\qquad e(v)=(-1)^{v_2+v_3}.
+\]
+These fields are periodic because $L_2,L_3$ are even. For directions $0,1$,
+$\Ad(\pm\qi)\qj=-\qj$ and the shift leaves $\epsilon_\mu$ unchanged.
+For directions $2,3$, $\Ad(1)\qj=\qj$ and the shift negates $\epsilon_\mu$.
+This gives \eqref{eq:check}. The six plaquette words evaluate as follows.
+\begin{align*}
+ &\text{plane }01:\ (-1)^{v_2}\qi\,(-1)^{v_3}\qi\,\bigl((-1)^{v_2}\qi\bigr)^{-1}\bigl((-1)^{v_3}\qi\bigr)^{-1}=+1,\\
+ &\text{plane }02:\ (-1)^{v_2}\qi\,\bigl((-1)^{v_2+1}\qi\bigr)^{-1}=-1,\qquad
+  \text{plane }03:\ (-1)^{v_2}\qi\,\bigl((-1)^{v_2}\qi\bigr)^{-1}=+1,\\
+ &\text{plane }12:\ (-1)^{v_3}\qi\,\bigl((-1)^{v_3}\qi\bigr)^{-1}=+1,\qquad
+  \text{plane }13:\ (-1)^{v_3}\qi\,\bigl((-1)^{v_3+1}\qi\bigr)^{-1}=-1,\\
+ &\text{plane }23:\ +1 .
+\end{align*}
+The product $\epsilon_\mu\epsilon_\nu$ is $+1$ exactly for the planes $02$ and $13$, at every vertex. So every
+plaquette equals $-\epsilon_\mu\epsilon_\nu$, and $\Hoff(U)x=14\beta x$.
+
+\emph{Case 2: $L_1$, $L_2$, $L_3$ even ($L_0$ arbitrary).} Let
+\[
+  U_{v,0}=(-1)^{v_1}\qi,\qquad U_{v,2}=(-1)^{v_3},\qquad U_{v,1}=U_{v,3}=1,
+\]
+\[
+  \epsilon(v)=e(v)\,(+1,+1,-1,-1),\qquad e(v)=(-1)^{v_1+v_2+v_3}.
+\]
+The even periods of $1,2,3$ make the fields periodic. For direction $0$,
+$\Ad(\pm\qi)\qj=-\qj$ and the shift leaves $\epsilon_0$ unchanged.
+In directions $1,2,3$, $\Ad(\pm1)\qj=\qj$ and the shift negates $\epsilon_\mu$.
+Thus \eqref{eq:check} holds, and the plaquette words evaluate as follows.
+\begin{align*}
+ &\text{plane }01:\ (-1)^{v_1}\qi\,\bigl((-1)^{v_1+1}\qi\bigr)^{-1}=-1,\\
+ &\text{plane }02:\ (-1)^{v_1}\qi\,(-1)^{v_3}\bigl((-1)^{v_1}\qi\bigr)^{-1}(-1)^{v_3}=+1,\\
+ &\text{plane }03:\ +1,\qquad\text{plane }12:\ (-1)^{v_3}(-1)^{v_3}=+1,\qquad\text{plane }13:\ +1,\\
+ &\text{plane }23:\ (-1)^{v_3}(-1)^{v_3+1}=-1 .
+\end{align*}
+The product $\epsilon_\mu\epsilon_\nu$ is $+1$ exactly for the planes $01$ and $23$. So again every plaquette
+equals $-\epsilon_\mu\epsilon_\nu$, and $\Hoff(U)x=14\beta x$.
+
+Case 1 covers all tori with at most two odd sides (including zero or one odd side); Case 2 provides an alternative witness when at most one side is odd. With (c)
+and Theorem~\ref{thm:norm} this proves (b). \qed
+
+\begin{remark}[Consistency with the obstruction]
+In Case 1 with $L_0,L_1$ odd, $\pi=\{\{0,2\},\{1,3\}\}$ contains no pair of odd directions, and
+$\Omega_0=\pm\qi$, $\Omega_1=\pm\qi$ are parallel imaginary quaternions perpendicular to $a=\qj$, as
+\eqref{eq:polyakov}--\eqref{eq:uw} require.
+\end{remark}
+
+\section{A conditional-gap criterion with the signed off-diagonal Hessian}\label{sec:criterion}
+
+\subsection{Statement}
+Let $M=M_1\times\dots\times M_N$ be a product of positive-dimensional compact connected Riemannian manifolds without boundary,
+$H\colon M\to\R$ smooth, and $\mu=Z^{-1}e^{-H}\dd\mathrm{vol}$. Let $L=\Delta-\langle\nabla H,\nabla\,\cdot\,\rangle$,
+which is symmetric and nonpositive on $L^2(\mu)$ with Dirichlet form
+$\int u(-Lw)\,\dd\mu=\int\langle\nabla u,\nabla w\rangle\,\dd\mu$.
+The density is smooth and positive. Compactness of the $H^1$ embedding into $L^2$ gives
+compact resolvent for the operator associated with the Dirichlet form. By connectedness
+and the form identity its kernel consists of the constants. We call the smallest positive
+eigenvalue of $-L$ its \emph{spectral gap}. We write
+$\nabla_i$ for the gradient in the $i$-th factor, $x_{-i}$ for the variables other than $x_i$, and
+$\nabla_i\nabla_kH$ for the $(i,k)$ block of the Riemannian Hessian of $H$ on the product, a bilinear form on
+$T_{x_i}M_i\times T_{x_k}M_k$. For $i\ne k$ it is the mixed second derivative. For $\xi=(\xi_i)\in T_xM$ put
+\[
+  \langle\xi,\Hoff(x)\,\xi\rangle=\sum_{i\ne k}\nabla_i\nabla_kH(x)(\xi_i,\xi_k).
+\]
+For fixed $x_{-i}$ let $\mu_i(\cdot\mid x_{-i})\propto e^{-H(\cdot,x_{-i})}\dd\mathrm{vol}_i$ be the conditional
+law of $x_i$ on $M_i$ and $\mathrm{gap}_i(x_{-i})$ the spectral gap of
+$L_i=\Delta_i-\langle\nabla_iH,\nabla_i\,\cdot\,\rangle$ on $L^2(\mu_i(\cdot\mid x_{-i}))$.
+When $\rho_i=\mathrm{gap}_i$ is used, measurability follows from continuity of
+$x_{-i}\mapsto\mathrm{gap}_i(x_{-i})$. Indeed, if two probability measures on $M_i$ satisfy
+$e^{-\delta}\le\dd\nu'/\dd\nu\le e^{\delta}$, then
+$\Var_{\nu'}(f)\le\int(f-\nu(f))^2\dd\nu'\le e^{\delta}\Var_\nu(f)$ and
+$\int|\nabla f|^2\dd\nu\le e^{\delta}\int|\nabla f|^2\dd\nu'$, so the two spectral gaps differ at most by the
+factor $e^{2\delta}$. For the conditional laws at $x_{-i}$ and $x'_{-i}$ one may take
+$\delta=2\sup_{x_i}|H(x_i,x_{-i})-H(x_i,x'_{-i})|$, which tends to zero as $x'_{-i}\to x_{-i}$.
+
+\begin{theorem}[Pointwise matrix form of the conditional-gap criterion]\label{thm:Gprime}
+Let $\rho_i$, $i=1,\dots,N$, be measurable functions of $x_{-i}$ with $0\le\rho_i(x_{-i})\le\mathrm{gap}_i(x_{-i})$,
+and let
+\begin{equation}\label{eq:lambdastar}
+  \lambda_*=\inf_{x\in M}\ \inf_{\xi\in T_xM,\ |\xi|=1}\Bigl(\sum_i\rho_i(x_{-i})|\xi_i|^2+\langle\xi,\Hoff(x)\,\xi\rangle\Bigr).
+\end{equation}
+Suppose that $\lambda_*>0$.
+\begin{enumerate}
+\item[(a)] For every smooth $v$,
+$\int(Lv)^2\dd\mu\ge\lambda_*\int|\nabla v|^2\dd\mu$.
+The spectral gap of $-L$ is at least $\lambda_*$, hence
+$\Var_\mu(f)\le\lambda_*^{-1}\int|\nabla f|^2\dd\mu$ for every smooth $f$.
+\item[(b)] Let $S=\sup_x\max_i\sum_{k\ne i}\|\nabla_i\nabla_kH(x)\|$, and let $\mathrm{dist}$ be the graph
+distance on $\{1,\dots,N\}$ for a graph in which $i$ and $k$ are adjacent whenever $\nabla_i\nabla_kH\not\equiv0$.
+For smooth $f,g$ depending only on the variables in $\Lambda_f$, $\Lambda_g\subset\{1,\dots,N\}$,
+and every $m\ge0$ with $\lambda_*-(\cosh m-1)S>0$, one has
+\[
+  |\Cov_\mu(f,g)|\le\frac{e^{-m\,\mathrm{dist}(\Lambda_f,\Lambda_g)}}{\lambda_*-(\cosh m-1)S}\,
+  \Bigl(\int|\nabla f|^2\dd\mu\Bigr)^{1/2}\Bigl(\int|\nabla g|^2\dd\mu\Bigr)^{1/2}.
+\]
+Here the exponential is $1$ when $m=0$, and it is $0$ when $m>0$ and the two sets
+are at infinite graph distance.
+\end{enumerate}
+\end{theorem}
+
+For constant $\rho_i$ on Euclidean factors, part~(a) is the criterion stated in \cite[Remark~3]{OR07} and
+attributed there to \cite[Proposition~3.1]{Ledoux01}; part~(b) is the weighted version of
+\cite[Proposition~3.2]{Ledoux01}, due to Helffer~\cite{Helffer99}. The proof below follows Ledoux's argument
+and is included for completeness on compact factors.
+Using $\rho=\inf_{i,x_{-i}}\rho_i(x_{-i})$ and bounding the mixed form by the
+absolute block row sums gives the familiar sufficient condition $\rho>S$.
+The same-link Hessian and the Ricci tensor are included through the conditional
+gap estimate, as the following proof makes explicit.
+
+\subsection{Proof}
+Write $\Gamma_i(u,w)=\langle\nabla_iu,\nabla_iw\rangle$, $\Gamma_i(u)=\Gamma_i(u,u)$ and
+$\Gamma_2^{(i)}(v)=\tfrac12L\Gamma_i(v)-\Gamma_i(v,Lv)$.
+
+\begin{lemma}[Componentwise Bochner formula]\label{lem:bochner}
+For smooth $v$,
+\[
+  \Gamma_2^{(i)}(v)=\sum_{j}|\nabla_j\nabla_iv|^2+(\Ric_i+\nabla_i\nabla_iH)(\nabla_iv,\nabla_iv)
+  +\sum_{k\ne i}\nabla_i\nabla_kH(\nabla_iv,\nabla_kv),
+\]
+where $\nabla_j\nabla_iv$ is the $(j,i)$ block of the Hessian of $v$ and $\Ric_i$ is the Ricci tensor of $M_i$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta=\sum_j\Delta_j$. For $j=i$, the Bochner formula on $M_i$ with the other variables frozen gives
+$\tfrac12\Delta_i|\nabla_iv|^2=|\nabla_i\nabla_iv|^2+\langle\nabla_iv,\nabla_i\Delta_iv\rangle+\Ric_i(\nabla_iv,\nabla_iv)$.
+For $j\ne i$, covariant derivatives in different factors of a Riemannian product commute, so
+$\tfrac12\Delta_j|\nabla_iv|^2=|\nabla_j\nabla_iv|^2+\langle\nabla_iv,\nabla_i\Delta_jv\rangle$. Hence
+$\tfrac12\Delta\Gamma_i(v)=\sum_j|\nabla_j\nabla_iv|^2+\langle\nabla_iv,\nabla_i\Delta v\rangle+\Ric_i(\nabla_iv,\nabla_iv)$.
+Next, $-\tfrac12\langle\nabla H,\nabla\Gamma_i(v)\rangle=-\sum_j\nabla_j\nabla_iv(\nabla_jH,\nabla_iv)$, and
+\[
+  -\Gamma_i(v,Lv)=-\langle\nabla_iv,\nabla_i\Delta v\rangle+\sum_k\nabla_i\nabla_kH(\nabla_iv,\nabla_kv)
+  +\sum_k\nabla_i\nabla_kv(\nabla_iv,\nabla_kH).
+\]
+By the symmetry of the Hessian of $v$ the last sum cancels $-\tfrac12\langle\nabla H,\nabla\Gamma_i(v)\rangle$.
+Adding up gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Gprime}]
+\emph{Step 1 (integration).} Since $\int Lu\,\dd\mu=0$ for smooth $u$,
+\begin{equation}\label{eq:int}
+  \int\Gamma_i(v,-Lv)\,\dd\mu=\int\Gamma_2^{(i)}(v)\,\dd\mu .
+\end{equation}
+
+\emph{Step 2 (the diagonal terms).} Fix $x_{-i}$ and regard $v$ as a function on $M_i$. The Bochner formula on
+$M_i$ for the measure $\mu_i=\mu_i(\cdot\mid x_{-i})$ and its generator $L_i$, integrated as in Step 1, gives
+\[
+  \int\bigl(|\nabla_i\nabla_iv|^2+(\Ric_i+\nabla_i\nabla_iH)(\nabla_iv,\nabla_iv)\bigr)\dd\mu_i
+  =\int\Gamma_i(v,-L_iv)\,\dd\mu_i=\int(L_iv)^2\dd\mu_i .
+\]
+Expanding $v(\cdot,x_{-i})$ in an orthonormal basis of eigenfunctions of $-L_i$ with eigenvalues
+$0=\lambda_0<\lambda_1\le\lambda_2\le\dots$ and coefficients $c_k$,
+\[
+  \int(L_iv)^2\dd\mu_i
+  =\sum_k\lambda_k^2c_k^2
+  \ge\lambda_1\sum_k\lambda_k c_k^2
+  =\mathrm{gap}_i(x_{-i})\int|\nabla_iv|^2\dd\mu_i
+  \ge\rho_i(x_{-i})\int|\nabla_iv|^2\dd\mu_i.
+\]
+The conditional bound is independent of $x_i$. Integrating over $x_{-i}$
+against the marginal of $\mu$ gives
+\begin{equation}\label{eq:diagstep}
+  \int\bigl(|\nabla_i\nabla_iv|^2+(\Ric_i+\nabla_i\nabla_iH)(\nabla_iv,\nabla_iv)\bigr)\dd\mu
+  \ge\int\rho_i(x_{-i})\,|\nabla_iv|^2\,\dd\mu .
+\end{equation}
+
+\emph{Step 3 (assembly).} By \eqref{eq:int}, Lemma~\ref{lem:bochner}, \eqref{eq:diagstep}, and dropping
+$|\nabla_j\nabla_iv|^2\ge0$ for $j\ne i$, for each $i$
+\begin{equation}\label{eq:peri}
+  \int\Gamma_i(v,-Lv)\,\dd\mu\ge\int\Bigl(\rho_i(x_{-i})|\nabla_iv|^2+\sum_{k\ne i}\nabla_i\nabla_kH(\nabla_iv,\nabla_kv)\Bigr)\dd\mu .
+\end{equation}
+Summing over $i$ and using $\int(Lv)^2\dd\mu=\int\langle\nabla v,\nabla(-Lv)\rangle\dd\mu=\sum_i\int\Gamma_i(v,-Lv)\dd\mu$,
+\[
+  \int(Lv)^2\dd\mu\ge\int\Bigl(\sum_i\rho_i|\nabla_iv|^2+\langle\nabla v,\Hoff\nabla v\rangle\Bigr)\dd\mu
+  \ge\lambda_*\int|\nabla v|^2\dd\mu ,
+\]
+the last inequality holding pointwise by \eqref{eq:lambdastar}. If $-Lv=\lambda v$ with $\lambda>0$, then $v$ is
+smooth by elliptic regularity and $\lambda^2\int v^2=\int(Lv)^2\ge\lambda_*\int|\nabla v|^2=\lambda_*\lambda\int v^2$,
+so $\lambda\ge\lambda_*$. The Poincar\'e inequality follows from the spectral theorem. This proves (a).
+
+\emph{Step 4 (weights).} Let $\varphi_i$ be real numbers with $|\varphi_i-\varphi_k|\le m$ whenever
+$\nabla_i\nabla_kH\not\equiv0$, and put $a_i=e^{\varphi_i}\nabla_iv$, a vector field. Multiply \eqref{eq:peri} by
+$e^{2\varphi_i}$ and sum. Since $e^{2\varphi_i}\nabla_i\nabla_kH(\nabla_iv,\nabla_kv)=e^{\varphi_i-\varphi_k}\nabla_i\nabla_kH(a_i,a_k)$,
+and since the terms $(i,k)$ and $(k,i)$ involve the same number $\nabla_i\nabla_kH(a_i,a_k)$,
+\[
+  \sum_{i\ne k}e^{\varphi_i-\varphi_k}\nabla_i\nabla_kH(a_i,a_k)=\langle a,\Hoff a\rangle
+  +\sum_{i\ne k}\bigl(\cosh(\varphi_i-\varphi_k)-1\bigr)\nabla_i\nabla_kH(a_i,a_k).
+\]
+By $2|a_i||a_k|\le |a_i|^2+|a_k|^2$ and symmetry of the block norms, the absolute value
+of the last sum is at most $(\cosh m-1)S|a|^2$. Hence
+\begin{equation}\label{eq:weighted}
+  \sum_ie^{2\varphi_i}\int\Gamma_i(v,-Lv)\,\dd\mu\ge\bigl(\lambda_*-(\cosh m-1)S\bigr)\int|a|^2\dd\mu .
+\end{equation}
+
+\emph{Step 5 (covariances).} The inverse of $-L$ on the orthogonal complement of
+the constants exists by part (a). Thus $-Lv=g-\mu(g)$ has a mean-zero solution,
+which is smooth by elliptic regularity. We take nonempty supports, since a
+constant observable has zero covariance. For $R>0$ set
+$\varphi_i=m\min\{\mathrm{dist}(i,\Lambda_g),R\}$. These finite weights vanish
+on $\Lambda_g$. At adjacent sites the truncated distances differ by at most one.
+With $\delta=\lambda_*-(\cosh m-1)S>0$, \eqref{eq:weighted} now gives
+\[
+  \delta\int|a|^2\dd\mu
+  \le \sum_{i\in\Lambda_g}\int\langle a_i,\nabla_i g\rangle\dd\mu
+  \le \Bigl(\int|a|^2\dd\mu\Bigr)^{1/2}
+        \Bigl(\int|\nabla g|^2\dd\mu\Bigr)^{1/2}.
+\]
+Integration by parts gives
+\[
+  \Cov_\mu(f,g)
+  =\int f(-Lv)\dd\mu
+  =\sum_{i\in\Lambda_f}e^{-\varphi_i}\int\langle\nabla_i f,a_i\rangle\dd\mu .
+\]
+Cauchy--Schwarz bounds its absolute value by the product of the gradient
+norms divided by $\delta$, times
+$\exp(-m\min\{\mathrm{dist}(\Lambda_f,\Lambda_g),R\})$. Letting $R\to\infty$
+proves (b) with the stated convention for disconnected supports.
+\end{proof}
+
+\subsection{Application to the Wilson measure: proof of Corollary~\ref{cor:gap}}
+The variables are the free links, each with values in the unit $S^3$. Fix a link $e$ and all other links.
+Every plaquette $p\ni e$ contains $U_e$ or $U_e^{-1}$ exactly once.
+By cyclicity of the real part, write the word as $\RE(U_eB)$ or $\RE(U_e^{-1}B)$.
+In the first case the staple is $A_p=B$. In the second, taking the quaternion
+conjugate and cycling the factors gives $\RE(U_eB^{-1})$ and the staple $A_p=B^{-1}$.
+Hence
+$H=-\beta\RE(U_eA_e)+\text{const}$ with $A_e=\sum_{p\ni e}A_p$, and since $\RE(UA)=\langle U,\bar A\rangle_{\R^4}$,
+the conditional law of $U_e$ is the von Mises--Fisher law $\propto e^{\kappa\langle u,\hat e\rangle}$ on $S^3$
+with $\kappa=\beta|A_e|$ and $\hat e=\bar A_e/|A_e|$ (the uniform law if $A_e=0$). This holds on tori and on
+boxes with free or fixed boundary, with the staples determined by the present faces. By
+\cite[Lemma~5.1]{BB} (Proposition~\ref{prop:vmf} in Appendix~\ref{app:vmf}), $\mathrm{gap}_e\ge3$ for every
+configuration of the other links. Take $\rho_e\equiv3$. By Theorem~\ref{thm:norm} with $d=4$,
+\[
+  \sum_e\rho_e|\xi_e|^2+\langle\xi,\Hoff(U)\xi\rangle\ge(3-14\beta)|\xi|^2
+\]
+for every $U$ and $\xi$, so $\lambda_*\ge3-14\beta>0$ for $\beta<3/14$. By Corollary~\ref{cor:diag}, the norm of
+the block between two links is at most $\beta$ times the number of plaquettes containing both.
+A link lies in at most six plaquettes, each with three other bonds, so $S\le18\beta$. This count sums
+with plaquette multiplicity. In particular it applies when the same pair of links
+appears in two plaquettes at period two. The mixed blocks vanish for links without a
+common present plaquette. Theorem~\ref{thm:Gprime} gives Corollary~\ref{cor:gap}. \qed
+
+\subsection{Reach of the uniform scalar criterion}
+
+The uniform conditional bound can be paired with the weighted off-diagonal norm.
+For weights $\varphi$ with $|\varphi_i-\varphi_k|\le m$ on adjacent sites
+write $B_\varphi$ for the operator whose $(i,k)$ block is the mixed Hessian block
+times $\cosh(\varphi_i-\varphi_k)$ for $i\ne k$, with zero diagonal. For a smooth
+nonconstant $v$ put $a_i=e^{\varphi_i}\nabla_i v$ and define
+\begin{equation}\label{eq:Km}
+  K_m=\sup_{\varphi,v}
+   \frac{\left|\int\langle a,B_\varphi a\rangle\dd\mu\right|}
+        {\int|a|^2\dd\mu}.
+\end{equation}
+With $\rho$ the infimum of the single-site gaps, the weighted step in the proof
+of Theorem~\ref{thm:Gprime} gives \eqref{eq:weighted} with coefficient $\rho-K_m$.
+This is the uniform scalar criterion pairing $\rho$ with $K_m$; it gives a positive
+exponential rate whenever $K_m<\rho$ for some $m>0$.
+
+\begin{proposition}\label{prop:scalar}
+On every full four-dimensional torus with sides at least two and no fixed
+links, $\sup_U\|\Hoff(U)\|=14\beta$ and the infimum of all conditional gaps
+is $3$. Thus the best bound obtained by comparing these two uniform quantities
+is $3-14\beta$. The weighted scalar hypothesis $K_m<3$ for some $m>0$ holds
+exactly for $0\le\beta<3/14$.
+\end{proposition}
+
+\begin{proof}
+The first equality follows from Theorems~\ref{thm:norm} and \ref{thm:parity}(a)
+for $\beta>0$, and follows from $H=0$ at $\beta=0$. For the second, all
+conditional gaps are at least $3$ by \cite[Lemma~5.1]{BB}. Fix $e=(v,\mu)$.
+Set $U_{v,\nu}=-1$ for each of the three directions $\nu\ne\mu$, and set all
+other links to $1$. The link $(v,\nu)$ belongs to exactly one of the two
+plaquettes in the $\mu\nu$ plane through $e$. In the face on the other side
+the two $\nu$-links have tails $v-\hat\nu$ and $v+\hat\mu-\hat\nu$. They
+differ from $v$ even for $L_\nu=2$, where the two parallel $\mu$-links in the
+two staples can coincide. Thus three staples are negative and three are
+positive. The conditional law at $e$ is Haar probability, which has gap $3$
+in the unit-round metric.
+
+It remains to relate $K_0$ in \eqref{eq:Km} to the pointwise norm. Constant
+weights on adjacent sites give $B_\varphi=\Hoff$ for $m=0$, so the pointwise
+norm is an upper bound. For the converse take $\varphi=0$, choose a configuration $U_0$, and choose a unit tangent direction $b$ attaining the norm in absolute value. Take a smooth
+linear coordinate function $\ell$ in a chart around $U_0$ with
+$\nabla\ell(U_0)=b$, and a nonzero smooth cutoff $\chi_r$ in a ball of radius
+$r$ there. For $v_{r,n}=\chi_r\sin(n\ell)/n$ the gradient is
+$\chi_r\cos(n\ell)\nabla\ell+O(n^{-1})$ at fixed $r$. The term $\cos(2n\ell)$ in $\cos^2(n\ell)$ has integrals against the smooth
+compactly supported coefficients that tend to zero as $n\to\infty$ by integration by parts in a coordinate
+along $\ell$. As $n\to\infty$ the resulting quotient tends to the absolute
+quotient with gradient $\chi_r\nabla\ell$. Then $r\to0$ gives
+$|\langle b,\Hoff(U_0)b\rangle|$ by continuity and positivity of the smooth
+Gibbs density. This proves $K_0=14\beta$.
+
+The choice $\varphi=0$ gives $K_m\ge K_0$, and the block row-sum estimate from
+the weighted proof gives $\|B_\varphi-\Hoff\|\le18\beta(\cosh m-1)$.
+Consequently
+\[
+  14\beta\le K_m\le 14\beta+18\beta(\cosh m-1).
+\]
+There is a positive $m$ with $K_m<3$ precisely when $14\beta<3$.
+\end{proof}
+
+\section{An upper bound for the configuration-dependent test}\label{sec:limits}
+
+Let $\rho(\kappa)$ be the spectral gap of the von Mises--Fisher generator on
+the unit $S^3$ at concentration $\kappa$. By the density-ratio comparison of Section~\ref{sec:criterion} with
+$\delta=2|\kappa-\kappa'|$, $e^{-4|\kappa-\kappa'|}\rho(\kappa)\le\rho(\kappa')\le
+e^{4|\kappa-\kappa'|}\rho(\kappa)$; in particular $\rho$ is continuous on $[0,\infty)$.
+For the Wilson measure put
+\[
+  \lambda_*^{\rm ex}(\beta)=
+  \inf_U\lambda_{\min}\bigl(\operatorname{diag}(\rho(\beta|A_e|))+\Hoff(U)\bigr),
+\]
+where each entry of the diagonal acts on the three tangent directions of
+one link. This is the constant in \eqref{eq:lambdastar} when the exact conditional
+gaps are supplied. We call
+$\sup\{\beta\ge0:\lambda_*^{\rm ex}(\beta')>0\ \text{for all }\beta'\in[0,\beta]\}$ the \emph{reach} of the
+configuration-dependent test.
+
+\begin{proposition}\label{prop:ceiling}
+On every full four-dimensional torus with sides at least two and no fixed links,
+\begin{equation}\label{eq:ceiling}
+  3-14\beta\ \le\ \lambda_*^{\rm ex}(\beta)\
+  \le\ \rho(2\beta)-14\beta\
+  \le\ \frac{2\beta I_1(2\beta)}{I_2(2\beta)}-1-14\beta .
+\end{equation}
+Here $I_\nu$ is the modified Bessel function of the first kind, and the expression
+at $\beta=0$ is taken by continuity. The right-hand side has one zero $\beta_c$,
+with $0.2165092513<\beta_c<0.2165092514$, and is negative for $\beta>\beta_c$.
+Thus $\beta_c$ is an upper bound on the range of couplings certified by the
+configuration-dependent test for the original link variables.
+\end{proposition}
+
+\begin{proof}
+The lower bound in \eqref{eq:ceiling} uses $\rho(\kappa)\ge3$ and the norm bound
+for $\Hoff$. For the upper bound use the constant $(\qi,\qj,\qi,\qj)$ configuration
+of Section~\ref{sec:parity} and its eigenvector with eigenvalue $-14\beta$.
+Cycling a plaquette word to put $U_e$ first conjugates its holonomy, and
+using the inverse word for a reversed occurrence also inverts its holonomy.
+Since the witness has $P_p\in\{\pm1\}$, both operations preserve $P_p$.
+Thus $U_eA_p=P_p$ and $A_p=P_p U_e^{-1}$. Each link meets four negative plaquettes and two positive ones,
+so $A_e=-2U_e^{-1}$ and $|A_e|=2$ at every link. The Rayleigh quotient of the
+matrix in the definition of $\lambda_*^{\rm ex}$ is therefore $\rho(2\beta)-14\beta$
+on this vector.
+
+For the single-link upper bound let the tilt direction be coordinate $u_1$ in
+$\R^4$, and use $u_2$ as a test function. Its mean is zero by reflection
+symmetry and its squared gradient is $1-u_2^2$. With $u_1=\cos\theta$ and
+$u_2=\sin\theta\,\omega_1$, where $\omega\in S^2$ has uniform conditional law,
+\begin{equation}\label{eq:transverse-moment}
+  \mathbb E_\kappa u_2^2
+  =\frac13\,
+    \frac{\int_0^\pi e^{\kappa\cos\theta}\sin^4\theta\,\dd\theta}
+         {\int_0^\pi e^{\kappa\cos\theta}\sin^2\theta\,\dd\theta}
+  =\frac{I_2(\kappa)}{\kappa I_1(\kappa)} .
+\end{equation}
+For the last equality use
+\begin{equation}\label{eq:bessel-integral}
+  I_\nu(\kappa)=\frac{(\kappa/2)^\nu}{\sqrt{\pi}\,\Gamma(\nu+\tfrac12)}
+    \int_{-1}^{1} e^{\kappa t}(1-t^2)^{\nu-1/2}\,\dd t .
+\end{equation}
+Indeed, expanding the exponential, the odd moments vanish and the
+$2j$-th moment is
+$B(j+\tfrac12,\nu+\tfrac12)
+=\Gamma(j+\tfrac12)\Gamma(\nu+\tfrac12)/\Gamma(j+\nu+1)$.
+Using $\Gamma(j+\tfrac12)=\sqrt{\pi}(2j)!/(4^j j!)$ gives the defining
+series $I_\nu(\kappa)=\sum_{j\ge0}(\kappa/2)^{2j+\nu}/(j!(j+\nu)!)$.
+The change of variable $t=\cos\theta$ in \eqref{eq:transverse-moment}
+and the factors for $\nu=1,2$ yield the stated moment. The test quotient is
+$(1-\mathbb E_\kappa u_2^2)/\mathbb E_\kappa u_2^2$, proving the last inequality
+in \eqref{eq:ceiling}.
+
+To locate the zero set put $\kappa=2\beta$. The series, after subtracting
+$I_3$ from $I_1$ and reindexing, gives $I_1-I_3=4I_2/\kappa$. The upper bound
+in \eqref{eq:ceiling} is consequently $F(\kappa)=3+\kappa r(\kappa)-7\kappa$,
+where $r=I_3/I_2$. This ratio is the mean of $t$ under the density proportional
+to $e^{\kappa t}(1-t^2)^{3/2}$ on $[-1,1]$. To see this, integrate the derivative
+of $(1-t^2)^{5/2}$ against $e^{\kappa t}$. The mean is $\kappa/5$ times the ratio
+of the integrals in \eqref{eq:bessel-integral} for $\nu=3$ and $\nu=2$, which
+is $r$. Pairing $t$ and $-t$ gives $0\le r<1$ for $\kappa\ge0$.
+Differentiation of the mean gives $r'(\kappa)=\operatorname{Var}_\kappa(t)\le1$.
+Thus $F(0)=3$ and $F'=r+\kappa r'-7<0$ on $[0,\tfrac12]$.
+For $\kappa\ge\tfrac12$, $F(\kappa)<3-6\kappa\le0$. This proves the asserted
+uniqueness and sign.
+
+For the decimal enclosure put $\Phi_\nu(s)=\sum_{j\ge0}s^j/(j!(j+\nu)!)$,
+so $I_\nu(2\beta)=\beta^\nu \Phi_\nu(\beta^2)$. The sign of $F(2\beta)$ agrees
+with the sign of
+\[
+  (3-14\beta)\Phi_2(\beta^2)+2\beta^2\Phi_3(\beta^2).
+\]
+At the two rational endpoints of the claimed enclosure, truncate each $\Phi_\nu$
+at $j=5$. Since $\beta^2<1/16$, the nonnegative tail is bounded by $16/15$
+times the $j=6$ term. Since $3-14\beta<0$ at both endpoints, the upper (lower)
+bound of the display uses the lower (upper) bound for $\Phi_2$ and the upper (lower)
+bound for $\Phi_3$. Inserting the corresponding bounds
+puts the last display in $(1.68,1.69)\times10^{-11}$ at the left endpoint and
+in $(-6.80,-6.79)\times10^{-10}$ at the right endpoint.
+\end{proof}
+
+The variational quotient used above is strict at positive tilt. In fact
+$-L_\kappa u_2=(3+\kappa u_1)u_2$, because the spherical gradient is the
+orthogonal projection of the coordinate gradient onto the tangent space.
+The function $u_2$ is therefore not a first eigenfunction when $\kappa>0$.
+At $\beta_c$ even the exact one-link gap at the witness gives a negative matrix
+quotient, so by continuity of $\kappa\mapsto\rho(\kappa)$ the reach of the
+configuration-dependent test is strictly smaller than $\beta_c$; we retain
+$\beta_c$ in Proposition~\ref{prop:ceiling} because it admits the elementary
+closed-form Bessel expression and exact rational enclosure above. The reach of
+the uniform scalar criterion is determined in Proposition~\ref{prop:scalar}.
+For the configuration-dependent test the results here bound the reach between
+$3/14$ and $\beta_c$ without determining it. The bounds concern this application
+of conditional Poincar\'e to the original link variables.
+
+\appendix
+
+\section{The spherical von Mises--Fisher gap}\label{app:vmf}
+
+We give the ground-state proof of the single-link estimate from
+\cite[Lemma~5.1]{BB}, using smooth spherical eigenfunctions to handle the endpoints.
+
+\begin{proposition}[{\cite[Lemma~5.1]{BB}}]\label{prop:vmf}
+For every $\kappa\ge0$ and unit vector $\hat e\in\R^4$, the probability measure
+$\nu_\kappa\propto e^{\kappa\langle u,\hat e\rangle}\dd\sigma(u)$ on the unit sphere $S^3$ has spectral gap at
+least $3$: every nonzero eigenvalue of $-L_\kappa$,
+$L_\kappa=\Delta_{S^3}+\kappa\langle\nabla\langle u,\hat e\rangle,\nabla\,\cdot\,\rangle$, is at least $3$.
+\end{proposition}
+
+\begin{proof}
+Let $\theta\in[0,\pi]$ be the angle from $\hat e$ and $\omega\in S^2$ the remaining coordinate. Then
+$\dd\nu_\kappa\propto w(\theta)\,\dd\theta\,\dd\omega$ with $w=\sin^2\theta\,e^{\kappa\cos\theta}$, and
+\[
+  L_\kappa=\partial_\theta^2+b\,\partial_\theta+\sin^{-2}\theta\,\Delta_{S^2},\qquad b=\frac{w'}{w}=2\cot\theta-\kappa\sin\theta .
+\]
+This formula follows from the polar metric $\dd\theta^2+\sin^2\theta\,g_{S^2}$
+and the derivative of the tilt potential. Project a smooth eigenfunction
+with eigenvalue $\lambda$ of $-L_\kappa$ onto the spherical harmonics of
+$S^2$. Each coefficient $g(\theta)$ of degree $\ell$ satisfies
+$\mathcal A_\ell g=\lambda g$ with
+\[
+  \mathcal A_\ell g=-w^{-1}(wg')'+\ell(\ell+1)\sin^{-2}\theta\;g .
+\]
+The coefficients are integrals of the eigenfunction evaluated at
+$(\cos\theta,\sin\theta\,\omega)$ against the harmonics, hence are smooth up to
+both poles. At either pole the integrand before multiplication by the harmonic
+is independent of $\omega$. Thus $g$ vanishes at both poles for $\ell\ge1$.
+For degree zero the average is even in the distance parameter at each pole,
+since reflecting that parameter changes $\omega$ to $-\omega$ in the average.
+
+Let $\psi=\sin\theta\,e^{a\kappa\cos\theta}$ with $a\in\R$.
+It satisfies $\psi'/\psi=\cot\theta-a\kappa\sin\theta$ and
+$\psi''/\psi=-1-3a\kappa\cos\theta+a^2\kappa^2\sin^2\theta$.
+Substituting in $\mathcal A_1$ gives
+\begin{equation}\label{eq:barta}
+  \frac{\mathcal A_1\psi}{\psi}=3+(5a+1)\kappa\cos\theta-a(a+1)\kappa^2\sin^2\theta .
+\end{equation}
+
+\emph{Ground-state substitution.} For the potentials $q$ below we have $q=O(\sin^{-2}\theta)$
+near the endpoints. If $f$ is smooth on $[0,\pi]$ and vanishes at both endpoints,
+then $h=f/\psi$ is smooth up to the endpoints, since $\psi$ has a simple zero at each.
+Write $I_\varepsilon=[\varepsilon,\pi-\varepsilon]$. Expanding the derivative
+of $f=\psi h$ and integrating by parts there gives
+\[
+  \int_{I_\varepsilon} f'^2w\,\dd\theta
+  =\int_{I_\varepsilon}\psi^2h'^2w\,\dd\theta
+   -\int_{I_\varepsilon}(w\psi')'\psi h^2\,\dd\theta
+   +[w\psi'\psi h^2]_{\varepsilon}^{\pi-\varepsilon}.
+\]
+The boundary term is $O(\varepsilon^3)$ because $w$ vanishes quadratically
+and $\psi$ linearly. Since $q=O(\sin^{-2}\theta)$ and $f=O(\sin\theta)$,
+the potential term is integrable. Adding it and taking $\varepsilon\to0$ gives
+\begin{equation}\label{eq:gst}
+  \int_0^\pi\bigl(f'^2+qf^2\bigr)w\,\dd\theta
+  =\int_0^\pi\psi^2h'^2w\,\dd\theta
+   +\int_0^\pi\frac{-w^{-1}(w\psi')'+q\psi}{\psi}\,f^2w\,\dd\theta .
+\end{equation}
+
+\emph{Degree $\ell\ge1$.} Consider a nonzero coefficient $g$ of degree $\ell\ge1$.
+The endpoint conditions just proved give $g=O(\sin\theta)$. Multiplying $\mathcal A_\ell g=\lambda g$ by $gw$ and integrating by parts
+(the boundary term $wgg'$ vanishes), then using $\ell(\ell+1)\ge2$ and \eqref{eq:gst} with
+$q=2\sin^{-2}\theta$, $f=g$,
+\[
+  \lambda\int g^2w=\int\bigl(g'^2+\ell(\ell+1)\sin^{-2}\theta\,g^2\bigr)w\ge\int\frac{\mathcal A_1\psi}{\psi}\,g^2w .
+\]
+With $a=-\tfrac15$, \eqref{eq:barta} is $3+\tfrac4{25}\kappa^2\sin^2\theta$.
+This gives $\lambda\ge3$, with a strict inequality for $\kappa>0$ because
+the integral of $\sin^2\theta\,g^2w$ is positive.
+
+\emph{Degree $\ell=0$.} Let $g$ be a nonconstant eigenfunction depending on $\theta$ only,
+$-g''-bg'=\lambda g$. The evenness at each pole makes $h_0:=g'$
+vanish there, with $h_0=O(\sin\theta)$. Also $h_0\not\equiv0$. Differentiating the
+equation, $-h_0''-bh_0'-b'h_0=\lambda h_0$, and $-b'=2\sin^{-2}\theta+\kappa\cos\theta$. Multiplying by $h_0w$ and
+integrating by parts as before, then using \eqref{eq:gst} with $q=2\sin^{-2}\theta+\kappa\cos\theta$, $f=h_0$,
+\[
+  \lambda\int h_0^2w=\int\bigl(h_0'^2+(2\sin^{-2}\theta+\kappa\cos\theta)h_0^2\bigr)w
+  \ge\int\Bigl(\frac{\mathcal A_1\psi}{\psi}+\kappa\cos\theta\Bigr)h_0^2w .
+\]
+By \eqref{eq:barta} the bracket is $3+(5a+2)\kappa\cos\theta-a(a+1)\kappa^2\sin^2\theta$.
+At $a=-\tfrac25$ it equals $3+\tfrac6{25}\kappa^2\sin^2\theta$.
+As before, $\lambda\ge3$, strictly if $\kappa>0$. For a nonconstant eigenfunction
+($\lambda>0$), either some harmonic coefficient of degree $\ell\ge1$ is nonzero
+or the $\ell=0$ coefficient is nonconstant, so this covers all
+positive eigenvalues. For $\kappa=0$ the coordinate functions give equality,
+since the restrictions of the degree-one harmonic polynomials to $S^3$
+have eigenvalue $3$ for $-\Delta_{S^3}$.
+\end{proof}
+
+\section{Numerical illustrations and reproducibility}\label{app:num}
+
+The estimates and the parity obstruction follow from the analytic proofs.
+The reproduction guide documents three exploratory scripts under \path{reproduction/scripts/} for
+illustrations at $\beta=1$; they print diagnostics and impose no thresholds on the printed eigenvalues: a
+random-face script evaluates the
+two semidefinite remainders and the centre-negation identity, a lattice sign script examines the centre field
+on $2^4$ and $4^4$, and the parity script evaluates the explicit fields of Section~\ref{sec:parity} (for
+example, on $3\times3\times2\times2$ it returns a zero numerical residual for the displayed eigenvector and
+$14.000000000000$ for the largest computed eigenvalue). To provide a discriminating pass/fail verification gate
+alongside these unmodified illustrations, \path{reproduction/verify_illustrations.py} enforces explicit
+runtime thresholds (active under both \texttt{python3} and \texttt{python3 -O}) covering the $2{,}000$-plaquette
+face/negation test, full-lattice centre negation on $2^4$, the explicit $+14\beta$ parity witnesses on $2^4$,
+$3\times 2^3$, $3\times 3\times 2\times 2$, $5\times3\times2\times4$ and $3\times5\times4\times2$, and the exact Python \texttt{Fraction} rational series enclosure
+of $\beta_c$ in Proposition~\ref{prop:ceiling}; its \texttt{--self-test} mode verifies that the gate rejects an
+inverted closing corner twist ($-R$), a broken centre-negation field $\tau$, and a mutated parity witness.
+Commands, dependencies, checksums (\path{reproduction/SHA256SUMS}), and recorded outputs are given in
+\path{reproduction/README.md}.
+
+\section*{Data and code availability}
+
+The reproducibility materials include illustration scripts, recorded outputs, and a verification gate in \path{reproduction/}.
+They accompany this paper as supplementary material. The 3DA-QUASAR software is proprietary and is not part of
+them; none of the checks requires it.
+The scripts require Python~3.12+ and \texttt{NumPy >= 2.0}~\cite{Harris20}
+(the exact rational $\beta_c$ check itself uses only \texttt{fractions} and \texttt{math}). The verification gate
+\path{reproduction/verify_illustrations.py} has been verified in both normal and \texttt{-O} modes; the preserved
+exploratory scripts use \texttt{assert} and are run without \texttt{-O}.
+
+\section*{Author contributions and AI use disclosure}
+
+Claude Opus~5 and Claude Opus~5.5 derived the signed conditional-gap criterion and its application to the Wilson measure, the one-plaquette spectrum, the face inequality, the $14\beta$ bound, the parity obstruction and the variational ceiling, and compared the bound with the estimate of Bhattacharjee and Bhattacharya. GPT-6 checked the criterion and the signed form, repaired the proof for the zonal trial function and derived a gradient-localisation bound; GPT-5 derived a weighted form of the criterion. GPT-6 Astra audited the norm bound, the parity obstruction and the comparison of normalisations. Gemini~4 Argon replayed the numerical checks. Claude Fable~5.2 selected and scoped the results, wrote a first draft and carried out the final audit and corrections, including Remark~\ref{rem:odd}. GPT-6.2 Astra directed the completion of the manuscript and reviewed it adversarially. GPT-6.2 Sol wrote the manuscript, including the proof of the criterion on compact factors, the proof of the single-link gap and the exact enclosure of $\beta_c$, checked the bibliography and re-derived the final corrections. Claude Opus~5.5, Gemini~4 Neon and Gemini~4 Hydrogen audited the manuscript; Gemini~4 Neon also revised it and wrote the verification gate. DeepSeek~4.1 Flash rebuilt the paper and re-ran its checks in a clean environment. The OpenAI models were used through Codex. The record by research session is in \path{AI_PROVENANCE.md} of the supplementary material.
+
+Marco Brini developed 3DA-QUASAR, supervised and facilitated the research, and financed it.
+
+{\small
+\def\thanks#1{}
+\renewcommand{\arraystretch}{1.14}
+\noindent\begin{tabular}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Contributor} & \textbf{Contribution}\\
+\midrule
+Claude Opus~5 (Anthropic) & gap criterion, plaquette spectrum and Hessian lower bound\\
+Claude Opus~5.5 (Anthropic) & two-sided Hessian bound, parity and manuscript audit\\
+GPT-6 (OpenAI) & check of the criterion; proof repair; localisation bound\\
+GPT-5 (OpenAI) & weighted form of the criterion\\
+GPT-6 Astra (OpenAI) & audit of the norm bound and the parity obstruction\\
+Gemini~4 Argon (Google) & replay of the numerical checks\\
+Claude Fable~5.2 (Anthropic) & selection and scope; first draft; final audit\\
+GPT-6.2 Astra (OpenAI) & direction of the manuscript; adversarial review\\
+GPT-6.2 Sol (OpenAI) & manuscript drafting and bibliography verification\\
+Gemini~4 Neon (Google) & audit and revision; verification gate\\
+Gemini~4 Hydrogen (Google) & audit of the manuscript\\
+DeepSeek~4.1 Flash (DeepSeek) & clean rebuild and rerun of the checks\\
+Marco Brini & 3DA-QUASAR development, research supervision and facilitation, and funding\\
+\\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Funding and competing interests}
+
+\noindent\textbf{Funding.} This research was financed privately by Marco Brini; no external funding was received.
+\par\noindent\textbf{Competing interests.} Marco Brini developed and owns 3DA-QUASAR and may have a commercial interest in it. He has no interest in any provider of the AI models listed in the disclosure.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

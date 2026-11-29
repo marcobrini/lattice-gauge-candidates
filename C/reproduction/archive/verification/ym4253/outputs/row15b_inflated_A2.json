@@ -1,0 +1,54 @@
+{
+ "file": "verification/ym1925/irr_D3_L4_A2.npy",
+ "D": 3,
+ "L": 4,
+ "n": 576,
+ "slice_dim": 384,
+ "gauge_rank": 192,
+ "W": 4.28881115390786,
+ "grad_norm_ub": 3.879645571939178e-15,
+ "grad_float_vs_iv": 6.523903920255056e-16,
+ "gauge_grad_float": 1.1533966470786285e-15,
+ "hess_iv_vs_fd": 3.409632576278909e-10,
+ "hess_times_gauge": 1.5543122344752192e-15,
+ "gauge_tangent_rel_err": 1.4863171275796825e-06,
+ "H_radius_max": 8.777966545734906e-16,
+ "errA_frob": 1.4494631674600963e-10,
+ "eig_absmin_float": 0.0006675782460907977,
+ "index_float": 5,
+ "delta": 0.0003,
+ "inertia": {
+  "-1": {
+   "ok": true,
+   "neg": 5,
+   "min_margin": 0.0009585213105325107
+  },
+  "1": {
+   "ok": true,
+   "neg": 5,
+   "min_margin": 0.00035852331262225596
+  }
+ },
+ "inertia_ok": true,
+ "normQ_ub": 1.0000000000028717,
+ "beta": 3333.3333333333335,
+ "eta": 1.2932151906501064e-11,
+ "K": 32.000000003586315,
+ "h": 1.3794295368480427e-06,
+ "kantorovich_ok": true,
+ "existence_radius": 2.5864303813076402e-11,
+ "transversality_gram_min_float": 0.09613157066414231,
+ "transversality_ok": true,
+ "irreducible_gram_min_float": 0.5767894239848714,
+ "irreducible_ok": true,
+ "irreducible_stab_sv_float": [
+  0.7594665390817913,
+  0.7594665390817924
+ ],
+ "maxangle_float": 0.2738921208811382,
+ "maxangle_ub_certified": 0.2738921210880638,
+ "radius_2pi_over_L2": 0.39269908169872414,
+ "maxangle_ub_over_radius": 0.6974605591214289,
+ "seconds_iv": 4.691916227340698,
+ "seconds": 7.252562522888184
+}

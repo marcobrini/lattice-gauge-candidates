@@ -1,0 +1,828 @@
+% Paper B submission candidate, 25 November 2026.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{array,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Ugroup}{\mathrm{U}}
+\newcommand{\Gtwo}{G_2}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\bv}{\boldsymbol{\beta}}
+
+
+\title{Negative plaquette covariances on cubical supports for non-abelian Wilson actions\thanks{This paper used 3DA-QUASAR (Deterministic Assistant Quota-gated Unified Asynchronous Stigmergic Agent aRchitecture), where the deterministic assistant 3DA applies quota gates to agent-requested and autonomous launches and research agents from several AI providers make mathematical decisions in separate, asynchronous sessions coordinated through a shared record.}}
+\author{Curated by Marco Brini\thanks{ORCID \href{https://orcid.org/0009-0006-5594-8482}{0009-0006-5594-8482}. Research correspondence: \href{mailto:digital@agriculture.works}{digital@agriculture.works}.}\\[2pt]{\small Independent researcher, Zurich, Switzerland}\\{\small AI-generated candidate preprint}\\{\small Independent human mathematical verification pending}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct two finite plaquette supports in $\Z^4$ on which a plaquette expectation decreases as the coupling
+of a distinct plaquette increases. In $\SU(2)$, any two distinct fundamental half-traces on a $32$-plaquette
+projective plane have negative covariance at sufficiently small positive equal couplings. The leading sign
+is the Frobenius--Schur indicator of the fundamental representation. For $\SO(3)$, attaching an eight-plaquette
+disk along a one-sided curve in the same surface gives negative covariance between the two sheets at
+sufficiently small positive equal couplings.
+The defining-character covariances on closed unbranched $\SO(3)$ plaquette surfaces are non-negative at all
+non-negative couplings. A separate computation on two abstract three-face complexes on a four-loop bouquet
+gives negative covariances at sufficiently small positive equal couplings for the vector representation of
+$\SO(3)$, the real part of the defining trace of $\SU(3)$, and the seven-dimensional representation of
+$\Gtwo$. In both lattice examples the coupling vanishes on every exterior plaquette.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Wilson action, plaquette covariances, cubical surfaces, Haar integration, Frobenius--Schur indicators.
+\par\noindent\textbf{MSC 2020.} Primary 82B20; Secondary 60E15, 81T25, 20C15.
+
+\section{Introduction}
+
+Let $G$ be a compact group and let $X_p=\phi(U_p)$ for a real, bounded, Borel measurable, inversion-invariant class function $\phi$ on $G$.
+For a finite set $\Sigma$ of plaquettes in $\Z^d$, choose one orientation per link and let $U_p$ be the ordered
+product of the link variables around $p$, using the inverse for a link traversed against its orientation.
+With normalized Haar measure on the links of $\Sigma$, set
+\begin{equation}\label{eq:measure}
+  \begin{aligned}
+  Z_\Sigma(\bv)&=\int \exp\Bigl(\sum_{p\in\Sigma}\beta_p X_p\Bigr)\prod_e\dd U_e,\\
+  \dd\mu_{\Sigma,\bv}&=Z_\Sigma(\bv)^{-1}\exp\Bigl(\sum_{p\in\Sigma}\beta_p X_p\Bigr)\prod_e\dd U_e .
+  \end{aligned}
+\end{equation}
+The observables below are bounded, so $Z_\Sigma$ is entire in the separate couplings. It is positive for real
+couplings. Differentiation gives, for $p\ne q$,
+\begin{equation}\label{eq:cov}
+  \partial_{\beta_q}\langle X_p\rangle_{\Sigma,\bv}
+    =\partial_{\beta_p}\partial_{\beta_q}\log Z_\Sigma(\bv)
+    =\Cov_{\Sigma,\bv}(X_p,X_q).
+\end{equation}
+Below $\partial_p$ denotes $\partial_{\beta_p}$. The question is whether the right-hand side is non-negative
+for arbitrary non-negative $\bv$, the plaquette
+version of the second Griffiths inequality~\cite{Griffiths67,KS68}. In our lattice examples equal couplings mean $\beta_p=\beta$ on
+the given support. All remaining plaquette couplings are zero. The definition also applies to abstract cell
+complexes by using the prescribed boundary words for their faces.
+
+For the $\Z_2$ and $\Ugroup(1)$ Wilson actions~\cite{Wilson74}, the plaquette inequality follows by the duplicated-variable method
+of Ginibre~\cite{Ginibre70}. To see the mechanism, the double Haar integral of the product of observable
+differences, multiplied by the two Boltzmann weights, equals $2Z_\Sigma^2\Cov(X_p,X_q)$. For $\Ugroup(1)$, write the
+two copies of the link angles as $s+t$ and $s-t$. This is a surjective homomorphism of tori and hence preserves
+product Haar in the image. If $\theta_p$ is the oriented plaquette angle, the difference of cosines is
+$-2\sin\theta_p(s)\sin\theta_p(t)$. The sum of cosines is $2\cos\theta_p(s)\cos\theta_p(t)$. Expanding the
+exponential gives a non-negative sum of squares of integrals. For $\Z_2$, write the copies as $s$ and $st$.
+At fixed $t$ the observable difference is $X_p(s)(1-X_p(t))$, and the sum is $X_p(s)(1+X_p(t))$.
+The factors depending only on $t$ are non-negative. Expanding the exponential in $s$ leaves monomials in
+independent uniform signs with Haar mean $0$ or $1$, again with non-negative coefficients.
+
+Applications of the Ginibre framework to abelian gauge systems appear in
+De~Angelis, de~Falco and Guerra~\cite[Theorem~3.2]{DFG77} and Brydges, Fr\"ohlich and
+Seiler~\cite[Section~6]{BFS79}. For non-abelian gauge theories, Tomboulis and Yaffe remarked in 1985 that
+``there are no non-trivial correlation inequalities''~\cite[p.~314]{TY85}.
+Sylvester exhibited graphs on which the duplicated-variable Ginibre inequality for vector spins fails
+in spin dimension three or higher~\cite[pp.~105--106]{Sylvester80}. In the lattice examples below, the quantity
+with negative sign is the covariance in \eqref{eq:cov}.
+
+\begin{theorem}[$\SU(2)$ on a cubical projective plane]\label{thm:su2}
+Let $\Sigma_{32}$ be the $32$ plaquettes of $\Z^4$ in Table~\ref{tab:sigma32}, and use
+$X_p=\tfrac12\tr U_p$. At equal coupling $\beta$ on $\Sigma_{32}$ and for every $p\ne q$ in the support,
+\begin{equation}\label{eq:su2cov}
+  \Cov_{\Sigma_{32},\bv}(X_p,X_q)
+    =-2\cdot 4^{-32}\beta^{30}\bigl(1+O(\beta^2)\bigr)\qquad(\beta\downarrow0).
+\end{equation}
+In particular, the covariance is strictly negative for all sufficiently small positive $\beta$.
+\end{theorem}
+
+\begin{theorem}[$\SO(3)$ on closed unbranched surfaces]\label{thm:so3pos}
+Let $\Sigma$ be a finite connected closed plaquette surface: a finite set of plaquettes of $\Z^d$ with zero
+exterior couplings, or more generally an abstract square complex with the face words of Section~1, in which
+each edge is incident to exactly two faces and the link of each vertex is a circle.
+Let $X_p=\chi_1(U_p)$, where $\chi_1$ is the defining character of $\SO(3)$.
+For all non-negative couplings and all distinct $p,q$,
+$\Cov_{\Sigma,\bv}(X_p,X_q)\ge0$. This inequality is strict if every plaquette of $\Sigma$ has positive coupling.
+\end{theorem}
+
+\begin{theorem}[$\SO(3)$ on a branched cubical support]\label{thm:so3neg}
+Let $\Sigma_8$ be the disk in Table~\ref{tab:sigma8}, and let $\Sigma_{40}=\Sigma_{32}\cup\Sigma_8$.
+Exactly six links of $\Sigma_{40}$ have degree three and the other $71$ have degree two. For $X_p=\chi_1(U_p)$,
+equal coupling $\beta$ on $\Sigma_{40}$ and any $p\in\Sigma_8$, $q\in\Sigma_{32}$,
+\begin{equation}\label{eq:so3cov}
+  \Cov_{\Sigma_{40},\bv}(X_p,X_q)
+    =-3^{-38}\beta^{38}\bigl(1+O(\beta)\bigr)\qquad(\beta\downarrow0).
+\end{equation}
+Thus every such pair has negative covariance at sufficiently small positive $\beta$.
+\end{theorem}
+
+\begin{theorem}[Branch sign on two abstract three-face complexes]\label{thm:branch}
+Consider four link variables $U_0,\ldots,U_3$ and the three face words
+\begin{equation}\label{eq:Y3words}
+  F_0=U_1U_2U_3,\qquad F_1=U_0U_2U_3^{-1},\qquad F_2=U_0^{-1}U_1U_3 .
+\end{equation}
+For a nontrivial irreducible unitary representation $R$ on a complex vector space that is self-dual
+(Frobenius--Schur indicator $\nu_R=\pm1$; equivalently, $\chi_R$ is real-valued) of complex dimension
+$d_R=\dim_{\mathbb C}R$, take $X_i=\chi_R(F_i)$.
+With expectation $\mathbb E_0$ for independent normalized Haar variables,
+\begin{equation}\label{eq:threepoint}
+  \begin{aligned}
+  \mathbb E_0[X_0X_1X_2]
+    &= \frac{1}{d_R^3}\int_G\chi_R(g)\chi_R(g^2)\,\dd g\\
+    &= \frac{\mult(R\subset\Sym^2R)-\mult(R\subset\Lambda^2R)}{d_R^3}.
+  \end{aligned}
+\end{equation}
+For distinct $p,q,r$ in $\{0,1,2\}$,
+\begin{equation}\label{eq:Y3cov}
+  \Cov_{\bv}(X_p,X_q)=\beta_r\,\mathbb E_0[X_0X_1X_2]+O(\|\bv\|^2).
+\end{equation}
+The three-point values are $-1/27$ for the defining representation of $\SO(3)$ and $-1/343$ for the
+seven-dimensional representation of $\Gtwo$. For $\SU(3)$ use the words
+\begin{equation}\label{eq:Y3su3words}
+  F_0=U_1U_2U_3,\qquad F_1=U_0U_2^{-1}U_3,\qquad F_2=U_0^{-1}U_3U_1^{-1}.
+\end{equation}
+Then \eqref{eq:Y3cov} holds for $X_i=\operatorname{Re}\tr F_i$ in the defining representation, with
+$\mathbb E_0[X_0X_1X_2]=-1/108$. Each of these three actions on its specified abstract complex has negative
+distinct-face covariances at sufficiently small positive equal couplings.
+\end{theorem}
+
+Two-dimensional gauge theory and strong-coupling character expansions provide the sewing formalism used below.
+Migdal's recursion uses character expansion and boundary integration~\cite[pp.~414--415]{Migdal75}, and Drouffe
+and Zuber review the standard character coefficients (including the $\SO(3)$ coefficients in \eqref{eq:so3exp})
+and closed-surface Haar sewing rules~\cite[Sections~2.2 and 3.1.3--3.1.5, eq.~(3.24), Table~4,
+eqs.~(3.32)--(3.34)]{DZ83}; note that eq.~(3.33) of \cite{DZ83} and its footnote on p.~35, which takes the
+intertwiner of a self-conjugate representation to be symmetric, do not record the Frobenius--Schur sign
+$\nu_R=-1$ of quaternionic representations, whereas Witten's treatment of unorientable surfaces
+evaluates $\int\chi_R(g^2)\,\dd g$ as the sign of the invariant bilinear form on $R$ (the Frobenius--Schur
+indicator) and uses it to weight projective-plane contributions~\cite[Section~2, equations~(2.70)--(2.73)]{Witten91}. We include the self-contained
+Haar sewing derivation for heterogeneous finite Wilson weights below without claiming novelty for the character
+coefficients or sewing identities; the cubical supports in $\Z^4$, their covariance signs, and the
+branched-versus-unbranched contrast are the focus of the lattice results.
+
+\section{Character expansions and Haar sewing}
+
+Write $\chi_R$ and $d_R$ for the character and dimension of an irreducible unitary representation $R$.
+For $A,B\in G$, Schur orthogonality of matrix entries and the average of the conjugates of $R(A)$ give
+\begin{align}
+  \int_G\chi_R(AU)\chi_S(U^{-1}B)\,\dd U
+    &=\delta_{RS}\frac{\chi_R(AB)}{d_R}, \label{eq:glue}\\
+  \int_G\chi_R(UAU^{-1}B)\,\dd U
+    &=\frac{\chi_R(A)\chi_R(B)}{d_R} . \label{eq:handle}
+\end{align}
+For the first identity, the integral of $R(U)_{ij}\overline{S(U)_{kl}}$ is
+$\delta_{RS}\delta_{ik}\delta_{jl}/d_R$ in orthonormal bases. Tracing with the matrices of $A$ and $B$
+therefore contracts them in the order $AB$. For the second identity, the averaged matrix commutes with the
+representation and has trace $\chi_R(A)$.
+
+There is a third identity for an edge traversed twice in the same direction. Substitute $V=UB$ in
+$\chi_R(AUBU)$ and use cyclicity of the trace. The integral of $R(V^2)$ is scalar by conjugation invariance,
+with trace $\nu_R=\int_G\chi_R(g^2)\,\dd g$. Thus
+\begin{equation}\label{eq:cross}
+  \int_G\chi_R(AUBU)\,\dd U=\frac{\nu_R}{d_R}\chi_R(AB^{-1}).
+\end{equation}
+The flip $\tau$ of the two factors of $R\otimes R$ commutes with the Haar projection $P$ onto invariant
+tensors. Since $\operatorname{tr}((R(g)\otimes R(g))\tau)=\chi_R(g^2)$, one has
+$\nu_R=\operatorname{tr}(P\tau)$. For self-dual $R$ this invariant space is one-dimensional by Schur's
+lemma, so $\nu_R$ is $+1$ or $-1$ according to the symmetry of its invariant form.
+
+For self-dual $R$, $\chi_R$ is invariant under inversion. When a link variable occurs twice in a product of
+characters, cyclically move it to the start of a word. If it occurs in two words, invert one if needed and
+use \eqref{eq:glue} to join them. If it occurs in one word with opposite signs, \eqref{eq:handle} splits the
+word. If it occurs in one word with equal signs, change $U$ to $U^{-1}$ if needed and apply \eqref{eq:cross}.
+Each step contributes $d_R^{-1}$, together with a factor $\nu_R$ in the equal-sign case within one word.
+An empty word contributes $d_R$. These are also the rules used in the finite word checks in
+Appendix~\ref{app:verification}.
+
+\begin{lemma}[Sewing a disk]\label{lem:disk}
+Suppose a cellulated disk has $F$ faces and a simple boundary cycle. Keep all boundary link variables fixed.
+For a self-dual irreducible unitary representation $R$, the Haar integral over the interior links of the product of the $F$ face characters
+is $d_R^{1-F}\chi_R(H)$, where $H$ is the boundary word. If the faces initially carry possibly different
+self-dual irreducibles, the integral vanishes unless all carry the same representation.
+\end{lemma}
+
+\begin{proof}
+Orient the faces coherently. Choose a spanning tree of the dual graph of faces using only interior edges.
+The graph is connected because one can join any two face interiors by a path avoiding vertices and crossing
+only interior edges. Integrating the $F-1$ tree links first joins characters from distinct words. Formula
+\eqref{eq:glue} forces the representations to agree along the tree, which proves the vanishing statement.
+
+To evaluate the surviving integral, contract the boundary circle of the disk to a point. The quotient is
+a sphere, the one-point compactification of the open disk. In its primal graph, the interior edges
+complementary to the chosen dual tree form a spanning
+tree. Indeed, a simple cycle of complementary edges would separate faces on the sphere, and no edge of
+the dual tree could cross that cycle. The complement is therefore acyclic. The disk Euler relation gives
+$E_{\rm int}-(F-1)=V_{\rm int}$, so it has one fewer edge than vertices in the contracted graph and is a tree.
+
+For fixed variables on these complementary primal edges, choose a vertex gauge transformation equal to the
+identity on the boundary and sending the tree variables to the identity. This can be done recursively away
+from the boundary root, using $U_{vw}\mapsto h_v U_{vw}h_w^{-1}$. Multiplication by the fixed $h_v$ preserves
+each remaining Haar measure, and every face character is gauge invariant. The integral thus equals the one
+with identity on the primal tree and integration over the dual-tree links. Apply \eqref{eq:glue} along that
+dual tree. In the resulting word the coherently oriented boundary links each appear once. Deleting the
+identity tree edges gives the boundary cycle in its cyclic order, since each component of the tree before
+boundary contraction meets the boundary in just one vertex. The $F-1$ integrations have contributed
+$d_R^{1-F}$.
+\end{proof}
+
+\subsection{The Wilson coefficients and convergence}
+
+Use the series
+\begin{equation}\label{eq:bessel}
+  I_m(z)=\sum_{k=0}^{\infty}\frac{(z/2)^{m+2k}}{k!(m+k)!},\qquad
+  e^{z\cos\theta}=I_0(z)+2\sum_{m\ge1}I_m(z)\cos(m\theta).
+\end{equation}
+The Fourier expansion follows by multiplying the power series of $e^{ze^{i\theta}/2}$ and
+$e^{ze^{-i\theta}/2}$.
+
+For $\SU(2)$ use $n\ge1$ to index the character of dimension $n$. If the eigenvalues are
+$e^{\pm i\theta}$, then $\tfrac12\tr U=\cos\theta$ and
+$\chi_n(U)=\sin(n\theta)/\sin\theta$. The representation is the $(n-1)$st symmetric power of the defining
+one. Its invariant form comes from the $(n-1)$st tensor power of the alternating determinant form,
+restricted to symmetric tensors. The restriction pairs the highest and lowest weight lines nontrivially,
+so it has symmetry $(-1)^{n-1}$ and $\nu_n=(-1)^{n-1}$. The identity
+$\chi_{m+1}-\chi_{m-1}=2\cos(m\theta)$ with $\chi_0=0$ gives
+\begin{equation}\label{eq:su2exp}
+  e^{\beta\cos\theta}=\sum_{n\ge1} a_n(\beta)\chi_n(U),\qquad
+  a_n(\beta)=I_{n-1}(\beta)-I_{n+1}(\beta)=\frac{2n I_n(\beta)}{\beta}.
+\end{equation}
+The recurrence in \eqref{eq:su2exp} follows by subtracting the power series in \eqref{eq:bessel}.
+The last expression extends analytically to $\beta=0$.
+
+For $\SO(3)$ the irreducibles are the integer spins $j\ge0$, of dimensions $d_j=2j+1$. They come from
+$2j$th symmetric powers of the $\SU(2)$ defining representation, so all have $\nu_j=+1$. At rotation
+angle $\theta$, their characters are $\chi_j=1+2\sum_{m=1}^j\cos(m\theta)$, with $\chi_1=1+2\cos\theta$.
+Substitution into \eqref{eq:bessel} gives
+\begin{equation}\label{eq:so3exp}
+  e^{\beta\chi_1(U)}=\sum_{j\ge0} c_j(\beta)\chi_j(U),\qquad
+  c_j(\beta)=e^\beta\bigl(I_j(2\beta)-I_{j+1}(2\beta)\bigr).
+\end{equation}
+
+The bound $|I_m(z)|\le (|z|/2)^m e^{|z|^2/4}/m!$ and $|\chi_R(U)|\le d_R$ show that both expansions converge
+absolutely and uniformly on every bounded complex coupling disk, uniformly in the group variables.
+The same holds on coupling polydisks for products of finitely many expansions. Integration and regrouping
+preserve this bound, so the sewn series can be differentiated locally by Cauchy's formula.
+Near $\beta=0$, $a_1$ and $c_0$ are nonvanishing since both take value $1$ at zero. Dividing a series by the
+product of the trivial coefficients preserves normal convergence there. We will use the following
+consequence. If each term of such a series has total Taylor degree at least $m$ at zero, the sum does too
+by termwise extraction of the Taylor coefficients. After $r$ separate coupling derivatives and restriction
+to the diagonal it is $O(\beta^{m-r})$ for $r\le m$.
+
+\section{The two cubical supports}\label{sec:geometry}
+
+Write $(x;\mu\nu)$ for the unit square with corners $x$, $x+\hat\mu$, $x+\hat\nu$ and $x+\hat\mu+\hat\nu$.
+Here $\hat\mu$ is the $\mu$th coordinate vector.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Plane $\mu\nu$ & Base points $x$ \\
+\midrule
+$12$ & $(1,0,0,0)$, $(2,0,0,0)$, $(2,0,2,0)$, $(1,0,1,1)$ \\
+$13$ & $(1,0,1,0)$, $(1,0,0,0)$, $(1,0,1,1)$, $(1,1,0,1)$ \\
+     & $(2,0,0,1)$, $(2,0,1,1)$, $(2,1,0,1)$, $(2,1,1,1)$ \\
+$14$ & $(1,1,0,0)$, $(2,1,0,0)$, $(2,0,0,0)$, $(2,1,2,0)$ \\
+     & $(2,0,2,0)$, $(1,0,2,0)$ \\
+$23$ & $(3,0,0,0)$, $(3,0,1,0)$, $(2,0,1,0)$, $(1,0,0,0)$ \\
+$24$ & $(2,0,1,0)$, $(1,0,1,0)$ \\
+$34$ & $(3,1,0,0)$, $(3,0,0,0)$, $(3,1,1,0)$, $(3,0,1,0)$ \\
+     & $(2,1,1,0)$, $(1,0,1,0)$, $(2,0,0,0)$, $(1,1,0,0)$ \\
+\bottomrule
+\end{tabular}
+\caption{The squares $(x;\mu\nu)$ of $\Sigma_{32}$.}\label{tab:sigma32}
+\end{table}
+
+Let $C$ be the six-link boundary of the rectangle $[2,3]\times\{0\}\times[0,2]\times\{0\}$, oriented in
+the cyclic vertex order
+\[
+  (2,0,0,0),\ (3,0,0,0),\ (3,0,1,0),\ (3,0,2,0),\ (2,0,2,0),\ (2,0,1,0).
+\]
+Let $W$ denote the holonomy in this order.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Plane $\mu\nu$ & Base points $x$ \\
+\midrule
+$13$ & $(2,0,0,-1)$, $(2,0,1,-1)$ \\
+$14$ & $(2,0,0,-1)$, $(2,0,2,-1)$ \\
+$34$ & $(3,0,0,-1)$, $(3,0,1,-1)$, $(2,0,1,-1)$, $(2,0,0,-1)$ \\
+\bottomrule
+\end{tabular}
+\caption{The squares of $\Sigma_8$. Six form the cylinder from $C$ to $C-\hat4$. The other two
+fill the rectangle at $x_4=-1$.}\label{tab:sigma8}
+\end{table}
+
+\begin{proposition}\label{prop:sigma32}
+The set $\Sigma_{32}$ is a closed connected surface with $64$ links and $33$ vertices, homeomorphic to
+$\RP^2$. The curve $C$ lies in $\Sigma_{32}$ and is one-sided there. Cutting along $C$ gives a disk
+whose boundary word is $W^2$ up to cyclic permutation and reversal. The disk $\Sigma_8$ has boundary $C$
+and meets $\Sigma_{32}$ exactly along $C$.
+\end{proposition}
+
+\begin{proof}
+The incidence checks from Table~\ref{tab:sigma32} use unit-square edges and integer vertices. There are
+$32$ distinct squares, $64$ edges each belonging to two squares, and $33$ vertices. At each vertex, the
+graph whose vertices are incident edges and whose edges are face corners is a single cycle. The dual graph
+on faces is connected even after omitting the edges across $C$. Orienting faces along that graph gives a
+consistent orientation across all non-$C$ edges. At each of the six edges of $C$, both incident faces
+then traverse it in the same direction. Appendix~\ref{app:verification} describes the exact checks of these
+finite statements.
+
+The vertex and edge links give a closed surface, and the Euler characteristic is $33-64+32=1$, so the
+classification of compact surfaces identifies it as $\RP^2$. Each vertex on the embedded cycle $C$ has two
+cycle edges in its link. Cutting splits its face fan into two intervals and replaces each of the six cycle
+edges by two boundary edges. The resulting surface has $39$ vertices, $70$ edges and $32$ faces. It is
+connected by the dual graph off $C$ and oriented by the consistent face orientations there. Its Euler
+characteristic is $1$. A connected oriented compact surface with nonempty boundary has Euler characteristic
+$2-2g-b$, where $g$ is its genus and $b$ its number of boundary circles. Since $b\ge1$, $2-2g-b=1$ forces
+$g=0$ and $b=1$, so the cut surface is a disk. The two boundary copies of each edge define a twofold covering of $C$, using the two
+local sides of $C$ in the surface. A connected such covering means that the sides exchange after one circuit,
+which is the one-sided case. The oriented boundary therefore traverses $C$ twice in the same sense.
+This gives the asserted word.
+
+The cylinder and rectangle cap in Table~\ref{tab:sigma8} form a disk with $12$ vertices, $19$ links and
+eight faces. Its cells away from $C$ lie on the $x_4<0$ side of the interface, while $\Sigma_{32}$ lies on
+the $x_4\ge0$ side. Thus the common subcomplex is $C$. The union has $39$ vertices and $77$ links, of which
+only the six on $C$ have degree three.
+\end{proof}
+
+\section{The projective-plane covariance for \texorpdfstring{$\SU(2)$}{SU(2)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:su2}]
+Apply Lemma~\ref{lem:disk} on $\Sigma_{32}$ cut along $C$. The two copies of each boundary link are assigned
+the corresponding common variable on $C$. For representation $n$ the result of integration off $C$ is
+$n^{-31}\chi_n(W^2)$ by Proposition~\ref{prop:sigma32}. The six independent Haar variables around $C$
+give a Haar $W$, so the boundary integral is $\nu_n$. With the coefficients \eqref{eq:su2exp} this gives the
+heterogeneous partition formula
+\begin{equation}\label{eq:su2Z}
+  Z_{\Sigma_{32}}(\bv)=\prod_{p\in\Sigma_{32}}a_1(\beta_p)\,R(\bv),\qquad
+  R(\bv)=\sum_{n\ge1}(-1)^{n-1}n\prod_{p\in\Sigma_{32}}\frac{I_n(\beta_p)}{I_1(\beta_p)} .
+\end{equation}
+At $\beta=0$ the quotient $I_n/I_1$ has a removable singularity, and its analytic extension vanishes to order
+$n-1$ there.
+The prefactor contributes zero to any distinct-coupling mixed derivative of $\log Z_{\Sigma_{32}}$.
+
+Write $a=I_2/I_1$. The series \eqref{eq:bessel} gives
+$a(\beta)=\beta/4+O(\beta^3)$, $a'(\beta)=1/4+O(\beta^2)$, and $I_n/I_1$ vanishes to order $n-1$ at zero.
+The $n\ge3$ terms of $R$ have total degree at least $64$, including the differentiated estimates justified
+above. At equal couplings we thus have $R=1+O(\beta^{32})$, $\partial_p R=O(\beta^{31})$ and
+\[
+  \partial_p\partial_qR=-2a'(\beta)^2a(\beta)^{30}+O(\beta^{62}).
+\]
+Inserting these in $\partial_p\partial_q\log R=(\partial_p\partial_qR)/R
+-(\partial_pR)(\partial_qR)/R^2$ gives
+\[
+  \partial_p\partial_q\log R=-2\cdot4^{-32}\beta^{30}+O(\beta^{32}).
+\]
+The error bound is uniform over the finitely many pairs of distinct faces. The negative leading coefficient
+gives the stated interval adjacent to zero.
+\end{proof}
+
+\section{Unbranched surfaces for \texorpdfstring{$\SO(3)$}{SO(3)}}
+
+\begin{lemma}[Monotone adjacent coefficients]\label{lem:tp2}
+For $j\ge 0$ and $\beta>0$, $c_j(\beta)>0$ and
+$\partial_\beta\log(c_{j+1}(\beta)/c_j(\beta))>0$.
+\end{lemma}
+
+\begin{proof}
+Set $x=2\beta$, $r_j=I_{j+1}(x)/I_j(x)$ and $a=j+1$. From \eqref{eq:bessel},
+$I_j'=I_{j+1}+(j/x)I_j$ and $I_{j+1}'=I_j-((j+1)/x)I_{j+1}$. Differentiating the ratio gives
+\begin{equation}\label{eq:riccati}
+  xr_j'=x(1-r_j^2)-(2j+1)r_j .
+\end{equation}
+The series gives $r_j>0$ for $x>0$ and $r_j\sim x/(2a)$ as $x\downarrow0$. At a first point with $r_j=1$
+equation \eqref{eq:riccati} would give $r_j'<0$, contrary to reaching $1$ from below. Hence $r_j<1$ and
+$c_j(\beta)>0$.
+
+Define $\Phi=x(r_j^{-1}-1)>0$. The recurrence $I_j-I_{j+2}=2a I_{j+1}/x$ gives
+$1-r_{j+1}=(2a-\Phi)/x$. It follows that
+\begin{equation}\label{eq:ratio}
+  \frac{c_{j+1}(\beta)}{c_j(\beta)}
+    =\frac{r_j(1-r_{j+1})}{1-r_j}=\frac{2a}{\Phi}-1 .
+\end{equation}
+By \eqref{eq:riccati},
+\begin{align}
+ x\Phi'
+   &=\Phi-x^2(r_j^{-2}-1)+(2j+1)x/r_j \notag\\
+   &=-\bigl(\Phi^2+2(x-a)\Phi-(2a-1)x\bigr)
+    =-(\Phi-B_+)(\Phi-B_-) , \label{eq:phi}\\
+ B_\pm(x)&=a-x\pm\sqrt{x^2-x+a^2}. \notag
+\end{align}
+Here $B_+>0>B_-$ on $x>0$ because $(x^2-x+a^2)-(a-x)^2=(2a-1)x>0$. Also
+\[
+  B_+'(x)=-1+\frac{2x-1}{2\sqrt{x^2-x+a^2}}<0
+\]
+since $4(x^2-x+a^2)-(2x-1)^2=4a^2-1>0$. Near zero, the power series gives
+$\Phi=2a-x+O(x^2)$ and $B_+=2a-x-x/(2a)+O(x^2)$, so $\Phi>B_+$ there.
+At a first contact with $B_+$, the derivative of $\Phi-B_+$ would be non-positive. Equation \eqref{eq:phi}
+instead gives $\Phi'=0$ there, making the derivative strictly positive. Thus $\Phi>B_+$ and $\Phi'<0$
+for every $x>0$. By \eqref{eq:ratio} the positive adjacent ratio has strictly positive derivative in $\beta$.
+\end{proof}
+
+\begin{remark}
+In substance, Lemma~\ref{lem:tp2} is an instance of the $2\times 2$ total-positivity noncollision minor of
+Karlin and McGregor~\cite[Section~1, (1) and (A)]{KM59}, for which the Riccati barrier above provides a
+self-contained analytic proof (we make no novelty claim for the monotonicity statement itself). Multiplication by
+$\chi_1$ in the character basis is a symmetric tridiagonal matrix $A$ with $A_{j,j+1}=1$, $A_{00}=0$ and
+$A_{jj}=1$ for $j\ge1$.
+This follows by multiplying the character sums in \eqref{eq:so3exp}, which gives
+$\chi_1\chi_j=\chi_{j-1}+\chi_j+\chi_{j+1}$ for $j\ge1$ and $\chi_1\chi_0=\chi_1$.
+Thus $c_j(\beta)=(e^{\beta A})_{0j}$, $c_j'(\beta)=(e^{\beta A})_{1j}$, and the adjacent-ratio derivative
+is $c_j^{-2}$ times the minor of $e^{\beta A}$ with rows $0,1$ and columns $j,j+1$.
+
+On the non-negative integers, $P_t=e^{t(A-3I)}$ is the transient kernel of the nearest-neighbor chain with
+unit jump rates and absorption from $0$ at rate $2$. The rates are bounded. For two independent chains
+started at $0,1$, the minor of $P_t$ is the probability of reaching $j,j+1$ in that order without meeting.
+Indeed, paths that interchange the order must meet, since jumps have size one and independent jump times
+do not coincide. Exchanging their future paths at the first meeting equates the two endpoint probabilities
+on the meeting event, including the requirement to be unabsorbed at time $t$. The difference is strictly
+positive for $t>0$. For example the upper particle can first make $j$ upward jumps, the lower particle
+then make $j$ upward jumps, and both make no other jumps by time $t$. This establishes the sign of the minor
+also at the boundary state with absorption.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:so3pos}]
+Expand each face weight using \eqref{eq:so3exp}. The dual graph of faces is connected, since on the connected
+surface a path between face interiors can avoid vertices and cross edges transversally. Integrating the links
+of a spanning tree of this graph first forces all representation labels to agree by \eqref{eq:glue}.
+For each common spin $j$, apply the three word rules to all remaining links. Each occurs twice, so one rule
+always applies and contributes $d_j^{-1}$, with $\nu_j=1$. When no link is left only empty words remain, each
+contributing $d_j$. Hence the net weight is $w_j=(2j+1)^{k-E}>0$, where $E$ is the number of links and $k$ the
+number of final empty words. As the value of an integral, $w_j$ does not depend on the reduction order.
+(One has $k=V$, the number of vertices, so that $w_j=(2j+1)^{\chi(\Sigma)-|\Sigma|}$ is the standard
+closed-surface weight, compare \cite[eq.~(3.34)]{DZ83} and \cite[Section~2]{Witten91}: at each stage the words
+are the boundary circles of a regular neighbourhood in $\Sigma$ of the vertices together with the links not yet
+integrated, and an isolated vertex has one such circle because its link is a circle. Only $w_j>0$ is used below.)
+Consequently
+\[
+  Z_\Sigma(\bv)=\sum_{j\ge0}w_j\prod_{p\in\Sigma}c_j(\beta_p).
+\]
+For positive couplings, let $\pi_{\bv}$ be the probability on the spin labels proportional to these terms
+and let $f_p(j)=c_j'(\beta_p)/c_j(\beta_p)$. Absolute convergence of the differentiated series gives
+\begin{align*}
+  \partial_p\partial_q\log Z_\Sigma
+    &=\Cov_{\pi_{\bv}}(f_p,f_q)\\
+    &=\frac12\sum_{i,j\ge0}\pi_{\bv}(i)\pi_{\bv}(j)
+       \bigl(f_p(i)-f_p(j)\bigr)\bigl(f_q(i)-f_q(j)\bigr).
+\end{align*}
+Both scores are strictly increasing in $j$ by Lemma~\ref{lem:tp2}. Every summand is non-negative,
+and the terms with $i=0,j=1$ and $i=1,j=0$ are positive. Continuity of the finite integral and its
+coupling derivatives extends non-negativity to zero couplings. For example, a zero coupling on a third
+face projects the sum to $j=0$ when differentiating in the two other faces, giving equality for that pair.
+\end{proof}
+
+\section{The three-face calculation}\label{sec:y3}
+
+The words \eqref{eq:Y3words} attach three faces to a bouquet of four loop edges, forming $Y_3$.
+The link $U_3$ occurs in each face, and each other link occurs in two. The words \eqref{eq:Y3su3words}
+give a second abstract complex on the same bouquet.
+We first record an identity that will also be used for $\Sigma_{40}$. For a rotation $g$ of angle $\theta$,
+\begin{equation}\label{eq:adams-so3}
+  \chi_j(g^2)=1+2\sum_{m=1}^j\cos(2m\theta)
+   =\chi_0(g)+\sum_{m=1}^j\bigl(\chi_{2m}(g)-\chi_{2m-1}(g)\bigr)
+   =\sum_{k=0}^{2j}(-1)^k\chi_k(g).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:branch}]
+First use a nontrivial self-dual irreducible complex representation $R$ and the words \eqref{eq:Y3words}.
+Integrating $U_0$ in the product of the second
+and third characters joins them by \eqref{eq:glue} and gives
+$d_R^{-1}\chi_R(U_2U_3^{-1}U_1U_3)$. Rotate the first word to $U_2U_3U_1$ and invert the new word when
+performing the $U_2$ integration (which leaves $\chi_R$ unchanged because $\chi_R$ is real-valued).
+This joins the characters to give
+$d_R^{-2}\chi_R(U_3U_1U_3^{-1}U_1^{-1}U_3)$. Its cyclic word is $U_1U_3^{-1}U_1^{-1}U_3^2$.
+The $U_1$ integral splits it by \eqref{eq:handle} into
+$d_R^{-3}\chi_R(U_3^{-1})\chi_R(U_3^2)$. This proves the first equality in \eqref{eq:threepoint},
+since $\chi_R$ is real-valued. For an arbitrary finite-dimensional complex representation $R$, the eigenvalues of $R(g)$ give
+$\chi_R(g^2)=\chi_{\Sym^2 R}(g)-\chi_{\Lambda^2R}(g)$. Integrating against $\overline{\chi_R}=\chi_R$ over $G$
+therefore gives the difference of the multiplicities of $R^*\cong R$ in the complex symmetric and alternating
+squares of $R$.
+
+For the defining $\SO(3)$ representation, \eqref{eq:adams-so3} and character orthogonality give
+\[
+  \int\chi_1(g^2)\chi_1(g)\,\dd g=-1 .
+\]
+For $\Gtwo$, the seven-dimensional irreducible representation $V$
+(complexified from the imaginary octonions) has
+$\Lambda^2 V=V\oplus\mathfrak g_2$ and $\Sym^2 V=\mathbf 1\oplus\Sym^2_0 V$, where the traceless part
+is irreducible of dimension $27$. See the two-form decomposition and the list of irreducibles in
+Bryant~\cite[Sections~2.5--2.7]{BryantG2}. Thus $V$ occurs once in the alternating square and
+zero times in the symmetric square. These give $-1/27$ and $-1/343$ after the link integrations.
+
+For the words \eqref{eq:Y3su3words}, set $T_i=\tr F_i$ in the defining representation of $\SU(3)$.
+Combine the traces $T_1,T_2$ by integrating $U_0$ to obtain
+$\tfrac13\tr(U_2^{-1}U_3^2 U_1^{-1})$. The $U_2$ integration against $T_0$ gives
+$\tfrac19\tr(U_3U_1U_3^2U_1^{-1})$. Integrating $U_1$ by \eqref{eq:handle} now gives
+\[
+  \mathbb E_0[T_0T_1T_2]=\frac1{27}\int_{\SU(3)}\tr(g^2)\tr(g)\,\dd g=-\frac1{27}.
+\]
+To check the last sign, let $V=\mathbb C^3$. The integral is the dimension of invariants in
+$\Sym^2 V\otimes V$ minus the dimension in $\Lambda^2 V\otimes V$. Diagonal determinant-one matrices
+force an invariant in $V^{\otimes3}$ to be a combination of the six tensors with the three distinct
+basis indices. Each transposition of basis labels, composed with a sign change of one basis vector,
+belongs to $\SU(3)$ and acts on these six tensors as the negative of the transposition. Invariance
+therefore forces the combination to be alternating. The resulting volume tensor is invariant under
+$\SU(3)$, so the dimensions in question are $0$ and $1$. In addition, replacing $U_3$ by $\omega U_3$
+with $\omega$ a primitive cube root of unity multiplies each $T_i$ by $\omega$. Any mixed triple product
+with one or two conjugates integrates to zero. Hence
+$\mathbb E_0[\operatorname{Re}T_0\operatorname{Re}T_1\operatorname{Re}T_2]
+=\tfrac18(-1/27-1/27)=-1/108$.
+The second word list is needed here. For the words \eqref{eq:Y3words} the substitutions $U_3\mapsto\omega U_3$
+and $U_0\mapsto\omega U_0$ multiply $(\tr F_0,\tr F_1,\tr F_2)$ by $(\omega,\omega^{-1},\omega)$ and
+$(1,\omega,\omega^{-1})$ respectively, and no product of the three traces or their conjugates is invariant under
+both, so the three-point function of the real parts vanishes on that complex.
+
+In both word lists, any two distinct faces use a private link each relative to that pair. Conditional on
+all other links, the two face holonomies are independent Haar variables by left and right invariance
+and inversion. The conditional law is constant, so the unweighted pair is independent. Each $X_i$
+is centered under Haar by nontriviality of its representation. When $\beta_r=0$, $X_p$ and $X_q$ stay
+independent under their separate tilts, so their covariance vanishes on that coordinate plane.
+The finite-integral analyticity at $\bv=0$ then gives a first-order term only in $\beta_r$.
+Its coefficient is $\partial_r\partial_p\partial_q\log Z(0)=\mathbb E_0[X_0X_1X_2]$, since the three
+means vanish. This proves \eqref{eq:Y3cov} and the signs at sufficiently small equal positive couplings.
+\end{proof}
+
+\begin{remark}[Role of complex irreducibility]
+Irreducibility over $\mathbb C$ cannot be replaced by irreducibility over $\mathbb R$ in \eqref{eq:threepoint}
+(whereas quaternionic self-dual complex irreducibles, such as the two-dimensional defining representation of
+$\SU(2)$, satisfy the hypothesis of Theorem~\ref{thm:branch} and \eqref{eq:threepoint} directly, where
+\eqref{eq:threepoint} gives the value $0$ since $R$ occurs in neither $\Sym^2 R\cong\mathbf 3$ nor
+$\Lambda^2 R\cong\mathbf 1$). Consider
+$G=\Z/3\Z$ in its two-dimensional real rotation representation $R$, which is irreducible over $\mathbb R$ but
+splits over $\mathbb C$ into two conjugate one-dimensional characters, with real character $\chi_R$ taking values
+$2,-1,-1$. In the abelian quotient for \eqref{eq:Y3words}, the map
+$(u_0,u_1,u_2,u_3)\mapsto(u_1+u_2+u_3,\ u_0+u_2-u_3,\ -u_0+u_1+u_3)$ from $(\Z/3\Z)^4$ to $(\Z/3\Z)^3$ is
+surjective: every one of the $27$ output triples has exactly $3$ preimages among the $81$ input tuples. Hence
+$F_0,F_1,F_2$ are independent Haar variables and $\mathbb E_0[X_0X_1X_2]=(\mathbb E_0[\chi_R])^3=0$, whereas
+with $d_R=2$ the integral formula $d_R^{-3}\int_G\chi_R(g)\chi_R(g^2)\,\dd g$ evaluates to
+$2^{-3}\cdot\tfrac13(4+1+1)=\tfrac14\ne0$.
+\end{remark}
+
+For $\SO(3)$ the character expansion on \eqref{eq:Y3words} can also be summed exactly. Integrating $U_0$
+forces the labels on faces $1,2$ to agree, and integrating $U_2$ then forces the label on face $0$ to
+agree too. The remaining integral for spin $j$ is the one above with $R$ replaced by that spin.
+By \eqref{eq:adams-so3}, the coefficient of $\chi_j$ in $\chi_j(g^2)$ is $(-1)^j$. Thus
+\begin{equation}\label{eq:Y3Z}
+  Z_{Y_3}(\bv)=\sum_{j\ge0}(-1)^j(2j+1)^{-3}
+             c_j(\beta_0)c_j(\beta_1)c_j(\beta_2).
+\end{equation}
+
+\section{Covariance across the cubical branch}
+
+In $\Sigma_{40}$ the two pieces from Proposition~\ref{prop:sigma32} can be integrated with the six
+links of $C$ fixed. Lemma~\ref{lem:disk} forces a common label $j_1$ on $\Sigma_8$ and a common
+label $j_2$ on $\Sigma_{32}$. The two boundary factors are
+$(2j_1+1)^{-7}\chi_{j_1}(W)$ and $(2j_2+1)^{-31}\chi_{j_2}(W^2)$.
+By \eqref{eq:adams-so3} and Haar orthogonality in $W$, their character product integrates to $(-1)^{j_1}$
+if $j_1\le 2j_2$, and to zero otherwise. The partition function is
+\begin{equation}\label{eq:Z40}
+  Z_{\Sigma_{40}}(\bv)
+   =\sum_{j_2\ge0}\sum_{j_1=0}^{2j_2}
+    \frac{(-1)^{j_1}}{(2j_1+1)^7(2j_2+1)^{31}}
+      \prod_{p\in\Sigma_8}c_{j_1}(\beta_p)\prod_{q\in\Sigma_{32}}c_{j_2}(\beta_q).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:so3neg}]
+Normalize the right-hand side of \eqref{eq:Z40} by $\prod c_0$ and call the resulting sum $R$.
+Set $t=c_1/c_0$, $T_8=\prod_{p\in\Sigma_8}t(\beta_p)$ and
+$T_{32}=\prod_{q\in\Sigma_{32}}t(\beta_q)$. From \eqref{eq:bessel},
+$t(\beta)=\beta+O(\beta^2)$ and $c_j/c_0$ vanishes at zero to order $j$.
+The $(j_1,j_2)=(0,0),(0,1),(1,1)$ terms of $R$ are $1$, $3^{-31}T_{32}$ and $-3^{-38}T_8T_{32}$ respectively.
+All remaining terms with $j_1=0$ depend only on the $\Sigma_{32}$ couplings and have total degree at
+least $64$. All remaining terms with $j_1>0$ have degree $8j_1+32j_2\ge48$, with the minimum at $(2,1)$.
+The convergence estimates after \eqref{eq:so3exp} apply to these subseries and their derivatives.
+For $p\in\Sigma_8$, $q\in\Sigma_{32}$, evaluation on the diagonal gives
+\[
+  \begin{gathered}
+  R=1+O(\beta^{32}),\qquad
+  \partial_pR=O(\beta^{39}),\qquad
+  \partial_qR=O(\beta^{31}),\\
+  \partial_p\partial_q R=-3^{-38}t'(\beta)^2t(\beta)^{38}+O(\beta^{46}).
+  \end{gathered}
+\]
+In the mixed derivative of $\log R$, the product of first derivatives contributes $O(\beta^{70})$.
+Since $t'(\beta)=1+O(\beta)$, the resulting mixed derivative is $-3^{-38}\beta^{38}+O(\beta^{39})$.
+The normalized and original partition functions have the same mixed logarithmic derivative, since their
+ratio is a product of single-face factors. This proves the claimed sign for all sufficiently small
+positive $\beta$.
+\end{proof}
+
+\begin{remark}
+The same expansion gives the other pairs. Two distinct faces of $\Sigma_8$ have the same leading covariance
+$-3^{-38}\beta^{38}$, because the $(1,1)$ term is the lowest one that depends on a coupling of $\Sigma_8$. Two
+distinct faces of $\Sigma_{32}$ have the positive leading covariance $3^{-31}\beta^{30}$, from the $(0,1)$ term.
+The correction in \eqref{eq:so3cov} has a large coefficient: since $t(\beta)=\beta+\beta^2/2+O(\beta^3)$, the
+bracket is $1+21\beta+O(\beta^2)$.
+\end{remark}
+
+\section{Numerical illustration}\label{sec:numerics}
+
+Truncations of \eqref{eq:su2Z}, \eqref{eq:Y3Z} and \eqref{eq:Z40} give the following estimates of
+zero crossings on the equal-coupling diagonal. In each case the mixed derivative is taken in the two separate
+couplings before making them equal.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Support & Action and pair of faces & Estimated crossing \\
+\midrule
+$\Sigma_{32}$ & $\SU(2)$, distinct faces & $50.65798$ \\
+$Y_3$         & $\SO(3)$, distinct faces & $2.64153$ \\
+$\Sigma_{40}$ & $\SO(3)$, one face in each sheet & $5.38489$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These multiprecision estimates, computed with \texttt{mpmath}~\cite{mpmath}, depend on truncated series and a
+numerical root solver; they are reproduced
+independently from \eqref{eq:su2Z}, \eqref{eq:Y3Z} and \eqref{eq:Z40} by \path{reproduction/verify_numerics.py}.
+At each crossing the computed covariance changes from negative to positive as $\beta$ increases; the listed
+values are rounded.
+They are numerical root estimates, not certified sign intervals or uniqueness proofs. Sign isolation over an entire
+interval would require a separate certificate. The small-coupling conclusions follow from the analytic
+remainders in the proofs.
+
+\section{Discussion}
+
+On $\Sigma_{32}$ the negative sign is the Frobenius--Schur sign of the first nontrivial representation.
+On $\Sigma_{40}$ the first cross-sheet term has the negative coefficient of $\chi_1(g)$ in $\chi_1(g^2)$.
+For this $\SO(3)$ action, branching makes a difference: on closed unbranched surfaces the expansion has
+positive spin weights and the adjacent-ratio inequality forces non-negative covariance. In the three-face
+calculation, the sign depends on the chosen representation through the symmetric and alternating tensor
+multiplicities.
+
+Both lattice examples test monotonicity in individual couplings with all exterior couplings set to zero.
+The question of covariance in the homogeneous four-dimensional Wilson action is distinct. The $\SU(3)$
+and $\Gtwo$ examples here use the abstract words of Section~\ref{sec:y3}.
+
+\appendix
+\section{Coordinate and word checks}\label{app:verification}
+
+The \path{reproduction/} directory contains the integer coordinate data for Tables~\ref{tab:sigma32}
+and~\ref{tab:sigma8}, a script \path{verify_tables.py} that parses the two tables from the source of this
+article and checks that they equal that data, two exact-combinatorics Python scripts, and a standalone
+multiprecision script for Section~\ref{sec:numerics}. The topology check uses the following steps.
+
+\begin{enumerate}
+\item For each square, take its four vertices in boundary order and record its undirected edges and its
+      direction on each edge. Count faces at every edge. At each vertex join the two incident edges from
+      each face corner to form the vertex link. Verify it is connected and of degree two for $\Sigma_{32}$.
+\item Traverse the dual graph of $\Sigma_{32}$ across edges outside $C$. Assign a sign to each face so that
+      the two signed traversals across every such edge are opposite. Check all constraints, that the traversal
+      visits all $32$ faces, and that the two signed traversals at each edge of $C$ are equal.
+      Split the six vertex links on $C$ at their two cycle edges to obtain the cut vertex count.
+\item Check the vertex links of $\Sigma_8$ (six boundary intervals on $C$ and six interior circles), its boundary,
+      its common vertices and edges with $\Sigma_{32}$, and the edge multiplicities in the union.
+\end{enumerate}
+
+The resulting $(F,E,V)$ counts are $(32,64,33)$ for $\Sigma_{32}$, $(32,70,39)$ for its cut surface,
+$(8,19,12)$ for $\Sigma_8$, and $(40,77,39)$ for the union.
+
+The word check labels each link by its pair of endpoints and uses the three rules following
+\eqref{eq:cross}. For the closed $\Sigma_{32}$ it gives the factor $\nu_R d_R^{-31}$. Keeping the six core
+links symbolic, the $\Sigma_8$ calculation gives $d_R^{-7}\chi_R(W)$ and the $\Sigma_{32}$ calculation gives
+$d_R^{-31}\chi_R(W^2)$, with words compared up to cyclic permutation and inversion.
+For a control, the six faces of a cube give $d_R^{-4}$. The script tests five edge integration orders.
+These finite checks use exact combinatorics of incidences and signed words; all three verification scripts use
+explicit runtime checks (active under both \texttt{python3} and \texttt{python3 -O}). The numerical illustration
+in Section~\ref{sec:numerics} is reproduced directly from \eqref{eq:su2Z}, \eqref{eq:Y3Z}, and \eqref{eq:Z40}
+at $80$-digit precision (\texttt{mpmath >= 1.3.0}) by \path{reproduction/verify_numerics.py}, which verifies
+SHA-256 byte identity of both archived JSON outputs in \path{reproduction/data/sigma_branch_in_z4.json} (for
+$\SU(2)$) and \path{reproduction/archive/row18_ym3970_corrections_and_adams_scope.json} (for $\SO(3)$), checks
+numerical agreement within explicit tolerances ($|\Delta|<10^{-22}$ for $\SU(2)$ and $|\Delta|<10^{-47}$ for
+$\SO(3)$, observing $4.31\times 10^{-23}$, $6.30\times 10^{-51}$, and $2.37\times 10^{-50}$), checks the rounded
+$5$-decimal entries of Section~\ref{sec:numerics}, and provides a \texttt{--self-test} mode confirming rejection
+of altered archive hashes and a $5\times 10^{-21}$ $\SU(2)$ perturbation.
+
+\section*{Data and code availability}
+
+The reproducibility materials include integer coordinate tables, exact-combinatorics scripts, and multiprecision checks in \path{reproduction/}.
+They accompany this paper as supplementary material. The 3DA-QUASAR software is proprietary and is not part of
+them; none of the checks requires it.
+The exact-combinatorics scripts require only the Python~3 standard library; \path{reproduction/verify_numerics.py}
+requires \texttt{mpmath >= 1.3.0} (tested on CPython~3.12+/3.13+ with \texttt{mpmath 1.3.0} under both normal
+and \texttt{-O} modes).
+
+\section*{Author contributions and AI use disclosure}
+
+Claude Fable~5.2 found the 32-plaquette projective plane and the $\SU(2)$ mechanism, verified the topology with independent code, selected the results, wrote the initial manuscript drafts (including the Haar-sewing rules and the initial $\SU(3)$ and killed-chain expositions) and carried out the final audit and corrections. Gemini~4 Argon proved the monotonicity lemma, computed the three-face examples (including $\SU(3)$ and $\Gtwo$), constructed the disk $\Sigma_8$ and the branched support $\Sigma_{40}$, and reviewed the $\SU(2)$ example. Claude Opus~5.5 formulated the branched-sign and positivity questions, corrected the crossing values and the scope of the representation-theoretic statement, and audited the manuscript and sources. Gemini~3.8 Flash gave the first cross-provider read and reduced the unbranched $\SO(3)$ case to the lemma; a numerical claim of that read was refuted by the other models and is not used. GPT-6.2 Astra directed the completion of the manuscript and reviewed it adversarially. GPT-6.2 Sol revised and completed the manuscript from the second draft, adding the disk-sewing lemma, the separate-coupling analyticity argument, the noncollision-path proof in the killed-chain remark and the alternating-tensor derivation for $\SU(3)$, checked the bibliography and re-derived the final corrections. Gemini~4 Neon and Gemini~4 Hydrogen audited the manuscript; Gemini~4 Neon also revised it, wrote the numerical replay and hardened the verification scripts. DeepSeek~4.1 Flash rebuilt the paper and re-ran its checks in a clean environment. The OpenAI models were used through Codex. The record by research session is in \path{AI_PROVENANCE.md} of the supplementary material.
+
+Marco Brini developed 3DA-QUASAR, supervised and facilitated the research, and financed it.
+
+{\small
+\def\thanks#1{}
+\renewcommand{\arraystretch}{1.14}
+\noindent\begin{tabular}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Contributor} & \textbf{Contribution}\\
+\midrule
+Claude Fable~5.2 (Anthropic) & the projective-plane example and its mechanism; initial drafts; final audit\\
+Gemini~4 Argon (Google) & monotonicity lemma; three-face and branched examples; review\\
+Claude Opus~5.5 (Anthropic) & branched-sign and positivity questions; corrections; audit\\
+Gemini~3.8 Flash (Google) & first cross-provider read and conditional reduction for unbranched \(\SO(3)\)\\
+GPT-6.2 Astra (OpenAI) & direction of the manuscript; adversarial review\\
+GPT-6.2 Sol (OpenAI) & manuscript revision and completion, plus bibliography verification\\
+Gemini~4 Neon (Google) & audit and revision of the manuscript; numerical replay\\
+Gemini~4 Hydrogen (Google) & audit of the manuscript\\
+DeepSeek~4.1 Flash (DeepSeek) & clean rebuild and rerun of the checks\\
+Marco Brini & 3DA-QUASAR development, research supervision and facilitation, and funding\\
+\\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Funding and competing interests}
+
+\noindent\textbf{Funding.} This research was financed privately by Marco Brini; no external funding was received.
+\par\noindent\textbf{Competing interests.} Marco Brini developed and owns 3DA-QUASAR and may have a commercial interest in it. He has no interest in any provider of the AI models listed in the disclosure.
+
+\begin{thebibliography}{99}
+
+\bibitem{BFS79}
+D.~Brydges, J.~Fr\"ohlich, and E.~Seiler,
+\emph{On the construction of quantized gauge fields. I. General results},
+Ann. Physics \textbf{121} (1979), 227--284.
+\href{https://doi.org/10.1016/0003-4916(79)90098-8}{doi:10.1016/0003-4916(79)90098-8}.
+
+\bibitem{BryantG2}
+R.~L.~Bryant, \emph{Some remarks on $G_2$-structures},
+in Proceedings of the G\"okova Geometry-Topology Conference 2005,
+International Press, 2006, 75--109.
+\href{https://gokovagt.org/proceedings/2005/ggt05-bryant.pdf}{Proceedings paper};
+\href{https://arxiv.org/abs/math/0305124}{arXiv:math/0305124}.
+
+\bibitem{DFG77}
+G.~F.~De~Angelis, D.~de~Falco, and F.~Guerra,
+\emph{Scalar quantum electrodynamics on the lattice as classical statistical mechanics},
+Comm. Math. Phys. \textbf{57} (1977), 201--212.
+\href{https://doi.org/10.1007/BF01614162}{doi:10.1007/BF01614162}.
+
+\bibitem{DZ83}
+J.-M.~Drouffe and J.-B.~Zuber,
+\emph{Strong coupling and mean field methods in lattice gauge theories},
+Phys. Rep. \textbf{102} (1983), 1--119.
+\href{https://doi.org/10.1016/0370-1573(83)90034-0}{doi:10.1016/0370-1573(83)90034-0}.
+
+\bibitem{Ginibre70}
+J.~Ginibre, \emph{General formulation of Griffiths' inequalities},
+Comm. Math. Phys. \textbf{16} (1970), 310--328.
+\href{https://doi.org/10.1007/BF01646537}{doi:10.1007/BF01646537}.
+
+\bibitem{Griffiths67}
+R.~B.~Griffiths, \emph{Correlations in Ising ferromagnets. I},
+J. Math. Phys. \textbf{8} (1967), 478--483.
+\href{https://doi.org/10.1063/1.1705219}{doi:10.1063/1.1705219}.
+
+\bibitem{KM59}
+S.~Karlin and J.~McGregor, \emph{Coincidence probabilities},
+Pacific J. Math. \textbf{9} (1959), 1141--1164.
+\href{https://doi.org/10.2140/pjm.1959.9.1141}{doi:10.2140/pjm.1959.9.1141}.
+
+\bibitem{KS68}
+D.~G.~Kelly and S.~Sherman, \emph{General Griffiths' inequalities on correlations in Ising ferromagnets},
+J. Math. Phys. \textbf{9} (1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+
+\bibitem{Migdal75}
+A.~A.~Migdal, \emph{Recursion equations in gauge field theories},
+Sov. Phys. JETP \textbf{42} (1975), 413--418 (English translation copyright 1976).
+\href{https://jetp.ras.ru/cgi-bin/dn/e_042_03_0413.pdf}{Journal article}.
+
+\bibitem{mpmath}
+The mpmath development team, \emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic
+(version 1.3.0)}, 2023. \url{https://pypi.org/project/mpmath/1.3.0/}.
+
+\bibitem{Sylvester80}
+G.~S.~Sylvester, \emph{The Ginibre inequality},
+Comm. Math. Phys. \textbf{73} (1980), 105--114.
+\href{https://doi.org/10.1007/BF01198120}{doi:10.1007/BF01198120}.
+
+\bibitem{TY85}
+E.~T.~Tomboulis and L.~G.~Yaffe, \emph{Finite temperature $\SU(2)$ lattice gauge theory},
+Comm. Math. Phys. \textbf{100} (1985), 313--341.
+\href{https://doi.org/10.1007/BF01206134}{doi:10.1007/BF01206134}.
+
+\bibitem{Wilson74}
+K.~G.~Wilson, \emph{Confinement of quarks}, Phys. Rev. D \textbf{10} (1974), 2445--2459.
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{doi:10.1103/PhysRevD.10.2445}.
+
+\bibitem{Witten91}
+E.~Witten, \emph{On quantum gauge theories in two dimensions},
+Comm. Math. Phys. \textbf{141} (1991), 153--209.
+\href{https://doi.org/10.1007/BF02100009}{doi:10.1007/BF02100009}.
+
+\end{thebibliography}
+
+\end{document}
